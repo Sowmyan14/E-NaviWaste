@@ -1,7 +1,5 @@
 # Implementation plan: safe disposal preparation guidance
 
-Nov 26, 2026 · @Narayanan Fam
-
 ## Instructions for the coding agent
 
 This document is the specification. Read all of it before writing code, then work through the build tasks in order.

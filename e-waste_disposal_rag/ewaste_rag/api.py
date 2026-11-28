@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
 
-from . import config, profiles, rules, store
+from . import config, generate, profiles, retrieve, rules, store
 from .mapping import clean_label, map_label
 from .profiles import Content
 from .schemas import ObjectInput, ParsedRequest, error, parse_request
@@ -92,8 +92,7 @@ def _assess_object(obj: ObjectInput, parsed: ParsedRequest, content: Content, de
         record = content.maker_link(brand, category)
         maker = record["url"] if record else None
 
-    explanation, passage_ids, passage_sources = _explain(obj, parsed, content, deps, status, category, brand,
-                                                         items, images)
+    explanation, passage_ids, passage_sources = _explain(obj, content, deps, status, category, brand, items, images)
 
     result = {
         "object_id": obj.object_id,
@@ -121,9 +120,26 @@ def _assess_object(obj: ObjectInput, parsed: ParsedRequest, content: Content, de
     return result
 
 
-def _explain(obj, parsed, content, deps, status, category, brand, items, images):
-    """(explanation, passage IDs used, source IDs of passages). Filled in by retrieval and generation."""
-    return [], [], []
+def _explain(obj, content, deps, status, category, brand, items, images):
+    """(explanation, cited passage IDs, source IDs of those passages).
+
+    Only for guidance with a non-empty checklist and at least one retrieved passage. Escalations never
+    call the explanation model.
+    """
+    if status != "guidance" or not items or not deps.explanation_enabled:
+        return [], [], []
+    route = obj.intent.get("disposal_route", "recycle")
+    text = retrieve.query_text(obj.question, content.descriptions()[category], route)
+    passages = retrieve.retrieve(deps.db_path, content, category, text, deps.embedder)
+    if not passages:
+        return [], [], []
+    sentences = generate.explain(deps.model, images, obj.object_id, category, brand, route,
+                                 [i["text"] for i in items], passages)
+    if not sentences:
+        return [], [], []
+    cited = {pid for s in sentences for pid in s["passage_ids"]}
+    used = [p for p in passages if p["id"] in cited]
+    return sentences, [p["id"] for p in used], [p["source_id"] for p in used]
 
 
 def _assumptions(obj: ObjectInput, category: str) -> list[dict]:
