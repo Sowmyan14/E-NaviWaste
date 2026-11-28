@@ -1,0 +1,35 @@
+id: profile.appliance
+category: appliance
+author: null
+items:
+  - id: appliance-reset
+    type: erase
+    text: "If it is connected, factory reset it using the maker's instructions"
+    basis: source
+    source_ids: ["ncsc_smart"]
+    show_when_escalated: false
+  - id: appliance-account
+    type: account
+    text: "If it is connected, remove it from the app or account"
+    basis: source
+    source_ids: []
+    show_when_escalated: false
+  - id: appliance-unplug
+    type: prepare
+    text: "Unplug it and empty it"
+    basis: source
+    source_ids: []
+    show_when_escalated: false
+  - id: appliance-no-disassembly
+    type: handling
+    text: "Do not take it apart"
+    basis: source
+    source_ids: []
+    show_when_escalated: false
+  - id: appliance-take-back
+    type: recycle
+    text: "Arrange retailer take-back or a local appliance recycler"
+    basis: source
+    source_ids: []
+    show_when_escalated: false
+review: null

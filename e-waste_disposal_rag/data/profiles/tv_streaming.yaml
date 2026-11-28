@@ -1,0 +1,29 @@
+id: profile.tv_streaming
+category: tv_streaming
+author: null
+items:
+  - id: tv_streaming-app
+    type: account
+    text: "Remove it from the companion app"
+    basis: source
+    source_ids: []
+    show_when_escalated: false
+  - id: tv_streaming-apps
+    type: account
+    text: "Sign out of apps"
+    basis: source
+    source_ids: []
+    show_when_escalated: false
+  - id: tv_streaming-reset
+    type: erase
+    text: "Follow the maker's reset page"
+    basis: source
+    source_ids: []
+    show_when_escalated: false
+  - id: tv_streaming-wires
+    type: prepare
+    text: "Remove all wires from the system"
+    basis: source
+    source_ids: []
+    show_when_escalated: false
+review: null

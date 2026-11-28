@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ewaste-rag"
+version = "0.1.0"
+description = "Local safe-disposal preparation guidance for detected electronics (reviewed content, code-decided escalation, optional cited explanation)."
+requires-python = ">=3.11"
+dependencies = ["Pillow", "PyYAML"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["ewaste_rag*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-m 'not live'"
+markers = [
+    "live: needs a running Ollama server with qwen3-vl:8b-instruct; skipped by default",
+]

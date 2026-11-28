@@ -1,0 +1,35 @@
+id: profile.smartwatch
+category: smartwatch
+author: null
+items:
+  - id: smartwatch-unpair
+    type: account
+    text: "Unpair it from the phone"
+    basis: source
+    source_ids: []
+    show_when_escalated: false
+  - id: smartwatch-account
+    type: account
+    text: "Confirm it left your account"
+    basis: source
+    source_ids: []
+    show_when_escalated: false
+  - id: smartwatch-plan
+    type: account
+    text: "End any watch phone plan"
+    basis: source
+    source_ids: []
+    show_when_escalated: false
+  - id: smartwatch-wipe
+    type: erase
+    text: "Wipe the data from the device"
+    basis: source
+    source_ids: []
+    show_when_escalated: false
+  - id: smartwatch-bands
+    type: prepare
+    text: "Take off bands or anything that is not electronic"
+    basis: source
+    source_ids: []
+    show_when_escalated: false
+review: null

@@ -1,0 +1,29 @@
+id: profile.ereader
+category: ereader
+author: null
+items:
+  - id: ereader-cards
+    type: remove_media
+    text: "Remove cards"
+    basis: source
+    source_ids: []
+    show_when_escalated: false
+  - id: ereader-deregister
+    type: account
+    text: "Deregister it from your account"
+    basis: source
+    source_ids: []
+    show_when_escalated: false
+  - id: ereader-reset
+    type: erase
+    text: "Follow the maker's reset page"
+    basis: source
+    source_ids: []
+    show_when_escalated: false
+  - id: ereader-battery
+    type: handling
+    text: "Check the status of the battery before disposal"
+    basis: source
+    source_ids: []
+    show_when_escalated: false
+review: null

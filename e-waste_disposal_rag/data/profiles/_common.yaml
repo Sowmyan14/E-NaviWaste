@@ -1,0 +1,29 @@
+id: profile.common
+category: _common
+author: null
+items:
+  - id: common-backup
+    type: backup
+    text: "Back up what you want to keep"
+    basis: source
+    source_ids: ["ftc_phone", "ncsc_second_hand"]
+    show_when_escalated: false
+  - id: common-sign-out
+    type: account
+    text: "Note which accounts the device is signed in to, then sign out of them"
+    basis: source
+    source_ids: ["ncsc_second_hand"]
+    show_when_escalated: false
+  - id: common-remove-cards
+    type: remove_media
+    text: "Remove any cards you want to keep"
+    basis: source
+    source_ids: ["ftc_phone"]
+    show_when_escalated: false
+  - id: common-battery
+    type: handling
+    text: "Check the battery; if it is swollen or damaged, stop and follow battery handling"
+    basis: source
+    source_ids: ["epa_battery"]
+    show_when_escalated: true
+review: null

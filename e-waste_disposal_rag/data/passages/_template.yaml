@@ -1,0 +1,7 @@
+# Copy this file to data/passages/<passage_id>.yaml. A person captures the text (150 to 300 words, paraphrased).
+id: passage.example
+source_id: ncsc_second_hand
+categories: [general]
+text: null
+author: null
+review: null

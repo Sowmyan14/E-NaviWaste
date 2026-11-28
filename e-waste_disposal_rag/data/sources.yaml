@@ -1,0 +1,183 @@
+# Registry of allowed sources. url null means a person still has to supply it.
+
+- source_id: nist_800_88
+  title: "NIST SP 800-88 Rev. 2"
+  url: null
+  use: ["index"]
+  license: "US government work (paraphrase and cite)"
+  last_checked: null
+
+- source_id: ncsc_second_hand
+  title: "NCSC second-hand devices"
+  url: "https://www.ncsc.gov.uk/guidance/buying-selling-second-hand-devices"
+  use: ["index"]
+  license: "Open Government Licence v3.0"
+  last_checked: null
+
+- source_id: ncsc_smart
+  title: "NCSC smart devices"
+  url: "https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home"
+  use: ["index"]
+  license: "Open Government Licence v3.0"
+  last_checked: null
+
+- source_id: ncsc_storage
+  title: "NCSC storage sanitisation"
+  url: null
+  use: ["index"]
+  license: "Open Government Licence v3.0"
+  last_checked: null
+
+- source_id: ftc_phone
+  title: "FTC phone guide"
+  url: "https://consumer.ftc.gov/articles/how-remove-your-personal-information-you-get-rid-your-phone"
+  use: ["index"]
+  license: "US government work (inferred)"
+  last_checked: null
+
+- source_id: ftc_computer
+  title: "FTC computer guide"
+  url: null
+  use: ["index"]
+  license: "US government work (inferred)"
+  last_checked: null
+
+- source_id: ftc_copier
+  title: "FTC copier guide"
+  url: null
+  use: ["index"]
+  license: "US government work (inferred)"
+  last_checked: null
+
+- source_id: epa_battery
+  title: "EPA lithium battery questions"
+  url: "https://epa.gov/recycle/frequent-questions-lithium-ion-batteries"
+  use: ["index", "referral"]
+  license: "US government work (inferred)"
+  last_checked: null
+
+- source_id: epa_recyclers
+  title: "EPA certified recyclers"
+  url: "https://epa.gov/electronics-batteries-management/certified-electronics-recyclers"
+  use: ["index", "referral"]
+  license: "US government work (inferred)"
+  last_checked: null
+
+- source_id: epa_rad
+  title: "EPA appliance disposal"
+  url: "https://www.epa.gov/node/158257"
+  use: ["index", "referral"]
+  license: "US government work (inferred)"
+  last_checked: null
+
+- source_id: epa_refrigerant
+  title: "EPA refrigerant questions"
+  url: "https://www.epa.gov/section608/frequently-asked-questions-about-safe-disposal-refrigerated-household-appliances"
+  use: ["index"]
+  license: "US government work (inferred)"
+  last_checked: null
+
+- source_id: cpsc_fridge
+  title: "CPSC refrigerator warning"
+  url: "https://www.cpsc.gov/th/node/11765"
+  use: ["index"]
+  license: "US government work (inferred)"
+  last_checked: null
+
+- source_id: apple_lock
+  title: "Apple Activation Lock support"
+  url: "https://support.apple.com/en-us/108934"
+  use: ["link_only"]
+  license: "Vendor page; link only"
+  last_checked: null
+
+- source_id: seri_r2
+  title: "SERI R2 directory"
+  url: null
+  use: ["referral"]
+  license: "Link only; check each facility's scope"
+  last_checked: null
+
+- source_id: estewards
+  title: "e-Stewards directory"
+  url: null
+  use: ["referral"]
+  license: "Link only; check each facility's scope"
+  last_checked: null
+
+- source_id: vendor_apple
+  title: "Apple support pages"
+  url: null
+  use: ["link_only"]
+  license: "Vendor page; link only"
+  last_checked: null
+
+- source_id: vendor_google
+  title: "Google support pages"
+  url: null
+  use: ["link_only"]
+  license: "Vendor page; link only"
+  last_checked: null
+
+- source_id: vendor_samsung
+  title: "Samsung support pages"
+  url: null
+  use: ["link_only"]
+  license: "Vendor page; link only"
+  last_checked: null
+
+- source_id: vendor_microsoft
+  title: "Microsoft support pages"
+  url: null
+  use: ["link_only"]
+  license: "Vendor page; link only"
+  last_checked: null
+
+- source_id: vendor_playstation
+  title: "Playstation support pages"
+  url: null
+  use: ["link_only"]
+  license: "Vendor page; link only"
+  last_checked: null
+
+- source_id: vendor_xbox
+  title: "Xbox support pages"
+  url: null
+  use: ["link_only"]
+  license: "Vendor page; link only"
+  last_checked: null
+
+- source_id: vendor_nintendo
+  title: "Nintendo support pages"
+  url: null
+  use: ["link_only"]
+  license: "Vendor page; link only"
+  last_checked: null
+
+- source_id: vendor_amazon
+  title: "Amazon support pages"
+  url: null
+  use: ["link_only"]
+  license: "Vendor page; link only"
+  last_checked: null
+
+- source_id: vendor_roku
+  title: "Roku support pages"
+  url: null
+  use: ["link_only"]
+  license: "Vendor page; link only"
+  last_checked: null
+
+- source_id: vendor_hp
+  title: "HP support pages"
+  url: null
+  use: ["link_only"]
+  license: "Vendor page; link only"
+  last_checked: null
+
+- source_id: vendor_netgear
+  title: "Netgear support pages"
+  url: null
+  use: ["link_only"]
+  license: "Vendor page; link only"
+  last_checked: null

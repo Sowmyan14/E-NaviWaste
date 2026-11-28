@@ -1,0 +1,35 @@
+id: profile.phone_tablet
+category: phone_tablet
+author: null
+items:
+  - id: phone_tablet-find-lock
+    type: account
+    text: "Turn off the device-finding lock"
+    basis: source
+    source_ids: []
+    show_when_escalated: false
+  - id: phone_tablet-remove-sim
+    type: remove_media
+    text: "Remove the SIM and memory card"
+    basis: source
+    source_ids: []
+    show_when_escalated: false
+  - id: phone_tablet-esim
+    type: account
+    text: "Transfer or cancel any eSIM"
+    basis: source
+    source_ids: []
+    show_when_escalated: false
+  - id: phone_tablet-unpair-watch
+    type: account
+    text: "Unpair any watches"
+    basis: source
+    source_ids: []
+    show_when_escalated: false
+  - id: phone_tablet-erase
+    type: erase
+    text: "Use the maker's erase page"
+    basis: source
+    source_ids: []
+    show_when_escalated: false
+review: null

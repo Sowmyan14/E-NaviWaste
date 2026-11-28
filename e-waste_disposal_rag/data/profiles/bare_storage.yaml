@@ -1,0 +1,11 @@
+id: profile.bare_storage
+category: bare_storage
+author: null
+items:
+  - id: bare_storage-intact
+    type: handling
+    text: "Hand it to a sanitization service intact"
+    basis: source
+    source_ids: []
+    show_when_escalated: true
+review: null

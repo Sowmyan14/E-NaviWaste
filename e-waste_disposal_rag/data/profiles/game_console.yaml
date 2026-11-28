@@ -1,0 +1,29 @@
+id: profile.game_console
+category: game_console
+author: null
+items:
+  - id: game_console-deactivate
+    type: account
+    text: "Deactivate it from your account"
+    basis: source
+    source_ids: []
+    show_when_escalated: false
+  - id: game_console-storage
+    type: remove_media
+    text: "Remove storage cards"
+    basis: source
+    source_ids: []
+    show_when_escalated: false
+  - id: game_console-reset
+    type: erase
+    text: "Follow the maker's reset page"
+    basis: source
+    source_ids: []
+    show_when_escalated: false
+  - id: game_console-non-electronic
+    type: prepare
+    text: "Remove any part that is not electronic"
+    basis: source
+    source_ids: []
+    show_when_escalated: false
+review: null

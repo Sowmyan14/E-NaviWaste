@@ -1,0 +1,53 @@
+id: profile.general
+category: _general
+author: null
+items:
+  - id: general-backup
+    type: backup
+    text: "Back up anything you want to keep"
+    basis: source
+    source_ids: ["ftc_phone", "ncsc_second_hand"]
+    show_when_escalated: false
+  - id: general-accounts
+    type: account
+    text: "Note which accounts the device is signed in to, then sign out or remove the device from them"
+    basis: source
+    source_ids: ["ncsc_second_hand"]
+    show_when_escalated: false
+  - id: general-sim-cards
+    type: remove_media
+    text: "Remove any SIM or memory cards"
+    basis: source
+    source_ids: ["ftc_phone"]
+    show_when_escalated: false
+  - id: general-erase
+    type: erase
+    text: "If it stores personal data, erase it using the maker's instructions"
+    basis: source
+    source_ids: ["ncsc_second_hand"]
+    show_when_escalated: false
+  - id: general-battery
+    type: handling
+    text: "Check the battery; if it is swollen or damaged, stop and follow battery handling"
+    basis: source
+    source_ids: ["epa_battery"]
+    show_when_escalated: true
+  - id: general-no-trash
+    type: handling
+    text: "Do not put the device or its lithium battery in household trash or curbside recycling"
+    basis: source
+    source_ids: ["epa_battery"]
+    show_when_escalated: true
+  - id: general-recycler
+    type: recycle
+    text: "Take it to an R2 or e-Stewards certified recycler"
+    basis: source
+    source_ids: ["epa_recyclers"]
+    show_when_escalated: false
+  - id: general-sanitization
+    type: recycle
+    text: "If it may hold data you cannot erase, use a sanitization service"
+    basis: design
+    source_ids: []
+    show_when_escalated: false
+review: null

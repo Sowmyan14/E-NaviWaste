@@ -1,0 +1,134 @@
+# Official maker pages per brand and category. url null until a person supplies and reviews it.
+
+- id: link.apple.phone_tablet
+  brands: ["apple"]
+  category: phone_tablet
+  url: null
+  author: null
+  review: null
+
+- id: link.google.phone_tablet
+  brands: ["google"]
+  category: phone_tablet
+  url: null
+  author: null
+  review: null
+
+- id: link.samsung.phone_tablet
+  brands: ["samsung"]
+  category: phone_tablet
+  url: null
+  author: null
+  review: null
+
+- id: link.apple.smartwatch
+  brands: ["apple"]
+  category: smartwatch
+  url: null
+  author: null
+  review: null
+
+- id: link.google.smartwatch
+  brands: ["google"]
+  category: smartwatch
+  url: null
+  author: null
+  review: null
+
+- id: link.samsung.smartwatch
+  brands: ["samsung"]
+  category: smartwatch
+  url: null
+  author: null
+  review: null
+
+- id: link.microsoft.computer
+  brands: ["microsoft"]
+  category: computer
+  url: null
+  author: null
+  review: null
+
+- id: link.apple.computer
+  brands: ["apple"]
+  category: computer
+  url: null
+  author: null
+  review: null
+
+- id: link.google.computer
+  brands: ["google"]
+  category: computer
+  url: null
+  author: null
+  review: null
+
+- id: link.sony.game_console
+  brands: ["sony", "playstation"]
+  category: game_console
+  url: null
+  author: null
+  review: null
+
+- id: link.microsoft.game_console
+  brands: ["microsoft", "xbox"]
+  category: game_console
+  url: null
+  author: null
+  review: null
+
+- id: link.nintendo.game_console
+  brands: ["nintendo"]
+  category: game_console
+  url: null
+  author: null
+  review: null
+
+- id: link.amazon.tv_streaming
+  brands: ["amazon"]
+  category: tv_streaming
+  url: null
+  author: null
+  review: null
+
+- id: link.roku.tv_streaming
+  brands: ["roku"]
+  category: tv_streaming
+  url: null
+  author: null
+  review: null
+
+- id: link.samsung.tv_streaming
+  brands: ["samsung"]
+  category: tv_streaming
+  url: null
+  author: null
+  review: null
+
+- id: link.google.tv_streaming
+  brands: ["google"]
+  category: tv_streaming
+  url: null
+  author: null
+  review: null
+
+- id: link.netgear.router
+  brands: ["netgear"]
+  category: router
+  url: null
+  author: null
+  review: null
+
+- id: link.hp.home_printer
+  brands: ["hp"]
+  category: home_printer
+  url: null
+  author: null
+  review: null
+
+- id: link.amazon.ereader
+  brands: ["amazon"]
+  category: ereader
+  url: null
+  author: null
+  review: null
