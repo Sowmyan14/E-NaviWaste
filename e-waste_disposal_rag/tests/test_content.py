@@ -209,3 +209,15 @@ def test_check_links_reports_ok_moved_error_and_robots(tmp_path):
     urls = check_links.collect_urls(REPO_DATA)
     assert ("epa_battery", "https://epa.gov/recycle/frequent-questions-lithium-ion-batteries") in urls
     assert not any(url.startswith("https://example") for _, url in urls)
+
+
+def test_drafted_real_passages_stay_hidden_until_a_person_reviews_them(tmp_path):
+    data = store.load_data_dir(REPO_DATA)
+    drafted = [p for p in data["passages"] if p.get("text")]
+    assert len(drafted) >= 7
+    for passage in drafted:
+        assert passage["author"] == "claude-draft" and passage["review"] is None
+        assert review_status(passage, TODAY) == "not reviewed"
+        assert 50 <= len(passage["text"].split()) <= 300
+    counts = store.build(REPO_DATA, tmp_path / "x.db", TODAY)
+    assert counts["passages_indexed"] == 0 and counts["records_visible"] == 0

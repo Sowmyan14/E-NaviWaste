@@ -12,14 +12,14 @@
   url: "https://www.ncsc.gov.uk/guidance/buying-selling-second-hand-devices"
   use: ["index"]
   license: "Open Government Licence v3.0"
-  last_checked: null
+  last_checked: "2026-11-28"
 
 - source_id: ncsc_smart
   title: "NCSC smart devices"
   url: "https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home"
   use: ["index"]
   license: "Open Government Licence v3.0"
-  last_checked: null
+  last_checked: "2026-11-28"
 
 - source_id: ncsc_storage
   title: "NCSC storage sanitisation"
@@ -33,7 +33,7 @@
   url: "https://consumer.ftc.gov/articles/how-remove-your-personal-information-you-get-rid-your-phone"
   use: ["index"]
   license: "US government work (inferred)"
-  last_checked: null
+  last_checked: "2026-11-28"
 
 - source_id: ftc_computer
   title: "FTC computer guide"
@@ -54,14 +54,14 @@
   url: "https://epa.gov/recycle/frequent-questions-lithium-ion-batteries"
   use: ["index", "referral"]
   license: "US government work (inferred)"
-  last_checked: null
+  last_checked: "2026-11-28"
 
 - source_id: epa_recyclers
   title: "EPA certified recyclers"
   url: "https://epa.gov/electronics-batteries-management/certified-electronics-recyclers"
   use: ["index", "referral"]
   license: "US government work (inferred)"
-  last_checked: null
+  last_checked: "2026-11-28"
 
 - source_id: epa_rad
   title: "EPA appliance disposal"
