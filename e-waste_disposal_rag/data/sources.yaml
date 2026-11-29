@@ -2,10 +2,10 @@
 
 - source_id: nist_800_88
   title: "NIST SP 800-88 Rev. 2"
-  url: null
+  url: "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-88r2.pdf"
   use: ["index"]
   license: "US government work (paraphrase and cite)"
-  last_checked: null
+  last_checked: "2026-11-29"
 
 - source_id: ncsc_second_hand
   title: "NCSC second-hand devices"
@@ -23,10 +23,10 @@
 
 - source_id: ncsc_storage
   title: "NCSC storage sanitisation"
-  url: null
+  url: "https://www.ncsc.gov.uk/guidance/secure-sanitisation-storage-media"
   use: ["index"]
   license: "Open Government Licence v3.0"
-  last_checked: null
+  last_checked: "2026-11-29"
 
 - source_id: ftc_phone
   title: "FTC phone guide"
@@ -37,17 +37,17 @@
 
 - source_id: ftc_computer
   title: "FTC computer guide"
-  url: null
+  url: "https://consumer.ftc.gov/articles/how-remove-your-personal-information-you-get-rid-your-computer"
   use: ["index"]
   license: "US government work (inferred)"
-  last_checked: null
+  last_checked: "2026-11-29"
 
 - source_id: ftc_copier
   title: "FTC copier guide"
-  url: null
+  url: "https://www.ftc.gov/business-guidance/resources/digital-copier-data-security-guide-businesses"
   use: ["index"]
   license: "US government work (inferred)"
-  last_checked: null
+  last_checked: "2026-11-29"
 
 - source_id: epa_battery
   title: "EPA lithium battery questions"
@@ -65,119 +65,119 @@
 
 - source_id: epa_rad
   title: "EPA appliance disposal"
-  url: "https://www.epa.gov/node/158257"
+  url: "https://www.epa.gov/section608/appliance-disposal"
   use: ["index", "referral"]
   license: "US government work (inferred)"
-  last_checked: null
+  last_checked: "2026-11-29"
 
 - source_id: epa_refrigerant
-  title: "EPA refrigerant questions"
-  url: "https://www.epa.gov/section608/frequently-asked-questions-about-safe-disposal-refrigerated-household-appliances"
+  title: "EPA refrigerant"
+  url: "https://www.epa.gov/section608/stationary-refrigeration-safe-disposal-requirements"
   use: ["index"]
   license: "US government work (inferred)"
-  last_checked: null
+  last_checked: "2026-11-29"
 
 - source_id: cpsc_fridge
-  title: "CPSC refrigerator warning"
-  url: "https://www.cpsc.gov/th/node/11765"
+  title: "CPSC refrigerator entrapment"
+  url: "https://www.cpsc.gov/s3fs-public/fridge.pdf"
   use: ["index"]
   license: "US government work (inferred)"
-  last_checked: null
+  last_checked: "2026-11-29"
 
 - source_id: apple_lock
   title: "Apple Activation Lock support"
   url: "https://support.apple.com/en-us/108934"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: null
+  last_checked: "2026-11-29"
 
 - source_id: seri_r2
   title: "SERI R2 directory"
-  url: null
+  url: "https://sustainableelectronics.org/find-an-r2-certified-facility/"
   use: ["referral"]
   license: "Link only; check each facility's scope"
-  last_checked: null
+  last_checked: "2026-11-29"
 
 - source_id: estewards
   title: "e-Stewards directory"
-  url: null
+  url: "https://e-stewards.org/find-a-processor/"
   use: ["referral"]
   license: "Link only; check each facility's scope"
-  last_checked: null
+  last_checked: "2026-11-29"
 
 - source_id: vendor_apple
   title: "Apple support pages"
-  url: null
+  url: "https://support.apple.com/guide/icloud/remove-devices-and-items-from-find-my-mmdc23b125f6/icloud"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: null
+  last_checked: "2026-11-29"
 
 - source_id: vendor_google
   title: "Google support pages"
-  url: null
+  url: "https://support.google.com/android/answer/6160491?hl=en"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: null
+  last_checked: "2026-11-29"
 
 - source_id: vendor_samsung
   title: "Samsung support pages"
-  url: null
+  url: "https://www.samsung.com/us/support/answer/ANS10002030/"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: null
+  last_checked: "2026-11-29"
 
 - source_id: vendor_microsoft
   title: "Microsoft support pages"
-  url: null
+  url: "https://support.microsoft.com/en-us/accounts-billing/security/before-you-recycle-sell-or-gift-your-xbox-or-windows-pc"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: null
+  last_checked: "2026-11-29"
 
 - source_id: vendor_playstation
   title: "Playstation support pages"
-  url: null
+  url: "https://www.playstation.com/en-us/support/hardware/transfer-dispose-console/"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: null
+  last_checked: "2026-11-29"
 
 - source_id: vendor_xbox
   title: "Xbox support pages"
-  url: null
+  url: "https://support.xbox.com/en-US/help/hardware-network/console/reset-console-to-factory-defaults"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: null
+  last_checked: "2026-11-29"
 
 - source_id: vendor_nintendo
   title: "Nintendo support pages"
-  url: null
+  url: "https://en-americas-support.nintendo.com/app/answers/detail/a_id/22399/~/how-to-delete-all-content-%26-settings-on-nintendo-switch"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: null
+  last_checked: "2026-11-29"
 
 - source_id: vendor_amazon
   title: "Amazon support pages"
-  url: null
+  url: "https://www.amazon.com/gp/help/customer/display.html?nodeId=TKhwXWJHU5pCI8ZeDd"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: null
+  last_checked: "2026-11-29"
 
 - source_id: vendor_roku
   title: "Roku support pages"
-  url: null
+  url: "https://support.roku.com/article/factory-reset-your-roku-tv-player-or-projector"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: null
+  last_checked: "2026-11-29"
 
 - source_id: vendor_hp
   title: "HP support pages"
-  url: null
+  url: "https://support.hp.com/us-en/document/ish_9170867-9170913-16"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: null
+  last_checked: "2026-11-29"
 
 - source_id: vendor_netgear
   title: "Netgear support pages"
-  url: null
+  url: "https://www.netgear.com/hub/network/router-factory-reset/"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: null
+  last_checked: "2026-11-29"
