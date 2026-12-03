@@ -48,6 +48,6 @@ items:
     type: recycle
     text: "If it may hold data you cannot erase, use a sanitization service"
     basis: design
-    source_ids: []
+    source_ids: ["ncsc_second_hand"]
     show_when_escalated: false
 review: null
