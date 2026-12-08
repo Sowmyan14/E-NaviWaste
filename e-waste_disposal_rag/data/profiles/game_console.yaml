@@ -1,6 +1,6 @@
 id: profile.game_console
 category: game_console
-author: null
+author: "Sowmyan14"
 items:
   - id: game_console-deactivate
     type: account

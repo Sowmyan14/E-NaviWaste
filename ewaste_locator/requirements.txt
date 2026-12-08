@@ -1,3 +1,5 @@
 requests
 pgeocode
 geopy
+streamlit
+pillow-heif

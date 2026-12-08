@@ -1,6 +1,6 @@
 id: profile.smartwatch
 category: smartwatch
-author: null
+author: "Sowmyan14"
 items:
   - id: smartwatch-unpair
     type: account
@@ -22,7 +22,7 @@ items:
     show_when_escalated: false
   - id: smartwatch-wipe
     type: erase
-    text: "Wipe the data from the device"
+    text: "Wipe the data from the device by following the maker's factory reset page"
     basis: source
     source_ids: ["apple_watch_sell", "google_watch_reset", "samsung_watch_reset"]
     show_when_escalated: false

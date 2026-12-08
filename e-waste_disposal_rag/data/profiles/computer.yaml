@@ -1,6 +1,6 @@
 id: profile.computer
 category: computer
-author: null
+author: "Sowmyan14"
 items:
   - id: computer-encryption
     type: prepare

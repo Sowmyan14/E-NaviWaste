@@ -1,6 +1,6 @@
 id: profile.appliance
 category: appliance
-author: null
+author: "Sowmyan14"
 items:
   - id: appliance-reset
     type: erase

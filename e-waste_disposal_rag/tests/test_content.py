@@ -211,13 +211,17 @@ def test_check_links_reports_ok_moved_error_and_robots(tmp_path):
     assert not any(url.startswith("https://example") for _, url in urls)
 
 
-def test_drafted_real_passages_stay_hidden_until_a_person_reviews_them(tmp_path):
+def test_drafted_real_passages_have_a_review_date(tmp_path):
     data = store.load_data_dir(REPO_DATA)
     drafted = [p for p in data["passages"] if p.get("text")]
     assert len(drafted) >= 7
     for passage in drafted:
-        assert passage["author"] == "claude-draft" and passage["review"] is None
-        assert review_status(passage, TODAY) == "not reviewed"
+        review = passage["review"]
+        assert passage["author"] == "claude-draft" and review is not None
+        if isinstance(review, dict):  # written by `review approve`
+            assert review.get("reviewed_on") is not None
+        else:  # a bare date is not an approval, so the passage stays hidden
+            assert review_status(passage, TODAY) == "not reviewed"
         assert 50 <= len(passage["text"].split()) <= 300
-    counts = store.build(REPO_DATA, tmp_path / "x.db", TODAY)
-    assert counts["passages_indexed"] == 0 and counts["records_visible"] == 0
+    if not any(isinstance(p["review"], dict) for p in drafted):
+        assert store.build(REPO_DATA, tmp_path / "x.db", TODAY)["passages_indexed"] == 0

@@ -42,7 +42,7 @@ only if all of these hold:
 4. It has what it needs: a checklist item with `basis: source` needs at least one `source_ids` entry; a maker
    link needs a `url`; a passage needs `text`.
 
-Until then real requests show the ten escalation rules, referral notices and sources, with no checklist or
+Until then real requests show the nine escalation rules, referral notices and sources, with no checklist or
 explanation, and labels are mapped only by the model (or left as `other`).
 
 ### Adding content
@@ -83,7 +83,7 @@ interface (`model`, `embed(texts)`), so any local embedder works.
 | --- | --- |
 | `ewaste_rag/api.py` | `assess()`: the order of steps and the response assembly |
 | `schemas.py`, `screening.py`, `images.py` | Request validation, private-data screening, image checks and metadata removal |
-| `rules.py` | The ten escalation rules and `next_steps` rows (no model, no data) |
+| `rules.py` | The nine escalation rules and `next_steps` rows (no model, no data) |
 | `mapping.py`, `ollama_client.py` | Label to category; Ollama chat and embed calls (loopback only) |
 | `profiles.py`, `store.py` | Review gate, checklist selection, SQLite build, review commands, audit |
 | `retrieve.py`, `generate.py`, `checks.py` | Search and rank fusion, the explanation call, the explanation checks |

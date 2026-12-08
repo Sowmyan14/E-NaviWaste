@@ -29,7 +29,7 @@ SYNONYMS = {
     "computer": ["laptop", "computer"],
     "smartwatch": ["smartwatch"], "game_console": ["game console"], "tv_streaming": ["television", "tv"],
     "router": ["router"], "home_printer": ["printer"], "ereader": ["kindle"],
-    "bare_storage": ["usb stick", "hard drive"], "copier": ["photocopier", "copier"], "vehicle": ["car"],
+    "bare_storage": ["usb stick", "hard drive"], "copier": ["photocopier", "copier"],
     "appliance": ["washer", "washing machine"], "cooling_appliance": ["refrigerator", "fridge"],
     "other": [], "not_electronic": [],
 }
@@ -73,7 +73,7 @@ def records() -> dict[str, list[dict]]:
     scenarios = [
         {"id": "scenario.01", "scope": "battery", "categories": [], "condition": "FAKE battery scenario", "go_to_text": "FAKE stop", "handled_by": "rule_1", "author": AUTHOR, "review": None},
         {"id": "scenario.02", "scope": "any", "categories": [], "condition": "FAKE any scenario", "go_to_text": "FAKE admin", "handled_by": "rule_2", "author": AUTHOR, "review": None},
-        {"id": "scenario.03", "scope": "category", "categories": ["phone_tablet"], "condition": "FAKE phone scenario", "go_to_text": "FAKE shop", "handled_by": "rule_10", "author": AUTHOR, "review": None},
+        {"id": "scenario.03", "scope": "category", "categories": ["phone_tablet"], "condition": "FAKE phone scenario", "go_to_text": "FAKE shop", "handled_by": "rule_9", "author": AUTHOR, "review": None},
         {"id": "scenario.04", "scope": "category", "categories": ["router"], "condition": "FAKE router scenario", "go_to_text": "FAKE support", "handled_by": "warning", "author": AUTHOR, "review": None},
     ]
     passages = [

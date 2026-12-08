@@ -3,7 +3,7 @@ from __future__ import annotations
 
 CATEGORY_IDS = (
     "phone_tablet", "computer", "smartwatch", "game_console", "tv_streaming",
-    "router", "home_printer", "ereader", "bare_storage", "copier", "vehicle",
+    "router", "home_printer", "ereader", "bare_storage", "copier",
     "appliance", "cooling_appliance", "other", "not_electronic",
 )
 APPLIANCE_CATEGORIES = ("appliance", "cooling_appliance")
@@ -52,7 +52,6 @@ DEFAULT_DESCRIPTIONS = {
     "ereader": "E-book readers",
     "bare_storage": "Loose drives, USB sticks and memory cards",
     "copier": "Office copiers and office multifunction printers",
-    "vehicle": "Cars and other vehicles",
     "appliance": "Household appliances without a cooling system",
     "cooling_appliance": "Refrigerators, freezers, air conditioners and dehumidifiers",
     "other": "Any other electronic item",

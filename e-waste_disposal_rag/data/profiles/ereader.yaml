@@ -1,6 +1,6 @@
 id: profile.ereader
 category: ereader
-author: null
+author: "Sowmyan14"
 items:
   - id: ereader-cards
     type: remove_media

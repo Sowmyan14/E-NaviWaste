@@ -1,6 +1,6 @@
 id: profile.cooling_appliance
 category: cooling_appliance
-author: null
+author: "Sowmyan14"
 items:
   - id: cooling_appliance-account
     type: account
@@ -22,7 +22,7 @@ items:
     show_when_escalated: false
   - id: cooling_appliance-door
     type: prepare
-    text: "Before discarding a refrigerator or freezer, take the door off so a child cannot be trapped"
+    text: "Before discarding a refrigerator or freezer, take the door off to prevent injuries or entrappment of children"
     basis: source
     source_ids: ["cpsc_fridge"]
     show_when_escalated: false

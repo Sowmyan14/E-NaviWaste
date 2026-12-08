@@ -15,17 +15,16 @@ RULES = (
      "Stop using and charging it; contact the maker, retailer or local household hazardous waste program. "
      "Call 911 if fire is imminent"),
     (2, "Work or school device", ADMIN, "Contact the IT team before changing anything"),
-    (3, "Vehicle", SHOP, "Ask for help removing personal data and connected accounts"),
-    (4, "High-sensitivity data", SANITIZE, "Ask for a certificate of sanitization"),
-    (5, "Bare drive, USB stick or memory card being disposed of", SANITIZE, "Hand it over intact"),
-    (6, "Office copier or multifunction printer", SANITIZE, "Ask how stored data will be cleared"),
-    (7, "Locked, dead or failed erase, and you will sell, donate or trade it in, or you report that it is not backed up",
+    (3, "High-sensitivity data", SANITIZE, "Ask for a certificate of sanitization"),
+    (4, "Bare drive, USB stick or memory card being disposed of", SANITIZE, "Hand it over intact"),
+    (5, "Office copier or multifunction printer", SANITIZE, "Ask how stored data will be cleared"),
+    (6, "Locked, dead or failed erase, and you will sell, donate or trade it in, or you report that it is not backed up",
      SHOP, "Bring proof of purchase and say you need the data protected"),
-    (8, "Locked, dead or failed erase, otherwise", SANITIZE, "Say it could not be erased"),
-    (9, "Computer with encryption off", SANITIZE, "Say the drive was not encrypted"),
-    (10, "Card or drive cannot be removed", SHOP, "Ask for removal or advice"),
+    (7, "Locked, dead or failed erase, otherwise", SANITIZE, "Say it could not be erased"),
+    (8, "Computer with encryption off", SANITIZE, "Say the drive was not encrypted"),
+    (9, "Card or drive cannot be removed", SHOP, "Ask for removal or advice"),
 )
-_LOCK_RULES = (7, 8)  # left out for appliances
+_LOCK_RULES = (6, 7)  # left out for appliances
 
 
 def _row(rule: tuple, applies: str) -> dict:
@@ -35,7 +34,7 @@ def _row(rule: tuple, applies: str) -> dict:
 
 
 def not_checked_rules() -> list[dict]:
-    """All ten rules, none checked (invalid object, or invalid whole request)."""
+    """All nine rules, none checked (invalid object, or invalid whole request)."""
     return [_row(rule, "not_checked") for rule in RULES]
 
 
@@ -65,30 +64,29 @@ def evaluate_rules(category: str, state: dict, intent: dict) -> list[dict]:
     """The ordered rule rows with applies set to yes, no or not_checked."""
     locked, at_risk = _locked(state, intent), _at_risk(intent)
     if locked == "yes" and at_risk == "yes":
-        r7 = "yes"
+        r6 = "yes"
     elif locked == "no" or at_risk == "no":
+        r6 = "no"
+    else:
+        r6 = "not_checked"
+    if locked == "yes" and r6 != "yes":
+        r7 = "yes"
+    elif locked == "no" or r6 == "yes":
         r7 = "no"
     else:
         r7 = "not_checked"
-    if locked == "yes" and r7 != "yes":
-        r8 = "yes"
-    elif locked == "no" or r7 == "yes":
-        r8 = "no"
-    else:
-        r8 = "not_checked"
     if category == "computer":
-        r9 = _answer_rule(state.get("disk_encryption"), "off", "on")
+        r8 = _answer_rule(state.get("disk_encryption"), "off", "on")
     else:
-        r9 = "no"
+        r8 = "no"
     applies = {
         1: _answer_rule(state.get("battery"), "swollen_or_damaged", "ok"),
         2: _answer_rule(state.get("ownership"), "work_school", "personal"),
-        3: "yes" if category == "vehicle" else "no",
-        4: _answer_rule(intent.get("data_sensitivity"), "high", "personal"),
-        5: "yes" if category == "bare_storage" else "no",
-        6: "yes" if category == "copier" else "no",
-        7: r7, 8: r8, 9: r9,
-        10: _answer_rule(state.get("stuck_part"), "yes", "no"),
+        3: _answer_rule(intent.get("data_sensitivity"), "high", "personal"),
+        4: "yes" if category == "bare_storage" else "no",
+        5: "yes" if category == "copier" else "no",
+        6: r6, 7: r7, 8: r8,
+        9: _answer_rule(state.get("stuck_part"), "yes", "no"),
     }
     skip = _LOCK_RULES if category in config.APPLIANCE_CATEGORIES else ()
     return [_row(rule, applies[rule[0]]) for rule in RULES if rule[0] not in skip]

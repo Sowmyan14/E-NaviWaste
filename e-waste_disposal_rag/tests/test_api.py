@@ -55,7 +55,7 @@ def test_v02_to_v08_whole_request_failures(run):
     for code, request in cases.items():
         response = run(request)
         assert response["results"] == [] and code in [e["code"] for e in response["errors"]], code
-        assert len(response["next_steps"]) == 10 and all(s["applies"] == "not_checked" for s in response["next_steps"])
+        assert len(response["next_steps"]) == 9 and all(s["applies"] == "not_checked" for s in response["next_steps"])
 
 
 def test_v05_one_bad_object_does_not_fail_the_other(run):
@@ -66,7 +66,7 @@ def test_v05_one_bad_object_does_not_fail_the_other(run):
     assert second["status"] == "guidance"
     assert set(first) == set(second)  # an invalid object keeps every result key
     assert first["device"] is None and first["escalation"] is None and first["checklist"] == []
-    assert len(first["next_steps"]) == 10 and all(s["kind"] == "rule" for s in first["next_steps"])
+    assert len(first["next_steps"]) == 9 and all(s["kind"] == "rule" for s in first["next_steps"])
 
 
 def test_v06_confidence_out_of_range(run):
@@ -170,9 +170,9 @@ def test_r02_administrator_has_no_link_and_no_maker_link(run):
     assert result["maker_link"] is None
 
 
-@pytest.mark.parametrize("label,destination", [("car", "device_shop"), ("usb stick", "sanitization_service"),
+@pytest.mark.parametrize("label,destination", [("usb stick", "sanitization_service"),
                                                ("photocopier", "sanitization_service")])
-def test_r03_r05_r06_category_rules(run, label, destination):
+def test_r05_r06_category_rules(run, label, destination):
     result = only(run(with_label(label)))
     assert result["status"] == "escalate" and result["escalation"]["destination"] == destination
 
@@ -189,7 +189,7 @@ def test_r07_device_shop_links_reviewed_maker_page(run):
     assert result["escalation"]["destination"] == "device_shop"
     assert result["escalation"]["links"][0]["url"] == "https://example.invalid/apple-phone"
     assert result["maker_link"] == "https://example.invalid/apple-phone"
-    assert applies(result)[7] == "yes" and applies(result)[8] == "no"
+    assert applies(result)[6] == "yes" and applies(result)[7] == "no"
 
 
 def test_r14_two_reasons(run):
@@ -200,13 +200,13 @@ def test_r14_two_reasons(run):
 def test_r15_washer_dead_gets_guidance_and_omits_lock_rules(run):
     result = only(run(with_label("washer", state={"powers_on": "no"})))
     assert result["status"] == "guidance"
-    assert sorted(applies(result)) == [1, 2, 3, 4, 5, 6, 9, 10]
+    assert sorted(applies(result)) == [1, 2, 3, 4, 5, 8, 9]
     assert "Contact the maker's support or a local appliance recycler." in result["notices"]
 
 
 def test_r16_no_answers_lists_assumptions_and_questions(run):
     result = only(run(base_request()))
-    assert {k for k, v in applies(result).items() if v == "not_checked"} == {1, 2, 4, 7, 8, 10}
+    assert {k for k, v in applies(result).items() if v == "not_checked"} == {1, 2, 3, 6, 7, 9}
     fields = [a["field"] for a in result["assumptions"]]
     assert fields == ["state.battery", "state.ownership", "state.powers_on", "state.can_unlock", "state.stuck_part",
                       "intent.disposal_route", "intent.backup_status", "intent.data_sensitivity",
@@ -352,9 +352,9 @@ def test_cooling_appliance_with_profile_uses_only_its_own_items(run):
 
 def test_next_steps_rules_then_reviewed_scenarios_in_file_order(run):
     steps = only(run(base_request()))["next_steps"]
-    assert [s["order"] for s in steps[:10]] == list(range(1, 11))
-    assert [s["condition"] for s in steps[10:]] == ["FAKE battery scenario", "FAKE any scenario", "FAKE phone scenario"]
-    assert steps[10]["handled_by"] == "rule_1"
+    assert [s["order"] for s in steps[:9]] == list(range(1, 10))
+    assert [s["condition"] for s in steps[9:]] == ["FAKE battery scenario", "FAKE any scenario", "FAKE phone scenario"]
+    assert steps[9]["handled_by"] == "rule_1"
 
 
 def test_battery_scenario_not_shown_for_bare_storage_and_scenarios_not_for_not_electronic(run):

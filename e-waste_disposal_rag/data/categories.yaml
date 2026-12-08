@@ -4,103 +4,96 @@
   category: phone_tablet
   description: "Mobile phones and tablets"
   synonyms: ["smartphone", "phone", "mobile phone", "cell phone", "iphone", "tablet", "ipad"]
-  author: null
+  author: "Sowmyan14"
   review: null
 
 - id: category.computer
   category: computer
   description: "Laptops and desktop computers"
-  synonyms: ["laptop", "desktop computer", "computer", "pc", "notebook computer", "chromebook"]
-  author: null
+  synonyms: ["laptop", "desktop computer", "computer", "pc", "notebook computer"]
+  author: "Sowmyan14"
   review: null
 
 - id: category.smartwatch
   category: smartwatch
   description: "Smartwatches and wearable trackers"
   synonyms: ["smartwatch", "smart watch", "fitness tracker"]
-  author: null
+  author: "Sowmyan14"
   review: null
 
 - id: category.game_console
   category: game_console
   description: "Home and handheld game consoles"
   synonyms: ["game console", "gaming console", "playstation", "xbox", "nintendo switch"]
-  author: null
+  author: "Sowmyan14"
   review: null
 
 - id: category.tv_streaming
   category: tv_streaming
   description: "Televisions, streaming devices and smart speakers"
   synonyms: ["television", "tv", "smart tv", "streaming stick", "smart speaker"]
-  author: null
+  author: "Sowmyan14"
   review: null
 
 - id: category.router
   category: router
   description: "Home network routers"
-  synonyms: ["router", "wifi router", "wi fi router"]
-  author: null
+  synonyms: ["router", "wifi router", "wi fi router", "wi-fi router", "internet router"]
+  author: "Sowmyan14"
   review: null
 
 - id: category.home_printer
   category: home_printer
   description: "Home printers, including home all-in-one printers"
   synonyms: ["printer", "inkjet printer", "laser printer"]
-  author: null
+  author: "Sowmyan14"
   review: null
 
 - id: category.ereader
   category: ereader
   description: "E-book readers"
-  synonyms: ["e reader", "ereader", "kindle"]
-  author: null
+  synonyms: ["e reader", "ereader", "kindle", "e-reader"]
+  author: "Sowmyan14"
   review: null
 
 - id: category.bare_storage
   category: bare_storage
   description: "Loose drives, USB sticks and memory cards"
-  synonyms: ["hard drive", "ssd", "usb stick", "usb flash drive", "flash drive", "memory card", "sd card"]
-  author: null
+  synonyms: ["hard drive", "ssd", "usb stick", "usb flash drive", "flash drive", "memory card", "sd card", "external disk"]
+  author: "Sowmyan14"
   review: null
 
 - id: category.copier
   category: copier
   description: "Office copiers and office multifunction printers"
   synonyms: ["copier", "photocopier", "office copier"]
-  author: null
-  review: null
-
-- id: category.vehicle
-  category: vehicle
-  description: "Cars and other vehicles"
-  synonyms: ["car", "vehicle"]
-  author: null
+  author: "Sowmyan14"
   review: null
 
 - id: category.appliance
   category: appliance
   description: "Household appliances without a cooling system"
   synonyms: ["washing machine", "washer", "dryer", "oven", "microwave", "robot vacuum"]
-  author: null
+  author: "Sowmyan14"
   review: null
 
 - id: category.cooling_appliance
   category: cooling_appliance
   description: "Refrigerators, freezers, air conditioners and dehumidifiers"
   synonyms: ["refrigerator", "fridge", "freezer", "window air conditioner", "dehumidifier"]
-  author: null
+  author: "Sowmyan14"
   review: null
 
 - id: category.other
   category: other
   description: "Any other electronic item"
   synonyms: []
-  author: null
+  author: "Sowmyan14"
   review: null
 
 - id: category.not_electronic
   category: not_electronic
   description: "Not an electronic item"
   synonyms: []
-  author: null
+  author: "Sowmyan14"
   review: null

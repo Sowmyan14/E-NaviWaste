@@ -102,7 +102,7 @@ The only images accepted are the two above. Photos can show private details such
 
 The classifier can return any label, so code and the VLM connect it to a fixed set of guideline categories. Checklists and rules attach to categories, never to raw labels.
 
-Category IDs: phone\_tablet, computer, smartwatch, game\_console, tv\_streaming, router, home\_printer, ereader, bare\_storage, copier, vehicle, appliance, cooling\_appliance, other and not\_electronic.
+Category IDs: phone\_tablet, computer, smartwatch, game\_console, tv\_streaming, router, home\_printer, ereader, bare\_storage, copier, appliance, cooling\_appliance, other and not\_electronic.
 
 If the classifier accepts a list of candidate labels, give it the synonym list first. Then apply these in order:
 
@@ -173,22 +173,21 @@ A second person reviews this checklist like any other. Until then, the response 
 - **Device shop:** the maker's support or an authorized repair provider. Use it to regain access or deal with hardware. A repair is not proof of erasure.
 - **Sanitization service:** an R2 or e-Stewards certified recycler that covers data sanitization. Use it when the data must be destroyed or you need proof.
 
-Code checks these rules from the top. The first match sets the destination, and later matches are listed as extra reasons. Every response shows this table, in order, as next\_steps so the user knows what to do next. Each row is marked yes, no or not\_checked (the answer was not sent). Rules 7 and 8 are left out for appliances.
+Code checks these rules from the top. The first match sets the destination, and later matches are listed as extra reasons. Every response shows this table, in order, as next\_steps so the user knows what to do next. Each row is marked yes, no or not\_checked (the answer was not sent). Rules 6 and 7 are left out for appliances.
 
 | Order | Condition | Go to | What to do |
 | --- | --- | --- | --- |
 | 1 | Battery swollen, damaged, punctured, leaking or hot | Battery handling | Stop using and charging it; contact the maker, retailer or local household hazardous waste program. Call 911 if fire is imminent |
 | 2 | Work or school device | Administrator | Contact the IT team before changing anything |
-| 3 | Vehicle | Device shop (dealer) | Ask for help removing personal data and connected accounts |
-| 4 | High-sensitivity data | Sanitization service | Ask for a certificate of sanitization |
-| 5 | Bare drive, USB stick or memory card being disposed of | Sanitization service | Hand it over intact |
-| 6 | Office copier or multifunction printer | Sanitization service, or the leasing company's technician | Ask how stored data will be cleared |
-| 7 | Locked, dead or failed erase, and you will sell, donate or trade it in, or you report that it is not backed up | Device shop | Bring proof of purchase and say you need the data protected |
-| 8 | Locked, dead or failed erase, otherwise | Sanitization service | Say it could not be erased |
-| 9 | Computer with encryption off | Sanitization service | Say the drive was not encrypted |
-| 10 | Card or drive cannot be removed | Device shop | Ask for removal or advice |
+| 3 | High-sensitivity data | Sanitization service | Ask for a certificate of sanitization |
+| 4 | Bare drive, USB stick or memory card being disposed of | Sanitization service | Hand it over intact |
+| 5 | Office copier or multifunction printer | Sanitization service, or the leasing company's technician | Ask how stored data will be cleared |
+| 6 | Locked, dead or failed erase, and you will sell, donate or trade it in, or you report that it is not backed up | Device shop | Bring proof of purchase and say you need the data protected |
+| 7 | Locked, dead or failed erase, otherwise | Sanitization service | Say it could not be erased |
+| 8 | Computer with encryption off | Sanitization service | Say the drive was not encrypted |
+| 9 | Card or drive cannot be removed | Device shop | Ask for removal or advice |
 
-Rules 7 and 8 skip the two appliance categories. A locked, dead or failed appliance gets guidance that points to the maker's support or an appliance recycler.
+Rules 6 and 7 skip the two appliance categories. A locked, dead or failed appliance gets guidance that points to the maker's support or an appliance recycler.
 
 Before choosing a provider:
 
@@ -206,12 +205,12 @@ After the ordered rules, next\_steps also lists the scenarios for the detected c
 | --- | --- | --- | --- |
 | Any with a battery | Battery is swollen, damaged, punctured, leaking, hot or smoking | Stop using and charging it. Contact the maker, retailer or household hazardous waste program before moving it, then take it where they direct. Never put it in household trash or recycling. Call 911 if fire is imminent | Rule 1 |
 | Any | Work or school device | IT administrator, before changing anything | Rule 2 |
-| Any | Business, health or financial data that is highly sensitive | Sanitization service; ask for a certificate | Rule 4 |
-| Phone or tablet | Locked, will not turn on or erase fails | Device shop if selling, donating, trading in or not backed up; otherwise sanitization service | Rules 7 and 8 |
-| Phone or tablet | SIM or memory card is stuck | Device shop | Rule 10 |
-| Computer | Locked, will not start or erase fails | Device shop or sanitization service, as for phones | Rules 7 and 8 |
-| Computer | Disk encryption is off | Sanitization service | Rule 9 |
-| Computer | Drive or card cannot be removed when it needs to be | Device shop | Rule 10 |
+| Any | Business, health or financial data that is highly sensitive | Sanitization service; ask for a certificate | Rule 3 |
+| Phone or tablet | Locked, will not turn on or erase fails | Device shop if selling, donating, trading in or not backed up; otherwise sanitization service | Rules 6 and 7 |
+| Phone or tablet | SIM or memory card is stuck | Device shop | Rule 9 |
+| Computer | Locked, will not start or erase fails | Device shop or sanitization service, as for phones | Rules 6 and 7 |
+| Computer | Disk encryption is off | Sanitization service | Rule 8 |
+| Computer | Drive or card cannot be removed when it needs to be | Device shop | Rule 9 |
 | Smartwatch | Cannot unpair it or remove it from your account | Maker's support | Warning |
 | Game console | Cannot sign in or deactivate it | Maker's support | Warning |
 | Smart TV, streaming device or speaker | Cannot reset it or remove it from your account | Maker's support | Warning |
@@ -220,9 +219,8 @@ After the ordered rules, next\_steps also lists the scenarios for the detected c
 | Printer | It has a drive you cannot clear | Sanitization service | Warning |
 | Printer | Ink or toner is leaking | Bag the cartridge without shaking it; ask the maker's recycling program or a recycler | Warning |
 | E-reader | Cannot deregister it | Maker's support | Warning |
-| Bare drive, USB stick or memory card | Being disposed of, working or damaged | Sanitization service; hand it over intact | Rule 5 |
-| Office copier | Being disposed of or returned | Leasing company's technician or sanitization service | Rule 6 |
-| Vehicle | Being sold, traded in or scrapped | Dealer | Rule 3 |
+| Bare drive, USB stick or memory card | Being disposed of, working or damaged | Sanitization service; hand it over intact | Rule 4 |
+| Office copier | Being disposed of or returned | Leasing company's technician or sanitization service | Rule 5 |
 | Household appliance | Cannot reset it, or the cord or casing is damaged | Maker's support or an appliance recycler; do not use it | Warning |
 | Cooling appliance | Being discarded, especially if leaking or damaged | Recycler that recovers refrigerant; do not remove parts yourself | Warning |
 | Other | May hold data you cannot erase | Sanitization service | Warning |
@@ -487,7 +485,6 @@ Write these to categories.yaml with review set to null.
 | ereader | E-book readers | e reader, ereader, kindle |
 | bare\_storage | Loose drives, USB sticks and memory cards | hard drive, ssd, usb stick, usb flash drive, flash drive, memory card, sd card |
 | copier | Office copiers and office multifunction printers | copier, photocopier, office copier |
-| vehicle | Cars and other vehicles | car, vehicle |
 | appliance | Household appliances without a cooling system | washing machine, washer, dryer, oven, microwave, robot vacuum |
 | cooling\_appliance | Refrigerators, freezers, air conditioners and dehumidifiers | refrigerator, fridge, freezer, window air conditioner, dehumidifier |
 | other | Any other electronic item | none |
@@ -515,20 +512,19 @@ An answer that is missing or unknown counts as not sent. Assumed values are neve
 | --- | --- | --- | --- | --- |
 | 1 | battery swollen\_or\_damaged | battery ok | not\_checked | battery\_handling |
 | 2 | ownership work\_school | ownership personal | not\_checked | administrator |
-| 3 | category vehicle | any other category | none | device\_shop |
-| 4 | data\_sensitivity high | data\_sensitivity personal | not\_checked | sanitization\_service |
-| 5 | category bare\_storage | any other category | none | sanitization\_service |
-| 6 | category copier | any other category | none | sanitization\_service |
-| 7 | locked yes and at\_risk yes | locked no, or at\_risk no | not\_checked | device\_shop |
-| 8 | locked yes and rule 7 is not yes | locked no, or rule 7 yes | not\_checked | sanitization\_service |
-| 9 | category computer and disk\_encryption off | other category, or disk\_encryption on | not\_checked | sanitization\_service |
-| 10 | stuck\_part yes | stuck\_part no | not\_checked | device\_shop |
+| 3 | data\_sensitivity high | data\_sensitivity personal | not\_checked | sanitization\_service |
+| 4 | category bare\_storage | any other category | none | sanitization\_service |
+| 5 | category copier | any other category | none | sanitization\_service |
+| 6 | locked yes and at\_risk yes | locked no, or at\_risk no | not\_checked | device\_shop |
+| 7 | locked yes and rule 6 is not yes | locked no, or rule 6 yes | not\_checked | sanitization\_service |
+| 8 | category computer and disk\_encryption off | other category, or disk\_encryption on | not\_checked | sanitization\_service |
+| 9 | stuck\_part yes | stuck\_part no | not\_checked | device\_shop |
 
-Rules 7 and 8 are omitted for appliance and cooling\_appliance. The first yes sets escalation.destination; every yes appears in escalation.reasons. Take condition and what\_to\_do text from the rules table above, stored as constants in rules.py.
+Rules 6 and 7 are omitted for appliance and cooling\_appliance. The first yes sets escalation.destination; every yes appears in escalation.reasons. Take condition and what\_to\_do text from the rules table above, stored as constants in rules.py.
 
 ### Response assembly
 
-**next\_steps** lists the rules in order, then reviewed scenarios for the category in file order. Show scenarios for any device to every category except not\_electronic, and the battery scenario to every category except bare\_storage and not\_electronic. An object that fails validation gets all ten rules as not\_checked and no scenarios.
+**next\_steps** lists the rules in order, then reviewed scenarios for the category in file order. Show scenarios for any device to every category except not\_electronic, and the battery scenario to every category except bare\_storage and not\_electronic. An object that fails validation gets all nine rules as not\_checked and no scenarios.
 
 **Checklist selection**
 
@@ -617,7 +613,7 @@ review: null
 
 - A record is visible only if author and reviewer are filled and differ, the SHA-256 of its canonical JSON without review matches, today is within 90 days of reviewed\_on, and it has the URL or text it needs. A source item also needs at least one source\_id.
 - Reviewed records are profiles, synonym sets, maker links, scenarios and passages. Referral links and rule text do not need this gate.
-- Seed profiles from the tailoring, appliance and general tables, one action per item. The shared opening advice goes in \_common.yaml; do not repeat it in a category profile. Copier, vehicle and other have no category profile.
+- Seed profiles from the tailoring, appliance and general tables, one action per item. The shared opening advice goes in \_common.yaml; do not repeat it in a category profile. Copier and other have no category profile.
 - Set show\_when\_escalated only on battery handling, keeping the item out of household trash, and handing storage over intact.
 - Seed maker\_links for: phone\_tablet and smartwatch (apple, google, samsung); computer (microsoft, apple, google); game\_console (sony or playstation, microsoft or xbox, nintendo); tv\_streaming (amazon, roku, samsung, google); router (netgear); home\_printer (hp); ereader (amazon).
 - Seed scenarios.yaml from the scenario table.
@@ -724,7 +720,7 @@ The base request is the example under System input: one Apple phone, label smart
 | ID | Change | Expected |
 | --- | --- | --- |
 | V01 | None | One result, no errors |
-| V02 | Unknown top-level field | No results; unknown\_field; ten rules not\_checked |
+| V02 | Unknown top-level field | No results; unknown\_field; nine rules not\_checked |
 | V03 | Annotated image has another size | No results; image\_size\_mismatch |
 | V04 | Image is not JPEG or PNG | No results; image\_unreadable |
 | V05 | Two objects; one mask point outside the photo | That object needs\_info with invalid\_mask; the other is processed |
@@ -751,21 +747,20 @@ The base request is the example under System input: one Apple phone, label smart
 | S07 | confidence 0.10; battery swollen\_or\_damaged | escalate to battery\_handling; confirmation needed |
 | R01 | battery swollen\_or\_damaged | Rule 1; battery\_handling |
 | R02 | ownership work\_school | Rule 2; administrator |
-| R03 | label car | Rule 3; device\_shop |
-| R04 | data\_sensitivity high | Rule 4; sanitization\_service |
-| R05 | label usb stick; route recycle | Rule 5; sanitization\_service |
-| R06 | label photocopier | Rule 6; sanitization\_service |
-| R07 | powers\_on no; route sell | Rule 7 yes, rule 8 no; device\_shop |
-| R08 | powers\_on no; route recycle; backup done | Rule 8 yes, rule 7 no; sanitization\_service |
-| R09 | can\_unlock no; backup not\_done | Rule 7 |
-| R10 | powers\_on no; no route or backup | Rule 8 yes, rule 7 not\_checked |
-| R11 | label laptop; disk\_encryption off | Rule 9 |
-| R12 | Phone; disk\_encryption off | Rule 9 no; guidance |
-| R13 | stuck\_part yes | Rule 10; device\_shop |
+| R04 | data\_sensitivity high | Rule 3; sanitization\_service |
+| R05 | label usb stick; route recycle | Rule 4; sanitization\_service |
+| R06 | label photocopier | Rule 5; sanitization\_service |
+| R07 | powers\_on no; route sell | Rule 6 yes, rule 7 no; device\_shop |
+| R08 | powers\_on no; route recycle; backup done | Rule 7 yes, rule 6 no; sanitization\_service |
+| R09 | can\_unlock no; backup not\_done | Rule 6 |
+| R10 | powers\_on no; no route or backup | Rule 7 yes, rule 6 not\_checked |
+| R11 | label laptop; disk\_encryption off | Rule 8 |
+| R12 | Phone; disk\_encryption off | Rule 8 no; guidance |
+| R13 | stuck\_part yes | Rule 9; device\_shop |
 | R14 | Swollen battery and work device | battery\_handling; reasons 1 and 2 |
-| R15 | label washer; powers\_on no | guidance; rules 7 and 8 omitted |
-| R16 | No answers | Rules 1, 2, 4, 7, 8 and 10 not\_checked; no escalation |
-| R17 | powers\_on yes; can\_unlock yes | Rules 7 and 8 no |
+| R15 | label washer; powers\_on no | guidance; rules 6 and 7 omitted |
+| R16 | No answers | Rules 1, 2, 3, 6, 7 and 9 not\_checked; no escalation |
+| R17 | powers\_on yes; can\_unlock yes | Rules 6 and 7 no |
 | C01 | Reviewed phone and common fixtures | Source category; sorted; account items before erase |
 | C02 | Nothing reviewed | Source none; referral notice |
 | C03 | Profile edited after approval | Hidden; general checklist used if reviewed |
@@ -825,9 +820,8 @@ This lists what you asked for, what was assumed and what was chosen for you whil
 | --- | --- | --- |
 | Q1 | Does your segmentation output polygons in pixel coordinates, with both images the same size? | Assumes yes; the coding agent stops if the format differs |
 | Q2 | Are your users in the United States? | Uses 911, EPA, R2 and e-Stewards, alongside UK NCSC guidance |
-| Q3 | Should every bare drive being disposed of go to a sanitization service? | Yes. Rule 5 overrides the "wipe it" choice in your tailoring row, and no input says the drive is being kept |
+| Q3 | Should every bare drive being disposed of go to a sanitization service? | Yes. Rule 4 overrides the "wipe it" choice in your tailoring row, and no input says the drive is being kept |
 | Q4 | May checklist sorting reorder your rows? | Moves account sign-out ahead of the maker's reset page, as Safety rules require |
-| Q5 | Do you still want copiers and vehicles? | Their tailoring rows are gone, but the categories, rules 3 and 6 and the scenarios remain |
 | Q6 | Is 0.25 low enough to accept? | Weak classifier results at 0.25 or above are not confirmed, including model-matched categories |
 | Q7 | Who reviews content, and may items restate vendor facts? | Without a reviewer, no checklist or explanation appears |
 | Q8 | Can two phrases in your rows be fixed? | "Take of bands" reads as take off; the computer row's file backup sentence is unclear. Both are unchanged |
@@ -867,11 +861,11 @@ This lists what you asked for, what was assumed and what was chosen for you whil
 | # | Choice | Reason or alternative |
 | --- | --- | --- |
 | C1 | Preparation checklists instead of reset steps; vendor pages are links only | Exact model is unknown and vendor text is not reused |
-| C2 | Fifteen fixed category IDs | Rules and checklists need a closed set |
+| C2 | Fourteen fixed category IDs | Rules and checklists need a closed set |
 | C3 | One short human-checked checklist per category, plus common and general lists | Replaces per-model procedure cards |
-| C4 | Separate appliance and cooling\_appliance categories, without lock rules 7 and 8 | A sanitization service does not suit a locked appliance |
+| C4 | Separate appliance and cooling\_appliance categories, without lock rules 6 and 7 | A sanitization service does not suit a locked appliance |
 | C5 | An appliance with no reviewed checklist gets only a referral | The general list is written for data devices |
-| C6 | No category checklist for copier, vehicle or other | Copiers and vehicles escalate; other uses the general list |
+| C6 | No category checklist for copier or other | Copiers escalate; other uses the general list |
 | C7 | Content is hidden until a second person approves it, and expires after 90 days, with no override | An override would let unchecked advice appear |
 | C8 | Referral links and rule text skip the review gate | Escalation must work before content exists |
 | C9 | Model identification and the other later sources are postponed | This version uses category and brand only |
@@ -881,7 +875,7 @@ This lists what you asked for, what was assumed and what was chosen for you whil
 | # | Choice | Reason or alternative |
 | --- | --- | --- |
 | D1 | Code decides escalation; the model never does | Rules can be tested |
-| D2 | Ten rules in a fixed order; the first match sets the destination | All matches are still listed |
+| D2 | Nine rules in a fixed order; the first match sets the destination | All matches are still listed |
 | D3 | Definitions of locked and at\_risk, and how not\_checked is decided | See Rule logic |
 | D4 | Missing answers take assumed values and never trigger escalation | Alternative: block guidance until answered |
 | D5 | An escalation match wins over a pending confirmation | A wrong label may escalate needlessly |

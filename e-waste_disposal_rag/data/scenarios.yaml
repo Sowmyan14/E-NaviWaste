@@ -6,7 +6,7 @@
   condition: "Battery is swollen, damaged, punctured, leaking, hot or smoking"
   go_to_text: "Stop using and charging it. Contact the maker, retailer or household hazardous waste program before moving it, then take it where they direct. Never put it in household trash or recycling. Call 911 if fire is imminent"
   handled_by: rule_1
-  author: null
+  author: "Sowmyan14"
   review: null
 
 - id: scenario.02
@@ -15,7 +15,7 @@
   condition: "Work or school device"
   go_to_text: "IT administrator, before changing anything"
   handled_by: rule_2
-  author: null
+  author: "Sowmyan14"
   review: null
 
 - id: scenario.03
@@ -23,17 +23,17 @@
   categories: []
   condition: "Business, health or financial data that is highly sensitive"
   go_to_text: "Sanitization service; ask for a certificate"
-  handled_by: rule_4
-  author: null
+  handled_by: rule_3
+  author: "Sowmyan14"
   review: null
 
 - id: scenario.04
   scope: category
   categories: ["phone_tablet"]
   condition: "Locked, will not turn on or erase fails"
-  go_to_text: "Device shop if selling, donating, trading in or not backed up; otherwise sanitization service"
-  handled_by: rule_7_8
-  author: null
+  go_to_text: "Device shop if selling, donating, trading in, or not backed up so the shop can fix it; otherwise sanitization service"
+  handled_by: rule_6_7
+  author: "Sowmyan14"
   review: null
 
 - id: scenario.05
@@ -41,8 +41,8 @@
   categories: ["phone_tablet"]
   condition: "SIM or memory card is stuck"
   go_to_text: "Device shop"
-  handled_by: rule_10
-  author: null
+  handled_by: rule_9
+  author: "Sowmyan14"
   review: null
 
 - id: scenario.06
@@ -50,8 +50,8 @@
   categories: ["computer"]
   condition: "Locked, will not start or erase fails"
   go_to_text: "Device shop or sanitization service, as for phones"
-  handled_by: rule_7_8
-  author: null
+  handled_by: rule_6_7
+  author: "Sowmyan14"
   review: null
 
 - id: scenario.07
@@ -59,8 +59,8 @@
   categories: ["computer"]
   condition: "Disk encryption is off"
   go_to_text: "Sanitization service"
-  handled_by: rule_9
-  author: null
+  handled_by: rule_8
+  author: "Sowmyan14"
   review: null
 
 - id: scenario.08
@@ -68,8 +68,8 @@
   categories: ["computer"]
   condition: "Drive or card cannot be removed when it needs to be"
   go_to_text: "Device shop"
-  handled_by: rule_10
-  author: null
+  handled_by: rule_9
+  author: "Sowmyan14"
   review: null
 
 - id: scenario.09
@@ -78,7 +78,7 @@
   condition: "Cannot unpair it or remove it from your account"
   go_to_text: "Maker's support"
   handled_by: warning
-  author: null
+  author: "Sowmyan14"
   review: null
 
 - id: scenario.10
@@ -87,7 +87,7 @@
   condition: "Cannot sign in or deactivate it"
   go_to_text: "Maker's support"
   handled_by: warning
-  author: null
+  author: "Sowmyan14"
   review: null
 
 - id: scenario.11
@@ -96,7 +96,7 @@
   condition: "Cannot reset it or remove it from your account"
   go_to_text: "Maker's support"
   handled_by: warning
-  author: null
+  author: "Sowmyan14"
   review: null
 
 - id: scenario.12
@@ -105,7 +105,7 @@
   condition: "Screen is cracked, or it is an old tube (CRT) TV"
   go_to_text: "Do not take it apart; ask an e-waste recycler or household hazardous waste program how to hand it in"
   handled_by: warning
-  author: null
+  author: "Sowmyan14"
   review: null
 
 - id: scenario.13
@@ -114,7 +114,7 @@
   condition: "Cannot factory reset it"
   go_to_text: "Maker's support, or a sanitization service"
   handled_by: warning
-  author: null
+  author: "Sowmyan14"
   review: null
 
 - id: scenario.14
@@ -123,16 +123,16 @@
   condition: "It has a drive you cannot clear"
   go_to_text: "Sanitization service"
   handled_by: warning
-  author: null
+  author: "Sowmyan14"
   review: null
 
 - id: scenario.15
   scope: category
   categories: ["home_printer"]
   condition: "Ink or toner is leaking"
-  go_to_text: "Bag the cartridge without shaking it; ask the maker's recycling program or a recycler"
+  go_to_text: "Bag the cartridge without shaking it; ask the maker's recycling program or a certified recycler"
   handled_by: warning
-  author: null
+  author: "Sowmyan14"
   review: null
 
 - id: scenario.16
@@ -141,7 +141,7 @@
   condition: "Cannot deregister it"
   go_to_text: "Maker's support"
   handled_by: warning
-  author: null
+  author: "Sowmyan14"
   review: null
 
 - id: scenario.17
@@ -149,8 +149,8 @@
   categories: ["bare_storage"]
   condition: "Being disposed of, working or damaged"
   go_to_text: "Sanitization service; hand it over intact"
-  handled_by: rule_5
-  author: null
+  handled_by: rule_4
+  author: "Sowmyan14"
   review: null
 
 - id: scenario.18
@@ -158,17 +158,8 @@
   categories: ["copier"]
   condition: "Being disposed of or returned"
   go_to_text: "Leasing company's technician or sanitization service"
-  handled_by: rule_6
-  author: null
-  review: null
-
-- id: scenario.19
-  scope: category
-  categories: ["vehicle"]
-  condition: "Being sold, traded in or scrapped"
-  go_to_text: "Dealer"
-  handled_by: rule_3
-  author: null
+  handled_by: rule_5
+  author: "Sowmyan14"
   review: null
 
 - id: scenario.20
@@ -177,7 +168,7 @@
   condition: "Cannot reset it, or the cord or casing is damaged"
   go_to_text: "Maker's support or an appliance recycler; do not use it"
   handled_by: warning
-  author: null
+  author: "Sowmyan14"
   review: null
 
 - id: scenario.21
@@ -186,7 +177,7 @@
   condition: "Being discarded, especially if leaking or damaged"
   go_to_text: "Recycler that recovers refrigerant; do not remove parts yourself"
   handled_by: warning
-  author: null
+  author: "Sowmyan14"
   review: null
 
 - id: scenario.22
@@ -195,5 +186,5 @@
   condition: "May hold data you cannot erase"
   go_to_text: "Sanitization service"
   handled_by: warning
-  author: null
+  author: "Sowmyan14"
   review: null

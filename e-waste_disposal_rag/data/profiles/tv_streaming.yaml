@@ -1,10 +1,10 @@
 id: profile.tv_streaming
 category: tv_streaming
-author: null
+author: "Sowmyan14"
 items:
   - id: tv_streaming-app
     type: account
-    text: "Remove it from the companion app"
+    text: "Remove it from the companion/helper app"
     basis: source
     source_ids: ["google_cast_reset", "vendor_roku"]
     show_when_escalated: false

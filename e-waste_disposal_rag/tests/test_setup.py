@@ -9,4 +9,4 @@ def test_fts5_available():
 
 
 def test_category_ids_unique():
-    assert len(set(config.CATEGORY_IDS)) == len(config.CATEGORY_IDS) == 15
+    assert len(set(config.CATEGORY_IDS)) == len(config.CATEGORY_IDS) == 14

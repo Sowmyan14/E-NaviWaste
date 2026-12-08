@@ -13,7 +13,7 @@ from ewaste_rag.ollama_client import (ModelTimeout, ModelUnavailable, NullClient
 
 from fakes import FakeModel, offline
 
-SYN = {"smartphone": "phone_tablet", "mobile phone": "phone_tablet", "car": "vehicle", "router": "router"}
+SYN = {"smartphone": "phone_tablet", "mobile phone": "phone_tablet", "photocopier": "copier", "router": "router"}
 DESC = config.DEFAULT_DESCRIPTIONS
 IMAGES = [b"full", b"annotated"]
 
