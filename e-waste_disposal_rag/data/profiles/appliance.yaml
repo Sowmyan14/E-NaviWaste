@@ -18,18 +18,18 @@ items:
     type: prepare
     text: "Unplug it and empty it"
     basis: source
-    source_ids: []
+    source_ids: ["whirlpool_recycling"]
     show_when_escalated: false
   - id: appliance-no-disassembly
     type: handling
     text: "Do not take it apart"
     basis: source
-    source_ids: []
+    source_ids: ["whirlpool_recycling"]
     show_when_escalated: false
   - id: appliance-take-back
     type: recycle
     text: "Arrange retailer take-back or a local appliance recycler"
     basis: source
-    source_ids: []
+    source_ids: ["epa_rad"]
     show_when_escalated: false
 review: null

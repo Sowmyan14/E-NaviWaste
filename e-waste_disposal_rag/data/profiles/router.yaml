@@ -12,24 +12,6 @@ items:
     type: erase
     text: "Follow the maker's factory reset page to clear network settings"
     basis: source
-    source_ids: []
-    show_when_escalated: false
-  - id: router-password
-    type: prepare
-    text: "Change the network password"
-    basis: source
-    source_ids: []
-    show_when_escalated: false
-  - id: router-network-id
-    type: prepare
-    text: "Keep a copy of the network ID"
-    basis: source
-    source_ids: []
-    show_when_escalated: false
-  - id: router-devices
-    type: prepare
-    text: "Update all devices connected to the router"
-    basis: source
-    source_ids: []
+    source_ids: ["vendor_netgear"]
     show_when_escalated: false
 review: null

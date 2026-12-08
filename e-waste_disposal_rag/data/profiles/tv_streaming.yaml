@@ -6,24 +6,24 @@ items:
     type: account
     text: "Remove it from the companion app"
     basis: source
-    source_ids: []
+    source_ids: ["google_cast_reset", "vendor_roku"]
     show_when_escalated: false
   - id: tv_streaming-apps
     type: account
     text: "Sign out of apps"
     basis: source
-    source_ids: []
+    source_ids: ["samsung_tv_signout"]
     show_when_escalated: false
   - id: tv_streaming-reset
     type: erase
     text: "Follow the maker's reset page"
     basis: source
-    source_ids: []
+    source_ids: ["vendor_roku", "samsung_tv_reset", "google_cast_reset", "vendor_amazon"]
     show_when_escalated: false
   - id: tv_streaming-wires
     type: prepare
     text: "Remove all wires from the system"
-    basis: source
+    basis: design
     source_ids: []
     show_when_escalated: false
 review: null

@@ -6,36 +6,36 @@ items:
     type: erase
     text: "Clear network settings and job history using the maker's page"
     basis: source
-    source_ids: []
+    source_ids: ["vendor_hp"]
     show_when_escalated: false
   - id: home_printer-recycling
     type: recycle
     text: "Check if the company has a free recycling service"
     basis: source
-    source_ids: []
+    source_ids: ["hp_recycling"]
     show_when_escalated: false
   - id: home_printer-storage
     type: erase
     text: "Check if the printer has a storage device and wipe sensitive data from it"
     basis: source
-    source_ids: []
+    source_ids: ["ftc_copier"]
     show_when_escalated: false
   - id: home_printer-ink
     type: prepare
     text: "Take out ink and toner and put them in separate packaging"
     basis: source
-    source_ids: []
+    source_ids: ["hp_printer_disposal", "hp_printer_disposal_in"]
     show_when_escalated: false
   - id: home_printer-consumables
     type: prepare
     text: "Take out all consumables, such as paper"
-    basis: source
+    basis: design
     source_ids: []
     show_when_escalated: false
   - id: home_printer-loose-parts
     type: prepare
     text: "Secure loose trays, doors and lids"
-    basis: source
+    basis: design
     source_ids: []
     show_when_escalated: false
 review: null

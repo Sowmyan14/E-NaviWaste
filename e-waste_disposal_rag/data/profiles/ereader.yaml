@@ -5,25 +5,25 @@ items:
   - id: ereader-cards
     type: remove_media
     text: "Remove cards"
-    basis: source
+    basis: design
     source_ids: []
     show_when_escalated: false
   - id: ereader-deregister
     type: account
     text: "Deregister it from your account"
     basis: source
-    source_ids: []
+    source_ids: ["amazon_kindle_deregister"]
     show_when_escalated: false
   - id: ereader-reset
     type: erase
     text: "Follow the maker's reset page"
     basis: source
-    source_ids: []
+    source_ids: ["amazon_ereader_reset"]
     show_when_escalated: false
   - id: ereader-battery
     type: handling
     text: "Check the status of the battery before disposal"
     basis: source
-    source_ids: []
+    source_ids: ["epa_electronics"]
     show_when_escalated: false
 review: null

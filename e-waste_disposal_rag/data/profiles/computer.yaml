@@ -4,32 +4,32 @@ author: null
 items:
   - id: computer-encryption
     type: prepare
-    text: "Check disk encryption"
+    text: "Make sure the disk is encrypted"
     basis: source
-    source_ids: []
+    source_ids: ["cisa_old_devices"]
     show_when_escalated: false
   - id: computer-deauthorize
     type: account
     text: "Deauthorize linked services"
     basis: source
-    source_ids: []
+    source_ids: ["vendor_microsoft"]
     show_when_escalated: false
   - id: computer-remove-usb
     type: remove_media
     text: "Remove USB drives and cards"
-    basis: source
+    basis: design
     source_ids: []
     show_when_escalated: false
   - id: computer-save-files
     type: backup
     text: "Save personal files you want to keep to a cloud drive or an external drive, starting with sensitive or important ones"
     basis: source
-    source_ids: []
+    source_ids: ["ftc_computer", "vendor_microsoft"]
     show_when_escalated: false
   - id: computer-reset
     type: erase
     text: "Follow the maker's reset page"
     basis: source
-    source_ids: []
+    source_ids: ["vendor_microsoft", "apple_mac_erase"]
     show_when_escalated: false
 review: null

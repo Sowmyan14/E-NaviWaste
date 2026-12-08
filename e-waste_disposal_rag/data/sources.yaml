@@ -181,3 +181,143 @@
   use: ["link_only"]
   license: "Vendor page; link only"
   last_checked: "2026-11-29"
+
+- source_id: apple_iphone_sell
+  title: "Apple: before you sell your iPhone or iPad"
+  url: "https://support.apple.com/en-us/109511"
+  use: ["link_only"]
+  license: "Vendor page; link only"
+  last_checked: "2026-12-03"
+
+- source_id: apple_watch_sell
+  title: "Apple: before you sell your Apple Watch"
+  url: "https://support.apple.com/en-us/108372"
+  use: ["link_only"]
+  license: "Vendor page; link only"
+  last_checked: "2026-12-03"
+
+- source_id: apple_mac_erase
+  title: "Apple: erase your Mac"
+  url: "https://support.apple.com/en-us/102664"
+  use: ["link_only"]
+  license: "Vendor page; link only"
+  last_checked: "2026-12-03"
+
+- source_id: samsung_tv_reset
+  title: "Samsung TV reset"
+  url: "https://www.samsung.com/us/support/answer/ANS10005248/"
+  use: ["link_only"]
+  license: "Vendor page; link only"
+  last_checked: "2026-12-03"
+
+- source_id: google_cast_reset
+  title: "Google Chromecast reset"
+  url: "https://support.google.com/chromecast/answer/6254654?hl=en"
+  use: ["link_only"]
+  license: "Vendor page; link only"
+  last_checked: "2026-12-03"
+
+- source_id: hp_recycling
+  title: "HP supplies recycling"
+  url: "https://www.hp.com/us-en/hp-information/recycling/ink-toner.html"
+  use: ["link_only"]
+  license: "Vendor page; link only"
+  last_checked: "2026-12-03"
+
+- source_id: epa_electronics
+  title: "EPA electronics donation and recycling"
+  url: "https://www.epa.gov/recycle/electronics-donation-and-recycling"
+  use: ["index"]
+  license: "US government work (inferred)"
+  last_checked: "2026-12-03"
+
+- source_id: google_watch_reset
+  title: "Google Pixel Watch reset"
+  url: "https://support.google.com/googlepixelwatch/answer/14166897?hl=en"
+  use: ["link_only"]
+  license: "Vendor page; link only"
+  last_checked: "2026-12-03"
+
+- source_id: samsung_watch_reset
+  title: "Samsung watch reset"
+  url: "https://www.samsung.com/us/support/answer/ANS10003368/"
+  use: ["link_only"]
+  license: "Vendor page; link only"
+  last_checked: "2026-12-03"
+
+- source_id: amazon_ereader_reset
+  title: "Amazon Kindle help"
+  url: "https://www.amazon.com/gp/help/customer/display.html?nodeId=TIK2PyWCLwH0Jovoz4"
+  use: ["link_only"]
+  license: "Vendor page; link only"
+  last_checked: "2026-12-03"
+
+- source_id: samsung_tv_signout
+  title: "Samsung TV account sign-out"
+  url: "https://www.samsung.com/latin_en/support/tv-audio-video/how-to-sign-out-and-sign-back-in-to-your-samsung-account-on-your-tv/"
+  use: ["link_only"]
+  license: "Link only"
+  last_checked: "2026-12-03"
+
+- source_id: amazon_kindle_deregister
+  title: "Amazon: deregister your Kindle"
+  url: "https://www.amazon.com/gp/help/customer/display.html?nodeId=GP383NNSU4NSHP7C"
+  use: ["link_only"]
+  license: "Link only"
+  last_checked: "2026-12-03"
+
+- source_id: cybersafe_console
+  title: "Get Cyber Safe: getting rid of a game console"
+  url: "https://www.getcybersafe.gc.ca/en/blogs/how-safely-get-rid-your-old-video-game-console"
+  use: ["link_only"]
+  license: "Link only"
+  last_checked: "2026-12-03"
+
+- source_id: nintendo_disposal
+  title: "Nintendo: disposing of your system"
+  url: "https://www.nintendo.com/au/support/articles/when-disposing-of-or-giving-away-your-system/"
+  use: ["link_only"]
+  license: "Link only"
+  last_checked: "2026-12-03"
+
+- source_id: apple_device_list
+  title: "Apple: devices on your account"
+  url: "https://support.apple.com/en-us/102649"
+  use: ["link_only"]
+  license: "Link only"
+  last_checked: "2026-12-03"
+
+- source_id: playstation_deactivate
+  title: "PlayStation: deactivate a console"
+  url: "https://www.playstation.com/en-us/support/account/deactivate-playstation-console/"
+  use: ["link_only"]
+  license: "Link only"
+  last_checked: "2026-12-03"
+
+- source_id: whirlpool_recycling
+  title: "Whirlpool appliance recycling"
+  url: "https://www.whirlpool.com/blog/kitchen/appliance-recycling.html"
+  use: ["link_only"]
+  license: "Link only"
+  last_checked: "2026-12-03"
+
+- source_id: hp_printer_disposal
+  title: "HP support: before disposing of a printer"
+  url: "https://support.hp.com/us-en/document/ish_4536175-4237962-16"
+  use: ["link_only"]
+  license: "Link only"
+  last_checked: "2026-12-03"
+
+- source_id: hp_printer_disposal_in
+  title: "HP support (India): printer disposal"
+  url: "https://support.hp.com/in-en/document/ish_7392257-7392304-16"
+  use: ["link_only"]
+  license: "Link only"
+  last_checked: "2026-12-03"
+
+- source_id: cisa_old_devices
+  title: "CISA: protecting data on old devices"
+  url: "https://www.cisa.gov/resources-tools/training/protecting-data-old-devices-you-dont-use-anymore"
+  use: ["link_only"]
+  license: "Link only"
+  last_checked: "2026-12-04"

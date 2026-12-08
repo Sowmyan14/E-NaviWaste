@@ -6,30 +6,30 @@ items:
     type: account
     text: "Unpair it from the phone"
     basis: source
-    source_ids: []
+    source_ids: ["apple_watch_sell", "samsung_watch_reset"]
     show_when_escalated: false
   - id: smartwatch-account
     type: account
     text: "Confirm it left your account"
     basis: source
-    source_ids: []
+    source_ids: ["apple_device_list"]
     show_when_escalated: false
   - id: smartwatch-plan
     type: account
     text: "End any watch phone plan"
     basis: source
-    source_ids: []
+    source_ids: ["apple_watch_sell", "google_watch_reset"]
     show_when_escalated: false
   - id: smartwatch-wipe
     type: erase
     text: "Wipe the data from the device"
     basis: source
-    source_ids: []
+    source_ids: ["apple_watch_sell", "google_watch_reset", "samsung_watch_reset"]
     show_when_escalated: false
   - id: smartwatch-bands
     type: prepare
     text: "Take off bands or anything that is not electronic"
-    basis: source
+    basis: design
     source_ids: []
     show_when_escalated: false
 review: null

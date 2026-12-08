@@ -6,24 +6,24 @@ items:
     type: account
     text: "Deactivate it from your account"
     basis: source
-    source_ids: []
+    source_ids: ["vendor_microsoft", "playstation_deactivate"]
     show_when_escalated: false
   - id: game_console-storage
     type: remove_media
     text: "Remove storage cards"
     basis: source
-    source_ids: []
+    source_ids: ["cybersafe_console", "nintendo_disposal"]
     show_when_escalated: false
   - id: game_console-reset
     type: erase
     text: "Follow the maker's reset page"
     basis: source
-    source_ids: []
+    source_ids: ["vendor_playstation", "vendor_nintendo", "vendor_xbox"]
     show_when_escalated: false
   - id: game_console-non-electronic
     type: prepare
     text: "Remove any part that is not electronic"
-    basis: source
+    basis: design
     source_ids: []
     show_when_escalated: false
 review: null
