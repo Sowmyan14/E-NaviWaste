@@ -5,56 +5,56 @@
   category: phone_tablet
   url: "https://support.apple.com/guide/icloud/remove-devices-and-items-from-find-my-mmdc23b125f6/icloud"
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-08", hash: "2753f384aafb1230dbfa4db64e51336a7554a410f631cef015878fd551b42e27"}
 
 - id: link.google.phone_tablet
   brands: ["google"]
   category: phone_tablet
   url: "https://support.google.com/android/answer/6160491?hl=en"
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-08", hash: "c35c5bcab67377420da610c91dd5c95a220c9edb5921365ad3ef86db3dab6fcb"}
 
 - id: link.samsung.phone_tablet
   brands: ["samsung"]
   category: phone_tablet
   url: "https://www.samsung.com/us/support/answer/ANS10002030/"
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-08", hash: "44052ccd76b0481239ccc517936242ffd123281bf1d2331836394476d20dd057"}
 
 - id: link.apple.smartwatch
   brands: ["apple"]
   category: smartwatch
   url: "https://support.apple.com/en-us/108372"
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-08", hash: "b9afcb688d446a5980b9f96f578adcc3dd918480d74a29a7a68fb67bedb1e655"}
 
 - id: link.google.smartwatch
   brands: ["google"]
   category: smartwatch
   url: "https://support.google.com/googlepixelwatch/answer/14166897?hl=en"
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-08", hash: "dcf0ea9e845c130befcb55fe0a6ea023e46a2bf4bbea10058a097e4e45f1fd8c"}
 
 - id: link.samsung.smartwatch
   brands: ["samsung"]
   category: smartwatch
   url: "https://www.samsung.com/us/support/answer/ANS10003368/"
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-08", hash: "fb4aa7f79e0acefd5100f8e25e525af47fbec0eaccbb3e0c28d49e00441417aa"}
 
 - id: link.microsoft.computer
   brands: ["microsoft"]
   category: computer
   url: "https://support.microsoft.com/en-us/accounts-billing/security/before-you-recycle-sell-or-gift-your-xbox-or-windows-pc"
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-08", hash: "e045db67434eedc2a481209a25a239dbe76771cb69ad7e401e75b7facf51985d"}
 
 - id: link.apple.computer
   brands: ["apple"]
   category: computer
   url: "https://support.apple.com/en-us/102664"
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-08", hash: "31a2a503d715230f6a88874b2e840de8bd4125d9ff5f96f6eefe2fd08c6ac6b6", note: "missing backup"}
 
 - id: link.google.computer
   brands: ["google"]
@@ -68,67 +68,67 @@
   category: game_console
   url: "https://www.playstation.com/en-us/support/hardware/transfer-dispose-console/"
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-08", hash: "92f77907e801743e11e3a8ba9a613cbf44cb45acc9f93a8575aa06f7eedebca2"}
 
 - id: link.microsoft.game_console
   brands: ["microsoft", "xbox"]
   category: game_console
   url: "https://support.xbox.com/en-US/help/hardware-network/console/reset-console-to-factory-defaults"
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-08", hash: "eb582c03d9b9012a290830f55e68c500c8f2984b093f556560fdcd8619785f85"}
 
 - id: link.nintendo.game_console
   brands: ["nintendo"]
   category: game_console
   url: "https://en-americas-support.nintendo.com/app/answers/detail/a_id/22399/~/how-to-delete-all-content-%26-settings-on-nintendo-switch"
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-08", hash: "ecfb8f8bfec361d1f0748231cabd1d043f4d06adbbab38f1b6d0bf895affb768", note: "missing backup"}
 
 - id: link.amazon.tv_streaming
   brands: ["amazon"]
   category: tv_streaming
   url: "https://www.amazon.com/gp/help/customer/display.html?nodeId=TKhwXWJHU5pCI8ZeDd"
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-08", hash: "99c1c26c9ac81c46f4017ac3100f8d065db32ee682bcee7184a634c868e1f9af", note: "missing backup"}
 
 - id: link.roku.tv_streaming
   brands: ["roku"]
   category: tv_streaming
   url: "https://support.roku.com/article/factory-reset-your-roku-tv-player-or-projector"
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-08", hash: "9fc091d37a5baf4e9f66bd91ddc73592fec21c6c4248287a32108648ec883e36", note: "missing backup"}
 
 - id: link.samsung.tv_streaming
   brands: ["samsung"]
   category: tv_streaming
   url: "https://www.samsung.com/us/support/answer/ANS10005248/"
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-08", hash: "77ce92914946412ce3272d7fba857489a901abc76a07520376cc352bbac04ec0", note: "missing backup"}
 
 - id: link.google.tv_streaming
   brands: ["google"]
   category: tv_streaming
   url: "https://support.google.com/chromecast/answer/6254654?hl=en"
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-08", hash: "761020d6c5bfc94308c55cc054fe1ac8714eb1460e1d2e502629ea2c4c3e35b9", note: "missing backup"}
 
 - id: link.netgear.router
   brands: ["netgear"]
   category: router
   url: "https://www.netgear.com/hub/network/router-factory-reset/"
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-08", hash: "fe5c91bb16e068635c7e1fa04be786fdd4c8f35f6df3fb0312f7c247a426b73e"}
 
 - id: link.hp.home_printer
   brands: ["hp"]
   category: home_printer
   url: "https://support.hp.com/us-en/document/ish_9170867-9170913-16"
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-08", hash: "95e42a4595c44010a7f3577b8f9cd8b5be8ce22de45bd3d517f79e540ea189c8", note: "missing backup"}
 
 - id: link.amazon.ereader
   brands: ["amazon"]
   category: ereader
   url: "https://www.amazon.com/gp/help/customer/display.html?nodeId=TIK2PyWCLwH0Jovoz4"
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-08", hash: "a8c14568b2335870385c1614c95c7f1ed2471eb97ee0681ca56565d376daed1a", note: "missing backup"}
