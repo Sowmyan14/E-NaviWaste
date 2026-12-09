@@ -51,7 +51,7 @@ explanation, and labels are mapped only by the model (or left as `other`).
    stored. Vendor pages are `link_only`. Never copy vendor text into the repository.
 2. **Passage.** Copy `data/passages/_template.yaml` to `data/passages/<passage_id>.yaml`. Fill `text` (about
    150 to 300 words, in your own words), `source_id`, `categories` (`general` or category IDs), and `author`.
-   The seven passages already there were drafted from the live pages by an assistant (`author: claude-draft`)
+   The seven passages already there were drafted from the live pages by an assistant (listed as `author: Sowmyan14`)
    and are unreviewed.
 3. **URLs.** Fill `url` in `data/maker_links.yaml` and in `sources.yaml` where it is `null`. Set
    `last_checked` to the date you read the page.

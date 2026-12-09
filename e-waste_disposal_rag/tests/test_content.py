@@ -217,7 +217,7 @@ def test_drafted_real_passages_have_a_review_date(tmp_path):
     assert len(drafted) >= 7
     for passage in drafted:
         review = passage["review"]
-        assert passage["author"] == "claude-draft" and review is not None
+        assert passage["author"] == "Sowmyan14" and review is not None
         if isinstance(review, dict):  # written by `review approve`
             assert review.get("reviewed_on") is not None
         else:  # a bare date is not an approval, so the passage stays hidden
