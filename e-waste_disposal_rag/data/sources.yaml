@@ -5,91 +5,91 @@
   url: "https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-88r2.pdf"
   use: ["index"]
   license: "US government work (paraphrase and cite)"
-  last_checked: "2026-11-29"
+  last_checked: "2026-12-09"
 
 - source_id: ncsc_second_hand
   title: "NCSC second-hand devices"
   url: "https://www.ncsc.gov.uk/guidance/buying-selling-second-hand-devices"
   use: ["index"]
   license: "Open Government Licence v3.0"
-  last_checked: "2026-11-28"
+  last_checked: "2026-12-09"
 
 - source_id: ncsc_smart
   title: "NCSC smart devices"
   url: "https://www.ncsc.gov.uk/guidance/smart-devices-in-the-home"
   use: ["index"]
   license: "Open Government Licence v3.0"
-  last_checked: "2026-11-28"
+  last_checked: "2026-12-09"
 
 - source_id: ncsc_storage
   title: "NCSC storage sanitisation"
   url: "https://www.ncsc.gov.uk/guidance/secure-sanitisation-storage-media"
   use: ["index"]
   license: "Open Government Licence v3.0"
-  last_checked: "2026-11-29"
+  last_checked: "2026-12-09"
 
 - source_id: ftc_phone
   title: "FTC phone guide"
   url: "https://consumer.ftc.gov/articles/how-remove-your-personal-information-you-get-rid-your-phone"
   use: ["index"]
   license: "US government work (inferred)"
-  last_checked: "2026-11-28"
+  last_checked: "2026-12-09"
 
 - source_id: ftc_computer
   title: "FTC computer guide"
   url: "https://consumer.ftc.gov/articles/how-remove-your-personal-information-you-get-rid-your-computer"
   use: ["index"]
   license: "US government work (inferred)"
-  last_checked: "2026-11-29"
+  last_checked: "2026-12-09"
 
 - source_id: ftc_copier
   title: "FTC copier guide"
   url: "https://www.ftc.gov/business-guidance/resources/digital-copier-data-security-guide-businesses"
   use: ["index"]
   license: "US government work (inferred)"
-  last_checked: "2026-11-29"
+  last_checked: "2026-12-09"
 
 - source_id: epa_battery
   title: "EPA lithium battery questions"
   url: "https://epa.gov/recycle/frequent-questions-lithium-ion-batteries"
   use: ["index", "referral"]
   license: "US government work (inferred)"
-  last_checked: "2026-11-28"
+  last_checked: "2026-12-09"
 
 - source_id: epa_recyclers
   title: "EPA certified recyclers"
   url: "https://epa.gov/electronics-batteries-management/certified-electronics-recyclers"
   use: ["index", "referral"]
   license: "US government work (inferred)"
-  last_checked: "2026-11-28"
+  last_checked: "2026-12-09"
 
 - source_id: epa_rad
   title: "EPA appliance disposal"
   url: "https://www.epa.gov/section608/appliance-disposal"
   use: ["index", "referral"]
   license: "US government work (inferred)"
-  last_checked: "2026-11-29"
+  last_checked: "2026-12-09"
 
 - source_id: epa_refrigerant
   title: "EPA refrigerant"
   url: "https://www.epa.gov/section608/stationary-refrigeration-safe-disposal-requirements"
   use: ["index"]
   license: "US government work (inferred)"
-  last_checked: "2026-11-29"
+  last_checked: "2026-12-09"
 
 - source_id: cpsc_fridge
   title: "CPSC refrigerator entrapment"
   url: "https://www.cpsc.gov/s3fs-public/fridge.pdf"
   use: ["index"]
   license: "US government work (inferred)"
-  last_checked: "2026-11-29"
+  last_checked: "2026-12-09"
 
 - source_id: apple_lock
   title: "Apple Activation Lock support"
   url: "https://support.apple.com/en-us/108934"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: "2026-11-29"
+  last_checked: "2026-12-09"
 
 - source_id: seri_r2
   title: "SERI R2 directory"
@@ -103,221 +103,221 @@
   url: "https://e-stewards.org/find-a-processor/"
   use: ["referral"]
   license: "Link only; check each facility's scope"
-  last_checked: "2026-11-29"
+  last_checked: "2026-12-09"
 
 - source_id: vendor_apple
   title: "Apple support pages"
   url: "https://support.apple.com/guide/icloud/remove-devices-and-items-from-find-my-mmdc23b125f6/icloud"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: "2026-11-29"
+  last_checked: "2026-12-09"
 
 - source_id: vendor_google
   title: "Google support pages"
   url: "https://support.google.com/android/answer/6160491?hl=en"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: "2026-11-29"
+  last_checked: "2026-12-09"
 
 - source_id: vendor_samsung
   title: "Samsung support pages"
   url: "https://www.samsung.com/us/support/answer/ANS10002030/"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: "2026-11-29"
+  last_checked: "2026-12-09"
 
 - source_id: vendor_microsoft
   title: "Microsoft support pages"
   url: "https://support.microsoft.com/en-us/accounts-billing/security/before-you-recycle-sell-or-gift-your-xbox-or-windows-pc"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: "2026-11-29"
+  last_checked: "2026-12-09"
 
 - source_id: vendor_playstation
   title: "Playstation support pages"
   url: "https://www.playstation.com/en-us/support/hardware/transfer-dispose-console/"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: "2026-11-29"
+  last_checked: "2026-12-09"
 
 - source_id: vendor_xbox
   title: "Xbox support pages"
   url: "https://support.xbox.com/en-US/help/hardware-network/console/reset-console-to-factory-defaults"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: "2026-11-29"
+  last_checked: "2026-12-09"
 
 - source_id: vendor_nintendo
   title: "Nintendo support pages"
   url: "https://en-americas-support.nintendo.com/app/answers/detail/a_id/22399/~/how-to-delete-all-content-%26-settings-on-nintendo-switch"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: "2026-11-29"
+  last_checked: "2026-12-09"
 
 - source_id: vendor_amazon
   title: "Amazon support pages"
   url: "https://www.amazon.com/gp/help/customer/display.html?nodeId=TKhwXWJHU5pCI8ZeDd"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: "2026-11-29"
+  last_checked: "2026-12-09"
 
 - source_id: vendor_roku
   title: "Roku support pages"
   url: "https://support.roku.com/article/factory-reset-your-roku-tv-player-or-projector"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: "2026-11-29"
+  last_checked: "2026-12-09"
 
 - source_id: vendor_hp
   title: "HP support pages"
   url: "https://support.hp.com/us-en/document/ish_9170867-9170913-16"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: "2026-11-29"
+  last_checked: "2026-12-09"
 
 - source_id: vendor_netgear
   title: "Netgear support pages"
   url: "https://www.netgear.com/hub/network/router-factory-reset/"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: "2026-11-29"
+  last_checked: "2026-12-09"
 
 - source_id: apple_iphone_sell
   title: "Apple: before you sell your iPhone or iPad"
   url: "https://support.apple.com/en-us/109511"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: "2026-12-03"
+  last_checked: "2026-12-09"
 
 - source_id: apple_watch_sell
   title: "Apple: before you sell your Apple Watch"
   url: "https://support.apple.com/en-us/108372"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: "2026-12-03"
+  last_checked: "2026-12-09"
 
 - source_id: apple_mac_erase
   title: "Apple: erase your Mac"
   url: "https://support.apple.com/en-us/102664"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: "2026-12-03"
+  last_checked: "2026-12-09"
 
 - source_id: samsung_tv_reset
   title: "Samsung TV reset"
   url: "https://www.samsung.com/us/support/answer/ANS10005248/"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: "2026-12-03"
+  last_checked: "2026-12-09"
 
 - source_id: google_cast_reset
   title: "Google Chromecast reset"
   url: "https://support.google.com/chromecast/answer/6254654?hl=en"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: "2026-12-03"
+  last_checked: "2026-12-09"
 
 - source_id: hp_recycling
   title: "HP supplies recycling"
   url: "https://www.hp.com/us-en/hp-information/recycling/ink-toner.html"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: "2026-12-03"
+  last_checked: "2026-12-09"
 
 - source_id: epa_electronics
   title: "EPA electronics donation and recycling"
   url: "https://www.epa.gov/recycle/electronics-donation-and-recycling"
   use: ["index"]
   license: "US government work (inferred)"
-  last_checked: "2026-12-03"
+  last_checked: "2026-12-09"
 
 - source_id: google_watch_reset
   title: "Google Pixel Watch reset"
   url: "https://support.google.com/googlepixelwatch/answer/14166897?hl=en"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: "2026-12-03"
+  last_checked: "2026-12-09"
 
 - source_id: samsung_watch_reset
   title: "Samsung watch reset"
   url: "https://www.samsung.com/us/support/answer/ANS10003368/"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: "2026-12-03"
+  last_checked: "2026-12-09"
 
 - source_id: amazon_ereader_reset
   title: "Amazon Kindle help"
   url: "https://www.amazon.com/gp/help/customer/display.html?nodeId=TIK2PyWCLwH0Jovoz4"
   use: ["link_only"]
   license: "Vendor page; link only"
-  last_checked: "2026-12-03"
+  last_checked: "2026-12-09"
 
 - source_id: samsung_tv_signout
   title: "Samsung TV account sign-out"
   url: "https://www.samsung.com/latin_en/support/tv-audio-video/how-to-sign-out-and-sign-back-in-to-your-samsung-account-on-your-tv/"
   use: ["link_only"]
   license: "Link only"
-  last_checked: "2026-12-03"
+  last_checked: "2026-12-09"
 
 - source_id: amazon_kindle_deregister
   title: "Amazon: deregister your Kindle"
   url: "https://www.amazon.com/gp/help/customer/display.html?nodeId=GP383NNSU4NSHP7C"
   use: ["link_only"]
   license: "Link only"
-  last_checked: "2026-12-03"
+  last_checked: "2026-12-09"
 
 - source_id: cybersafe_console
   title: "Get Cyber Safe: getting rid of a game console"
   url: "https://www.getcybersafe.gc.ca/en/blogs/how-safely-get-rid-your-old-video-game-console"
   use: ["link_only"]
   license: "Link only"
-  last_checked: "2026-12-03"
+  last_checked: "2026-12-09"
 
 - source_id: nintendo_disposal
   title: "Nintendo: disposing of your system"
   url: "https://www.nintendo.com/au/support/articles/when-disposing-of-or-giving-away-your-system/"
   use: ["link_only"]
   license: "Link only"
-  last_checked: "2026-12-03"
+  last_checked: "2026-12-09"
 
 - source_id: apple_device_list
   title: "Apple: devices on your account"
   url: "https://support.apple.com/en-us/102649"
   use: ["link_only"]
   license: "Link only"
-  last_checked: "2026-12-03"
+  last_checked: "2026-12-09"
 
 - source_id: playstation_deactivate
   title: "PlayStation: deactivate a console"
   url: "https://www.playstation.com/en-us/support/account/deactivate-playstation-console/"
   use: ["link_only"]
   license: "Link only"
-  last_checked: "2026-12-03"
+  last_checked: "2026-12-09"
 
 - source_id: whirlpool_recycling
   title: "Whirlpool appliance recycling"
   url: "https://www.whirlpool.com/blog/kitchen/appliance-recycling.html"
   use: ["link_only"]
   license: "Link only"
-  last_checked: "2026-12-03"
+  last_checked: "2026-12-09"
 
 - source_id: hp_printer_disposal
   title: "HP support: before disposing of a printer"
   url: "https://support.hp.com/us-en/document/ish_4536175-4237962-16"
   use: ["link_only"]
   license: "Link only"
-  last_checked: "2026-12-03"
+  last_checked: "2026-12-09"
 
 - source_id: hp_printer_disposal_in
   title: "HP support (India): printer disposal"
   url: "https://support.hp.com/in-en/document/ish_7392257-7392304-16"
   use: ["link_only"]
   license: "Link only"
-  last_checked: "2026-12-03"
+  last_checked: "2026-12-09"
 
 - source_id: cisa_old_devices
   title: "CISA: protecting data on old devices"
   url: "https://www.cisa.gov/resources-tools/training/protecting-data-old-devices-you-dont-use-anymore"
   use: ["link_only"]
   license: "Link only"
-  last_checked: "2026-12-04"
+  last_checked: "2026-12-09"

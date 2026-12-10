@@ -32,4 +32,4 @@ items:
     basis: source
     source_ids: ["vendor_microsoft", "apple_mac_erase"]
     show_when_escalated: false
-review: null
+review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-09", hash: "925f3f089add8189bdefc3133d5d1bd2a7b83a8c7ec83928584c441e923485fe"}

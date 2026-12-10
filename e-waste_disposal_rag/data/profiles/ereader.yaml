@@ -26,4 +26,4 @@ items:
     basis: source
     source_ids: ["epa_electronics"]
     show_when_escalated: false
-review: null
+review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-09", hash: "adb9590d00f1b45856889d050586d03aea9c41a5b929d5cd98343a898a97dbc1"}

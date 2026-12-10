@@ -26,4 +26,4 @@ items:
     basis: source
     source_ids: ["epa_battery"]
     show_when_escalated: true
-review: null
+review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-09", hash: "2f1900357923cfe5179bab6fb68d7f67f04be65231e94dd0e612bcb058fbc059", note: "missing common-sign-out"}

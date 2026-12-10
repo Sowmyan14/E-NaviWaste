@@ -32,4 +32,4 @@ items:
     basis: source
     source_ids: ["apple_iphone_sell", "vendor_google", "vendor_samsung"]
     show_when_escalated: false
-review: null
+review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-09", hash: "1721dab1cec57615304786da10d987e1d0db1140fae575d9d4f497aeb9e73f6f", note: "missing phone_tablet-esim, missing phone_tablet-unpair-watch"}

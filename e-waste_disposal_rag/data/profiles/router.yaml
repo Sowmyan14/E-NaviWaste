@@ -14,4 +14,4 @@ items:
     basis: source
     source_ids: ["vendor_netgear"]
     show_when_escalated: false
-review: null
+review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-09", hash: "2cce3328f6509eabbcfd09938e40f1b1bd7696655e48a6e3a6aeec417c150e46", note: "missing source router-cloud"}

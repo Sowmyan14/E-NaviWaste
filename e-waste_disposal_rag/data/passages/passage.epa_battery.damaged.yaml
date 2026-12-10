@@ -3,4 +3,4 @@ source_id: epa_battery
 categories: ["general"]
 author: Sowmyan14
 text: "According to the EPA, a swollen lithium-ion battery is damaged and is a potential fire hazard. If there is no imminent fire threat, contact the product maker, the retailer, your state waste management agency or your local household hazardous waste program for direction on disposal. In the meantime keeping the device somewhere safe and away from flammable materials is the safest option. If there is an imminent risk of fire, call 911. Damaged batteries should never be placed in household trash or curbside recycling."
-review: "2026-12-1"
+review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-09", hash: "aca2b5c70be54854a8ab6d2957420b7fc1ccb39e787a741d86383cbb8d4faf9a"}

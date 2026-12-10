@@ -26,4 +26,4 @@ items:
     basis: design
     source_ids: []
     show_when_escalated: false
-review: null
+review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-09", hash: "350977051a880def9bbb1616d499028f1987e84b229ef7b3b9a3afc9e310db7e"}

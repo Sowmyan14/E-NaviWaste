@@ -50,4 +50,4 @@ items:
     basis: design
     source_ids: ["ncsc_second_hand"]
     show_when_escalated: false
-review: null
+review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-09", hash: "b06664ad04b8605cdb0eb7a3ccb451f63b8dad4468e5df830658d575f8bcec50", note: "missing general-accounts"}

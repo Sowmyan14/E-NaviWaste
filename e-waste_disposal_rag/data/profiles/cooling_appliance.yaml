@@ -32,4 +32,4 @@ items:
     basis: source
     source_ids: ["epa_rad", "epa_refrigerant"]
     show_when_escalated: false
-review: null
+review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-09", hash: "f677575ad1575a029284248f667cfd204ee81d80aa5432d2f8f561b65a75663f", note: "missing source cooling_appliance-account"}
