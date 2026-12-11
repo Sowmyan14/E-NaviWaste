@@ -13,7 +13,12 @@ from fixture_data import TODAY
 REPO_DATA = Path(__file__).resolve().parent.parent / "data"
 
 
-def test_real_seed_data_builds_with_everything_unreviewed(tmp_path):
+def test_real_seed_data_is_all_hidden_before_its_review_dates(tmp_path):
+    """At the fixture date (before every real review) nothing is shown, and for the right reason."""
+    data = store.load_data_dir(REPO_DATA)
+    statuses = {review_status({k: v for k, v in r.items() if k != "_file"}, TODAY)
+                for key in ("categories", "links", "scenarios", "profiles", "passages") for r in data[key]}
+    assert statuses <= {"not reviewed", "review date is in the future"}
     counts = store.build(REPO_DATA, tmp_path / "x.db", TODAY)
     assert counts["records_visible"] == 0 and counts["records_total"] > 50
     content = store.load_content(tmp_path / "x.db", TODAY)
@@ -209,6 +214,32 @@ def test_check_links_reports_ok_moved_error_and_robots(tmp_path):
     urls = check_links.collect_urls(REPO_DATA)
     assert ("epa_battery", "https://epa.gov/recycle/frequent-questions-lithium-ion-batteries") in urls
     assert not any(url.startswith("https://example") for _, url in urls)
+
+
+def test_check_links_requests_a_shared_url_once(capsys):
+    import sys
+    sys.path.insert(0, str(REPO_DATA.parent / "tools"))
+    import check_links
+    check_links.main(["--data", str(REPO_DATA), "--list"])
+    lines = capsys.readouterr().out.splitlines()
+    listed = [line.split("\t")[1] for line in lines]
+    assert len(listed) == len(set(listed)) == len({url for _, url in check_links.collect_urls(REPO_DATA)})
+    assert any("vendor_google" in line and "link.google.phone_tablet" in line for line in lines)
+
+
+def test_template_is_not_loaded_as_a_record():
+    assert "passage.example" not in {p["id"] for p in store.load_data_dir(REPO_DATA)["passages"]}
+
+
+def test_expiring_soon_lists_records_inside_the_window(tmp_path):
+    from datetime import timedelta
+    from ewaste_rag import config
+    data_dir, _ = fx.build_db(tmp_path)
+    assert store.expiring_soon(data_dir, TODAY) == []  # just reviewed
+    late = TODAY + timedelta(days=config.REVIEW_DAYS - 10)
+    soon = store.expiring_soon(data_dir, late)
+    assert soon and all(0 <= (last - late).days <= config.EXPIRY_WARN_DAYS for _, last in soon)
+    assert store.expiring_soon(data_dir, TODAY + timedelta(days=config.REVIEW_DAYS + 1)) == []  # already hidden
 
 
 def test_drafted_real_passages_have_a_review_date(tmp_path):

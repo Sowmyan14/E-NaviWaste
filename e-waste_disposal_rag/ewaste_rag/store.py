@@ -6,7 +6,7 @@ import hashlib
 import json
 import re
 import sqlite3
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
 import yaml
@@ -67,6 +67,8 @@ def load_data_dir(data_dir: Path) -> dict:
             out[key] = _as_list(_load_yaml(path), path)
     for sub, key in (("profiles", "profiles"), ("passages", "passages")):
         for path in sorted((data_dir / sub).glob("*.yaml")):
+            if path.name == "_template.yaml":  # a copy-me file, not a record
+                continue
             record = _load_yaml(path)
             if not isinstance(record, dict):
                 raise BuildError(f"{path}: expected one record")
@@ -256,6 +258,21 @@ def record_unmatched(db_path: Path | str | None, cleaned_label: str) -> None:
                         (cleaned_label,))
     finally:
         con.close()
+
+
+def expiring_soon(data_dir: Path | str, today: date, within_days: int = config.EXPIRY_WARN_DAYS) -> list[tuple[str, date]]:
+    """(record ID, last day it is shown) for reviewed records that are visible today but expire within the window."""
+    data = load_data_dir(Path(data_dir))
+    out = []
+    for key in ("categories", "links", "scenarios", "profiles", "passages"):
+        for r in data[key]:
+            record = {k: v for k, v in r.items() if k != "_file"}
+            if review_status(record, today) != "ok":
+                continue
+            last_day = date.fromisoformat(str(record["review"]["reviewed_on"])) + timedelta(days=config.REVIEW_DAYS)
+            if (last_day - today).days <= within_days:
+                out.append((record["id"], last_day))
+    return sorted(out, key=lambda item: (item[1], item[0]))
 
 
 # ---------------------------------------------------------------- review commands

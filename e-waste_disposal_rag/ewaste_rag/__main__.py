@@ -68,8 +68,13 @@ def _build(args) -> int:
     if args.embed:
         from .ollama_client import OllamaEmbedder
         embedder = OllamaEmbedder(args.ollama_url)
-    counts = store.build(args.data, args.db, _today(args.today), embedder=embedder)
+    today = _today(args.today)
+    counts = store.build(args.data, args.db, today, embedder=embedder)
     print(json.dumps(counts))
+    expiring = store.expiring_soon(args.data, today)
+    if expiring:  # reviews expire together, so content can vanish all at once
+        print(f"warning: {len(expiring)} reviewed records stop being shown between {expiring[0][1]} and "
+              f"{expiring[-1][1]}; review them again before then (first: {expiring[0][0]})", file=sys.stderr)
     return 0
 
 

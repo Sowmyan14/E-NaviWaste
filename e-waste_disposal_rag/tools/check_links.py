@@ -64,14 +64,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--data", default="data")
     parser.add_argument("--list", action="store_true", help="only list the URLs; make no requests")
     args = parser.parse_args(argv)
-    urls = collect_urls(Path(args.data))
+    by_url: dict[str, list[str]] = {}  # a URL shared by a source and a maker link is requested once
+    for record_id, url in collect_urls(Path(args.data)):
+        by_url.setdefault(url, []).append(record_id)
     robots: dict = {}
     problems = 0
-    for record_id, url in urls:
+    for url, record_ids in by_url.items():
         result = "(not requested)" if args.list else check(url, robots)
         problems += not result.startswith(("OK", "(not"))
-        print(f"{record_id}\t{url}\t{result}")
-    print(f"{len(urls)} URLs, {problems} need a person's attention", file=sys.stderr)
+        print(f"{','.join(record_ids)}\t{url}\t{result}")
+    print(f"{len(by_url)} URLs, {problems} need a person's attention", file=sys.stderr)
     return 1 if problems else 0
 
 
