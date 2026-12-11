@@ -16,9 +16,15 @@ items:
     show_when_escalated: false
   - id: cooling_appliance-refrigerant
     type: handling
-    text: "Do not remove refrigerant or cut refrigerant lines yourself"
+    text: "Leave refrigerant removal to a professional or the recycler"
     basis: source
-    source_ids: ["epa_refrigerant"]
+    source_ids: ["epa_refrigerant", "epa_rad", "whirlpool_recycling"]
+    show_when_escalated: false
+  - id: cooling_appliance-lines
+    type: handling
+    text: "Do not cut refrigerant lines"
+    basis: design
+    source_ids: []
     show_when_escalated: false
   - id: cooling_appliance-door
     type: prepare
@@ -32,4 +38,4 @@ items:
     basis: source
     source_ids: ["epa_rad", "epa_refrigerant"]
     show_when_escalated: false
-review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-09", hash: "f677575ad1575a029284248f667cfd204ee81d80aa5432d2f8f561b65a75663f", note: "missing source cooling_appliance-account"}
+review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-10", hash: "d87e2489dd1d8617d4d9adfe220a285388caf9b44911834a0677643873080e6a", note: "missing source cooling_appliance-account"}

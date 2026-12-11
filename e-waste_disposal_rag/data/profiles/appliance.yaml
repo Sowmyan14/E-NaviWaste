@@ -16,7 +16,7 @@ items:
     show_when_escalated: false
   - id: appliance-unplug
     type: prepare
-    text: "Unplug it and empty it"
+    text: "Unplug it and let it cool down"
     basis: source
     source_ids: ["whirlpool_recycling"]
     show_when_escalated: false
@@ -30,6 +30,6 @@ items:
     type: recycle
     text: "Arrange retailer take-back or a local appliance recycler"
     basis: source
-    source_ids: ["epa_rad"]
+    source_ids: ["epa_rad", "whirlpool_recycling"]
     show_when_escalated: false
-review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-09", hash: "cb4ea1713d62aa774cdbe55b1ef3d77ebbf486261394f53c4ce09da886f3010a", note: "missing source appliance-account, missing appliance-no-disassembly"}
+review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-10", hash: "1bfc73d8d8ac671497c7a20e082c601a470f6f14eb66465536507584d128235e", note: "missing source appliance-account, missing appliance-no-disassembly"}

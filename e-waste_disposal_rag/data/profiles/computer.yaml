@@ -5,12 +5,12 @@ items:
   - id: computer-encryption
     type: prepare
     text: "Check whether disk encryption (BitLocker or FileVault) was already turned on"
-    basis: source
-    source_ids: ["cisa_old_devices"]
+    basis: design
+    source_ids: []
     show_when_escalated: false
   - id: computer-deauthorize
     type: account
-    text: "Deauthorize linked services"
+    text: "Unlink it from accounts it is tied to, such as your Microsoft account"
     basis: source
     source_ids: ["vendor_microsoft"]
     show_when_escalated: false
@@ -22,7 +22,7 @@ items:
     show_when_escalated: false
   - id: computer-save-files
     type: backup
-    text: "Save personal files you want to keep to a cloud drive or an external drive, starting with sensitive or important ones"
+    text: "Save personal files you want to keep to a cloud drive or an external drive, such as photos, videos and important documents"
     basis: source
     source_ids: ["ftc_computer", "vendor_microsoft"]
     show_when_escalated: false
@@ -32,4 +32,4 @@ items:
     basis: source
     source_ids: ["vendor_microsoft", "apple_mac_erase"]
     show_when_escalated: false
-review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-09", hash: "925f3f089add8189bdefc3133d5d1bd2a7b83a8c7ec83928584c441e923485fe"}
+review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-10", hash: "b69e48619a13bd133c5fecadc2ea841e4c3f1f26bb31a0fbdc1c9ef379cc1f9e"}
