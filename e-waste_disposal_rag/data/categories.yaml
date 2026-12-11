@@ -5,95 +5,95 @@
   description: "Mobile phones and tablets"
   synonyms: ["smartphone", "phone", "mobile phone", "cell phone", "iphone", "tablet", "ipad"]
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "e54a1ac464cc6f26f7960ea592bd3dd91915455b4d1c9e22c2e8640671a17ba2"}
 
 - id: category.computer
   category: computer
   description: "Laptops and desktop computers"
   synonyms: ["laptop", "desktop computer", "computer", "pc", "notebook computer"]
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "9a18f4842133b2e1b93e428ce08dab711ca724ba7c8338c63526de9ebd1d1e46"}
 
 - id: category.smartwatch
   category: smartwatch
   description: "Smartwatches and wearable trackers"
   synonyms: ["smartwatch", "smart watch", "fitness tracker"]
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "fdda7f0e01bd6393c1b4907ca08615a97337e622eb8aca27cace1d105f4c4f22"}
 
 - id: category.game_console
   category: game_console
   description: "Home and handheld game consoles"
   synonyms: ["game console", "gaming console", "playstation", "xbox", "nintendo switch"]
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "fed018c7187b48900b3dfc96c521fd3fdbfcf940be6f31784374f305bcb08f52"}
 
 - id: category.tv_streaming
   category: tv_streaming
   description: "Televisions, streaming devices and smart speakers"
   synonyms: ["television", "tv", "smart tv", "streaming stick", "smart speaker"]
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "d5db08ac10fe3e1d44a5b4ebc49b298a1e611d18beb82e438e219ef1619f06cc"}
 
 - id: category.router
   category: router
   description: "Home network routers"
   synonyms: ["router", "wifi router", "wi fi router", "wi-fi router", "internet router"]
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "26b6a812fe1fd5c671bd11b146e2f4bf98e72f5d808ae87097a9c72309cc7cb7"}
 
 - id: category.home_printer
   category: home_printer
   description: "Home printers, including home all-in-one printers"
   synonyms: ["printer", "inkjet printer", "laser printer"]
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "1d48f0be6d63bed0223c430676604caee7edad4f39dc5b198c49e7d0af3674b5"}
 
 - id: category.ereader
   category: ereader
   description: "E-book readers"
   synonyms: ["e reader", "ereader", "kindle", "e-reader"]
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "7db767848c078982ec0ac52342a156d2497991eea7a91b40880c2e7f4f71c135"}
 
 - id: category.bare_storage
   category: bare_storage
   description: "Loose drives, USB sticks and memory cards"
   synonyms: ["hard drive", "ssd", "usb stick", "usb flash drive", "flash drive", "memory card", "sd card", "external disk"]
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "cc5e79b229840c49fe7be5bf4880d46177f19bf6e6e61e6846099cfb2d91e41f"}
 
 - id: category.copier
   category: copier
   description: "Office copiers and office multifunction printers"
   synonyms: ["copier", "photocopier", "office copier"]
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "2f93ec7386312091a6c6aa401533347a66738c3aa95d9e8450286b37606ce470"}
 
 - id: category.appliance
   category: appliance
   description: "Household appliances without a cooling system"
   synonyms: ["washing machine", "washer", "dryer", "oven", "microwave", "robot vacuum"]
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "0319a67cd52eafbbd1e951c176657fedf129a32aae35f47f3a74dbf3d1b84e5c"}
 
 - id: category.cooling_appliance
   category: cooling_appliance
   description: "Refrigerators, freezers, air conditioners and dehumidifiers"
   synonyms: ["refrigerator", "fridge", "freezer", "window air conditioner", "dehumidifier"]
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "a1dd8d3f8d02355a8cafdded5446509888681baabdd86bec1782f265336e3079"}
 
 - id: category.other
   category: other
   description: "Any other electronic item"
   synonyms: []
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "daa52644a8c240539ff69d27b065daad0fc2c9079885e482acee300ccd9d63a8"}
 
 - id: category.not_electronic
   category: not_electronic
   description: "Not an electronic item"
   synonyms: []
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "58937f082934a0ab1c8b2150974d529d6ce34eddfc27b1aa6b558f9f9df1b2fc"}

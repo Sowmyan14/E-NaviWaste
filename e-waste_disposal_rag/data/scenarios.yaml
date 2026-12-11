@@ -7,7 +7,7 @@
   go_to_text: "Stop using and charging it. Contact the maker, retailer or household hazardous waste program before moving it, then take it where they direct. Never put it in household trash or recycling. Call 911 if fire is imminent"
   handled_by: rule_1
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "0a4015267ecb680762544f897c113f5f504cb9bdb91fb0fa76553b0a37f45b78"}
 
 - id: scenario.02
   scope: any
@@ -16,7 +16,7 @@
   go_to_text: "IT administrator, before changing anything"
   handled_by: rule_2
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "216ba5d45fe1d4ea0d36829a4280ed28e4f345c253330cc2a6d75151b50e432f"}
 
 - id: scenario.03
   scope: any
@@ -25,7 +25,7 @@
   go_to_text: "Sanitization service; ask for a certificate"
   handled_by: rule_3
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "1f5116256e8ab20c0a1e855eac015c526461408815f636ffcbf1cbc561b0643b"}
 
 - id: scenario.04
   scope: category
@@ -34,7 +34,7 @@
   go_to_text: "Device shop if selling, donating, trading in, or not backed up so the shop can fix it; otherwise sanitization service"
   handled_by: rule_6_7
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "8dcf91eb040d911a62060c4ce245a8e5cddb380a2d6a629efc76c5f0fa0a10cd"}
 
 - id: scenario.05
   scope: category
@@ -43,7 +43,7 @@
   go_to_text: "Device shop"
   handled_by: rule_9
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "4d063470bae2580a57f2a1e91f1c65dd5f34c9cd94ccda37983bf86bdf3a371e"}
 
 - id: scenario.06
   scope: category
@@ -52,7 +52,7 @@
   go_to_text: "Device shop or sanitization service, as for phones"
   handled_by: rule_6_7
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "03a793848d5f1825987aa2df7e4097d46ab38a5c0ae5cec895943fa4963814e9"}
 
 - id: scenario.07
   scope: category
@@ -61,7 +61,7 @@
   go_to_text: "Sanitization service"
   handled_by: rule_8
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "b7281966ec318ee06f73f0b59ed875d15c81235d660e001107345839f9abf77c"}
 
 - id: scenario.08
   scope: category
@@ -70,7 +70,7 @@
   go_to_text: "Device shop"
   handled_by: rule_9
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "8575fedb829f614e97e874e0d840309e832812bd6ca8f62d8ba71895ca04245a"}
 
 - id: scenario.09
   scope: category
@@ -79,7 +79,7 @@
   go_to_text: "Maker's support"
   handled_by: warning
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "e89816f43e1bcdc6c7ac416f8454694a21066339c9eb3abea8c39f4e48c51a87"}
 
 - id: scenario.10
   scope: category
@@ -88,7 +88,7 @@
   go_to_text: "Maker's support"
   handled_by: warning
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "1509873b0e9a38d77b122d1e887e333a195dd9dad0b43b41d0e3b07e4ec1742d"}
 
 - id: scenario.11
   scope: category
@@ -97,7 +97,7 @@
   go_to_text: "Maker's support"
   handled_by: warning
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "2a6c5fd7dd87742003c7ce8323958038ab4cfff3dbe783269f6fa4929d3b0381"}
 
 - id: scenario.12
   scope: category
@@ -106,7 +106,7 @@
   go_to_text: "Do not take it apart; ask an e-waste recycler or household hazardous waste program how to hand it in"
   handled_by: warning
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "62a74d0e9c4b52f9348ccdd8a1f18221075d104ed6f5977c4ea9aa81a20d1dff"}
 
 - id: scenario.13
   scope: category
@@ -115,7 +115,7 @@
   go_to_text: "Maker's support, or a sanitization service"
   handled_by: warning
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "393bc6c2027f92c75d506e80df086acdf0c0db5681be8c8f2d264a2253dc0396"}
 
 - id: scenario.14
   scope: category
@@ -124,7 +124,7 @@
   go_to_text: "Sanitization service"
   handled_by: warning
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "ae0b82a696f7b4302f31e5d9e36ea9e5453187cb3c663a192b0c901e17a77caf"}
 
 - id: scenario.15
   scope: category
@@ -133,7 +133,7 @@
   go_to_text: "Bag the cartridge without shaking it; ask the maker's recycling program or a certified recycler"
   handled_by: warning
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "b9b9d58d3827cc316bd5afaae6e74219788297fd81751ef0ce52a2782e11fceb"}
 
 - id: scenario.16
   scope: category
@@ -142,7 +142,7 @@
   go_to_text: "Maker's support"
   handled_by: warning
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "50bab92bdf6a63613af0b1599c9d0afac3b62e953bc91265bae8231b52a76144"}
 
 - id: scenario.17
   scope: category
@@ -151,7 +151,7 @@
   go_to_text: "Sanitization service; hand it over intact"
   handled_by: rule_4
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "bb51814ad8904db545bb687d0a2bac954c964e70be58bc7c7f077479870dd92b"}
 
 - id: scenario.18
   scope: category
@@ -160,7 +160,7 @@
   go_to_text: "Leasing company's technician or sanitization service"
   handled_by: rule_5
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "8ff883d2f7471482cb1a59d638c5513e6cc1d74f354d757230b7005f473edac0"}
 
 - id: scenario.20
   scope: category
@@ -169,7 +169,7 @@
   go_to_text: "Maker's support or an appliance recycler; do not use it"
   handled_by: warning
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "007833097c95ba25c1a27d6630ce66006798b06c5066203d01a5cc467ce1983b"}
 
 - id: scenario.21
   scope: category
@@ -178,7 +178,7 @@
   go_to_text: "Recycler that recovers refrigerant; do not remove parts yourself"
   handled_by: warning
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "0761e78aa9e72dd0f5aae40cd8b882c22775a302817dadcd3c737ef859f990b5"}
 
 - id: scenario.22
   scope: category
@@ -187,4 +187,4 @@
   go_to_text: "Sanitization service"
   handled_by: warning
   author: "Sowmyan14"
-  review: null
+  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "5020011749c87ef91023144613359bf4c5be271fda5cecdbfb8f659fe12242cd"}
