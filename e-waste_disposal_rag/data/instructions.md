@@ -5,7 +5,7 @@ cards, dealing with batteries, ink or refrigerant, and so on. Each YAML file in 
 handling, and each claim points at a web page. This file says how to check a record against its page and then
 mark it reviewed. The table at the bottom lists, for each YAML file, what to look for on the page.
 
-ONLY carry out verfication if the page has not been verified. Launch a different subagent for every YAML file and one subagent should not handle more than 10 URLs. Launch a new subagent in the same YAML file once the previous one has handled 10 URLS, don't carry over this agent to a new file even if it has not reached its 10 URL capacity.
+ONLY carry out verification if the page has not been verified. Launch a different subagent for every YAML file and one subagent should not handle more than 10 URLs. Launch a new subagent in the same YAML file once the previous one has handled 10 URLS, don't carry over this agent to a new file even if it has not reached its 10 URL capacity.
 
 ## General procedure
 

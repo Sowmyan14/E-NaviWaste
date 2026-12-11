@@ -4,7 +4,7 @@ author: "Sowmyan14"
 items:
   - id: computer-encryption
     type: prepare
-    text: "Make sure the disk is encrypted"
+    text: "Check whether disk encryption (BitLocker or FileVault) was already turned on"
     basis: source
     source_ids: ["cisa_old_devices"]
     show_when_escalated: false

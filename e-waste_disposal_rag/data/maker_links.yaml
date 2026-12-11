@@ -3,7 +3,7 @@
 - id: link.apple.phone_tablet
   brands: ["apple"]
   category: phone_tablet
-  url: "https://support.apple.com/guide/icloud/remove-devices-and-items-from-find-my-mmdc23b125f6/icloud"
+  url: "https://support.apple.com/en-us/109511"
   author: "Sowmyan14"
   review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-08", hash: "2753f384aafb1230dbfa4db64e51336a7554a410f631cef015878fd551b42e27"}
 

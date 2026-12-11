@@ -6,6 +6,6 @@ items:
     type: handling
     text: "Hand it to a sanitization service intact"
     basis: source
-    source_ids: []
+    source_ids: ["ncsc_storage"]
     show_when_escalated: true
 review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "37fa12592c4d56a1f626538f7aaf3015b81b1a7a54f9ceae7bc055ecd884d926"}

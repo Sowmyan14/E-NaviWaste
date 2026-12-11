@@ -5,7 +5,7 @@ items:
   - id: router-cloud
     type: account
     text: "Remove it from cloud management"
-    basis: source
+    basis: design
     source_ids: []
     show_when_escalated: false
   - id: router-reset

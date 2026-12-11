@@ -10,7 +10,7 @@ items:
     show_when_escalated: false
   - id: general-accounts
     type: account
-    text: "Note which accounts the device is signed in to, then sign out or remove the device from them"
+    text: "List the accounts the device is signed in to, and check you can still reach them from another device, before you erase it"
     basis: source
     source_ids: ["ncsc_second_hand"]
     show_when_escalated: false
@@ -48,6 +48,6 @@ items:
     type: recycle
     text: "If it may hold data you cannot erase, use a sanitization service"
     basis: design
-    source_ids: ["ncsc_second_hand"]
+    source_ids: []
     show_when_escalated: false
 review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-09", hash: "b06664ad04b8605cdb0eb7a3ccb451f63b8dad4468e5df830658d575f8bcec50", note: "missing general-accounts"}

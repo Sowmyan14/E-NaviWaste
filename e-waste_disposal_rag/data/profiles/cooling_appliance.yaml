@@ -5,7 +5,7 @@ items:
   - id: cooling_appliance-account
     type: account
     text: "If it is connected, remove it from the app or account"
-    basis: source
+    basis: design
     source_ids: []
     show_when_escalated: false
   - id: cooling_appliance-reset
@@ -16,13 +16,13 @@ items:
     show_when_escalated: false
   - id: cooling_appliance-refrigerant
     type: handling
-    text: "Do not remove refrigerant or other parts yourself"
+    text: "Do not remove refrigerant or cut refrigerant lines yourself"
     basis: source
     source_ids: ["epa_refrigerant"]
     show_when_escalated: false
   - id: cooling_appliance-door
     type: prepare
-    text: "Before discarding a refrigerator or freezer, take the door off to prevent injuries or entrappment of children"
+    text: "Before discarding a refrigerator or freezer, take the door off to prevent injuries or entrapment of children"
     basis: source
     source_ids: ["cpsc_fridge"]
     show_when_escalated: false

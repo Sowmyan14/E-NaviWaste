@@ -4,7 +4,7 @@
   scope: battery
   categories: []
   condition: "Battery is swollen, damaged, punctured, leaking, hot or smoking"
-  go_to_text: "Stop using and charging it. Contact the maker, retailer or household hazardous waste program before moving it, then take it where they direct. Never put it in household trash or recycling. Call 911 if fire is imminent"
+  go_to_text: "If it is smoking or hot, move away from it and call 911. Otherwise stop using and charging it, contact the maker, retailer or household hazardous waste program before moving it, and take it where they direct. Never put it in household trash or recycling."
   handled_by: rule_1
   author: "Sowmyan14"
   review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-10", hash: "0a4015267ecb680762544f897c113f5f504cb9bdb91fb0fa76553b0a37f45b78"}

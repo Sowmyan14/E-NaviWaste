@@ -10,13 +10,13 @@ items:
     show_when_escalated: false
   - id: common-sign-out
     type: account
-    text: "Note which accounts the device is signed in to, then sign out of them"
+    text: "List the accounts the device is signed in to before you erase it"
     basis: source
     source_ids: ["ncsc_second_hand"]
     show_when_escalated: false
   - id: common-remove-cards
     type: remove_media
-    text: "Remove any cards you want to keep"
+    text: "Remove all SIM and memory cards"
     basis: source
     source_ids: ["ftc_phone"]
     show_when_escalated: false

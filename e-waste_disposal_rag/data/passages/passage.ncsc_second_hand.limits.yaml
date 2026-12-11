@@ -2,5 +2,5 @@ id: passage.ncsc_second_hand.limits
 source_id: ncsc_second_hand
 categories: ["general"]
 author: Sowmyan14
-text: "A factory reset has limits. A determined expert with specialist tools may still be able to recover some data from a device that has been reset. If the data must never be recoverable, you can use the NCSC's separate secure sanitisation guidance instead of relying on a reset alone. In practice this means that a reset is a sensible step for ordinary personal use, while data that must never be recoverable calls for the stronger approach described in the NCSC's secure sanitisation guidance."
+text: "A factory reset has limits. A determined expert with specialist tools may still be able to recover some data from a device that has been reset. If the data must never be recoverable, you can use the NCSC's separate secure sanitisation guidance instead of relying on a reset alone. For ordinary personal use, a reset is still a sensible step."
 review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-09", hash: "b44eda9405e39d38cccb152078bd59d960a1a1dcc42882757b0cc0311204f18d"}
