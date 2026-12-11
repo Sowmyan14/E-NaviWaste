@@ -32,4 +32,4 @@ items:
     basis: source
     source_ids: ["vendor_microsoft", "apple_mac_erase"]
     show_when_escalated: false
-review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-10", hash: "ccd4cf0c340f712c5c1f88579016a7b3ea74ecb64861458edc6f6f17982fcae0", note: "missing source computer-encryption"}
+review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-10", hash: "ccd4cf0c340f712c5c1f88579016a7b3ea74ecb64861458edc6f6f17982fcae0"}

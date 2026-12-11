@@ -50,4 +50,4 @@ items:
     basis: design
     source_ids: []
     show_when_escalated: false
-review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-10", hash: "2d183681a7d94de7ef8b07ec6a830ece443106e13d5607941c30715b237e42cb", note: "missing general-accounts"}
+review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-10", hash: "2d183681a7d94de7ef8b07ec6a830ece443106e13d5607941c30715b237e42cb"}
