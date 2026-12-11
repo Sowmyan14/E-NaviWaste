@@ -225,3 +225,41 @@ def test_drafted_real_passages_have_a_review_date(tmp_path):
         assert 50 <= len(passage["text"].split()) <= 300
     if not any(isinstance(p["review"], dict) for p in drafted):
         assert store.build(REPO_DATA, tmp_path / "x.db", TODAY)["passages_indexed"] == 0
+
+
+def test_real_seed_reviews_all_match_their_records_after_the_last_review():
+    """Every reviewed seed record is visible the day after the latest review: none was edited after approval.
+
+    The fixture TODAY is before the real review dates, so the test above cannot catch an edit made after review.
+    """
+    from datetime import date, timedelta
+    data = store.load_data_dir(REPO_DATA)
+    records = [{k: v for k, v in r.items() if k != "_file"}
+               for key in ("categories", "links", "scenarios", "profiles", "passages") for r in data[key]]
+    reviewed = [r for r in records if isinstance(r.get("review"), dict)]
+    day_after = max(date.fromisoformat(str(r["review"]["reviewed_on"])) for r in reviewed) + timedelta(days=1)
+    problems = {r["id"]: review_status(r, day_after) for r in reviewed if review_status(r, day_after) != "ok"}
+    assert problems == {}
+
+
+def test_failed_embedding_leaves_the_existing_database_intact(tmp_path):
+    from ewaste_rag.ollama_client import ModelUnavailable
+    from fakes import FakeEmbedder
+    _, db = fx.build_db(tmp_path)
+    before = store.load_content(db, TODAY)
+    with pytest.raises(ModelUnavailable):
+        store.build(tmp_path / "data", db, TODAY, embedder=FakeEmbedder(fail=True))
+    after = store.load_content(db, TODAY)
+    assert after.visible_hashes() == before.visible_hashes() and after.visible_hashes()
+    assert sqlite3.connect(db).execute("SELECT count(*) FROM passages_fts").fetchone()[0] > 0
+
+
+def test_cli_build_embed_failure_is_a_clean_error(tmp_path, monkeypatch, capsys):
+    from ewaste_rag import __main__ as cli
+    from ewaste_rag import ollama_client
+    from fakes import FakeEmbedder
+    data_dir, db = fx.build_db(tmp_path)
+    monkeypatch.setattr(ollama_client, "OllamaEmbedder", lambda url: FakeEmbedder(fail=True))
+    code = cli.main(["build", "--data", str(data_dir), "--db", str(db), "--embed"])
+    assert code == 1 and "database was not changed" in capsys.readouterr().err
+    assert store.load_content(db, TODAY).visible_hashes()

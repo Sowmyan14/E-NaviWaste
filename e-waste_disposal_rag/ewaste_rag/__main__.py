@@ -8,6 +8,7 @@ from datetime import date
 from pathlib import Path
 
 from . import config, store
+from .ollama_client import ModelUnavailable
 
 
 def _today(value: str | None) -> date:
@@ -56,6 +57,9 @@ def main(argv: list[str] | None = None) -> int:
         return _review(args)
     except store.BuildError as exc:
         print(f"error: {exc}", file=sys.stderr)
+        return 1
+    except ModelUnavailable as exc:  # e.g. build --embed without the embedding model; nothing was changed
+        print(f"error: {exc}; the database was not changed", file=sys.stderr)
         return 1
 
 

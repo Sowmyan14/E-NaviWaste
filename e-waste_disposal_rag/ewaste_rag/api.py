@@ -133,8 +133,8 @@ def _explain(obj, content, deps, status, category, brand, items, images):
     passages = retrieve.retrieve(deps.db_path, content, category, text, deps.embedder)
     if not passages:
         return [], [], []
-    sentences = generate.explain(deps.model, images, obj.object_id, category, brand, route,
-                                 [i["text"] for i in items], passages)
+    # The checklist is not sent: given it, the model restated checklist items under unrelated passage IDs.
+    sentences = generate.explain(deps.model, images, obj.object_id, category, brand, route, passages)
     if not sentences:
         return [], [], []
     cited = {pid for s in sentences for pid in s["passage_ids"]}

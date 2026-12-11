@@ -33,7 +33,8 @@ def test_e01_valid_cited_sentences_are_shown_with_notice(run):
     payload = json.loads(call["user"])
     assert payload["category"] == "phone_tablet" and payload["brand"] == "apple" and payload["object_id"] == "obj-1"
     assert "passage.battery" in [p["id"] for p in payload["passages"]]
-    assert "common-battery" not in call["user"] and "FAKE check the battery" in payload["checklist"]
+    # The checklist is not sent, so the model cannot restate its items under an unrelated passage ID.
+    assert "checklist" not in payload and "FAKE check the battery" not in call["user"]
     assert call["schema"]["properties"]["sentences"]["maxItems"] == 4
 
 
@@ -134,3 +135,9 @@ def test_audit_records_cited_passages_only(run, db):
     rows = sqlite3.connect(db).execute(
         "SELECT passage_ids FROM audit WHERE status='guidance' AND passage_ids != '[]'").fetchall()
     assert ["passage.battery"] in [json.loads(r[0]) for r in rows]
+
+
+def test_prompt_states_the_sentence_length_limit():
+    """The check drops any sentence over the limit, so the model must be told the limit."""
+    from ewaste_rag import config
+    assert str(config.MAX_SENTENCE_CHARS) in SYSTEM_PROMPT and "copy" in SYSTEM_PROMPT

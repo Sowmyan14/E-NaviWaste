@@ -150,6 +150,10 @@ def build(data_dir: Path | str, db_path: Path | str, today: date, embedder=None)
     data_dir = Path(data_dir)
     data = load_data_dir(data_dir)
     validate_data(data)
+    # Only visible passages are indexed. Embed them before touching the database, so a failed embedding
+    # call leaves the existing content in place (executescript commits, so a rollback cannot restore it).
+    indexed = [r for r in data["passages"] if is_visible("passage", {k: v for k, v in r.items() if k != "_file"}, today)]
+    vectors = embedder.embed(["search_document: " + r["text"] for r in indexed]) if embedder is not None and indexed else []
     con = _connect(db_path)
     with con:
         for table in CONTENT_TABLES:
@@ -170,15 +174,12 @@ def build(data_dir: Path | str, db_path: Path | str, today: date, embedder=None)
             con.execute("INSERT INTO maker_links VALUES (?,?)", (r["id"], _dump(r)))
         for seq, r in enumerate(data["scenarios"]):
             con.execute("INSERT INTO scenarios VALUES (?,?,?)", (r["id"], seq, _dump(r)))
-        indexed = []
         for r in data["passages"]:
             con.execute("INSERT INTO passages VALUES (?,?,?)", (r["id"], r["source_id"], _dump(r)))
-            if is_visible("passage", {k: v for k, v in r.items() if k != "_file"}, today):  # only visible passages are indexed
-                con.execute("INSERT INTO passages_fts VALUES (?,?,?)",
-                            (r["id"], " ".join(r.get("categories") or []), r["text"]))
-                indexed.append(r)
-        if embedder is not None and indexed:
-            vectors = embedder.embed(["search_document: " + r["text"] for r in indexed])
+        for r in indexed:
+            con.execute("INSERT INTO passages_fts VALUES (?,?,?)",
+                        (r["id"], " ".join(r.get("categories") or []), r["text"]))
+        if vectors:
             for r, vec in zip(indexed, vectors, strict=True):
                 con.execute("INSERT INTO embeddings VALUES (?,?,?,?)", (r["id"], embedder.model, len(vec), pack_vector(vec)))
         sources_path = data_dir / "sources.yaml"

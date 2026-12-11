@@ -48,3 +48,17 @@ def test_live_explanation_matches_its_schema(client, images):
     for sentence in reply["sentences"]:
         assert set(sentence) == {"text", "passage_ids"} and isinstance(sentence["text"], str)
         assert sentence["passage_ids"] and all(isinstance(p, str) for p in sentence["passage_ids"])
+
+
+def test_live_example_request_gets_an_explanation_that_passes_the_checks(client, tmp_path):
+    """End to end with the real images and the real seed data: the explanation must survive check_explanation."""
+    from datetime import date
+    from ewaste_rag import store
+    from ewaste_rag.api import Deps, assess
+    db = tmp_path / "live.db"
+    store.build(Path(__file__).resolve().parent.parent / "data", db, date.today())
+    out = assess(json.loads(EXAMPLE.read_text()), Deps(model=client, db_path=db, today=date.today()))
+    result = out["results"][0]
+    assert result["status"] == "guidance"
+    assert result["explanation"], "the explanation was dropped by check_explanation"
+    assert all(len(s["text"]) <= config.MAX_SENTENCE_CHARS for s in result["explanation"])
