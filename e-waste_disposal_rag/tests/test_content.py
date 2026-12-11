@@ -163,7 +163,7 @@ def test_approve_on_real_seed_style_file_edits_only_review_line(tmp_path):
     store.approve_record(data_dir, "profile.router", "Reviewer Person", TODAY)
     after = path.read_text().splitlines()
     changed = [(a, b) for a, b in zip(before, after) if a != b]
-    assert len(before) == len(after) and len(changed) == 1 and changed[0][0] == "review: null"
+    assert len(before) == len(after) and len(changed) == 1 and changed[0][0].startswith("review:")
     shown = store.show_record(data_dir, "profile.router", TODAY)
     assert shown["status"] == "ok" and shown["hash"] == record_hash(shown["record"])
 

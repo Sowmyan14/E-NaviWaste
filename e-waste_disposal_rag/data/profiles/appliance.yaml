@@ -32,4 +32,4 @@ items:
     basis: source
     source_ids: ["epa_rad", "whirlpool_recycling"]
     show_when_escalated: false
-review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-10", hash: "1bfc73d8d8ac671497c7a20e082c601a470f6f14eb66465536507584d128235e", note: "missing source appliance-account, missing appliance-no-disassembly"}
+review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-10", hash: "47853a2dee7fb13c6cf18790faae500c50fd3e1d2c98361f7059c09327b8eb2a", note: "missing source appliance-account, missing appliance-no-disassembly"}

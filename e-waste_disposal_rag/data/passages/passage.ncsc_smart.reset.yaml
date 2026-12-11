@@ -3,4 +3,4 @@ source_id: ncsc_smart
 categories: ["general", "appliance", "cooling_appliance"]
 author: Sowmyan14
 text: "For smart devices in the home, such as connected speakers, TVs, cameras and appliances, do a factory reset before you sell or give a device away. A factory reset returns the device to its original settings and should also remove your personal data from it. The maker's website explains how to perform the reset for a particular device. If you think someone else has taken control of a device, reset it using the maker's instructions. This guidance does not cover unlinking a device from an app or online account."
-review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-09", hash: "5265f9fa927e0ab4fba609f7b2f98b47078a86dd669b7fd03b8ca4ddf5a5d2b4", note: "missing accounts"}
+review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-10", hash: "63a6fcb8b95075c10fc700ad186f89f279e09fda164b733475a20796ded8dd3b", note: "missing accounts"}

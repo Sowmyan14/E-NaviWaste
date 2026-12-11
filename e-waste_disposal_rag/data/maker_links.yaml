@@ -5,7 +5,7 @@
   category: phone_tablet
   url: "https://support.apple.com/en-us/109511"
   author: "Sowmyan14"
-  review: {reviewer: "ahanapraveen1-jpg", reviewed_on: "2026-12-08", hash: "2753f384aafb1230dbfa4db64e51336a7554a410f631cef015878fd551b42e27"}
+  review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-10", hash: "a6db70250e566b19722110e6db14573c72f6ea3aeadf95be9d1c74d4aff39312"}
 
 - id: link.google.phone_tablet
   brands: ["google"]

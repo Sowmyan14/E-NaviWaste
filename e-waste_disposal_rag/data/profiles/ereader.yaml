@@ -26,4 +26,4 @@ items:
     basis: source
     source_ids: ["epa_battery"]
     show_when_escalated: true
-review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-09", hash: "adb9590d00f1b45856889d050586d03aea9c41a5b929d5cd98343a898a97dbc1"}
+review: {reviewer: "ahanapraveen1-claude", reviewed_on: "2026-12-10", hash: "cb4e3ab9839ad7ba72b1a2fb4c8946b088b4b680c954c749ff3665d1b630f0e4"}

@@ -11,9 +11,9 @@ DESTINATIONS = (BATTERY, ADMIN, SHOP, SANITIZE)
 
 # (order, condition, go_to, what_to_do) - text comes from the plan's "When to get help" table.
 RULES = (
-    (1, "Battery swollen, damaged, punctured, leaking or hot", BATTERY,
-     "Stop using and charging it; contact the maker, retailer or local household hazardous waste program. "
-     "Call 911 if fire is imminent"),
+    (1, "Battery swollen, damaged, punctured, leaking, hot or smoking", BATTERY,
+     "If it is smoking or hot, or fire is imminent, move away from it and call 911. Otherwise stop using and "
+     "charging it, and contact the maker, retailer or local household hazardous waste program before moving it"),
     (2, "Work or school device", ADMIN, "Contact the IT team before changing anything"),
     (3, "High-sensitivity data", SANITIZE, "Ask for a certificate of sanitization"),
     (4, "Bare drive, USB stick or memory card being disposed of", SANITIZE, "Hand it over intact"),

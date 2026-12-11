@@ -177,7 +177,7 @@ Code checks these rules from the top. The first match sets the destination, and 
 
 | Order | Condition | Go to | What to do |
 | --- | --- | --- | --- |
-| 1 | Battery swollen, damaged, punctured, leaking or hot | Battery handling | Stop using and charging it; contact the maker, retailer or local household hazardous waste program. Call 911 if fire is imminent |
+| 1 | Battery swollen, damaged, punctured, leaking, hot or smoking | Battery handling | If it is smoking or hot, or fire is imminent, move away from it and call 911. Otherwise stop using and charging it, and contact the maker, retailer or local household hazardous waste program before moving it |
 | 2 | Work or school device | Administrator | Contact the IT team before changing anything |
 | 3 | High-sensitivity data | Sanitization service | Ask for a certificate of sanitization |
 | 4 | Bare drive, USB stick or memory card being disposed of | Sanitization service | Hand it over intact |
