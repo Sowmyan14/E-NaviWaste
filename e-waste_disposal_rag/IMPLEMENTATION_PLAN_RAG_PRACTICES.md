@@ -60,6 +60,7 @@ The system takes one JSON request with two images and a list of the detected obj
 | objects\[\].classification.label | Any text from the open-vocabulary classifier | Mapping to one of the fixed categories |
 | objects\[\].classification.confidence | 0 to 1 | Strictly below 0.25, the category needs confirmation |
 | objects\[\].details.brand | Text or unknown | Choosing the maker's link. An uncovered or unknown brand gets no maker link |
+| objects\[\].details.brand\_origin | classifier or user (default) | Echoed as the brand's origin in the response |
 
 ```json
 {

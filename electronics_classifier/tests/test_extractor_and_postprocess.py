@@ -95,10 +95,11 @@ def test_custom_template_may_contain_other_braces(tmp_path):
     assert load_template(good) == template
 
 
-def test_shipped_template_file_matches_the_builtin_template():
+def test_shipped_template_file_is_a_usable_template():
+    # The file may be edited by hand, so it need not match DEFAULT_TEMPLATE.
     shipped = Path(__file__).resolve().parents[1] / "config" / "prompts" / "vlm_system_prompt.txt"
-    assert shipped.read_text(encoding="utf-8") == DEFAULT_TEMPLATE
-    assert load_template(shipped) == DEFAULT_TEMPLATE
+    prompt = build_vlm_system_prompt(["foo", "bar"], load_template(shipped))
+    assert "foo" in prompt and "bar" in prompt and "{categories}" not in prompt
 
 
 # --- extractor: what is sent ---------------------------------------------------------

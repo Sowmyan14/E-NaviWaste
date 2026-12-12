@@ -73,6 +73,7 @@ class ObjectInput:
     label: str = ""
     confidence: float = 0.0
     brand: str | None = None
+    brand_origin: str = "user"  # or "classifier": who supplied the brand
     polygon: list[tuple[float, float]] = field(default_factory=list)
     state: dict[str, str] = field(default_factory=dict)  # only answers actually sent (not unknown)
     intent: dict[str, str] = field(default_factory=dict)
@@ -232,8 +233,13 @@ def _parse_brand(details: object, obj: ObjectInput) -> None:
         errs.append(error("invalid_field", "details"))
         return
     for key in details:
-        if key != "brand":
+        if key not in ("brand", "brand_origin"):
             errs.append(error("unknown_field", "details." + _safe_key(key)))
+    origin = details.get("brand_origin")
+    if origin in ("classifier", "user"):
+        obj.brand_origin = origin
+    elif origin is not None:
+        errs.append(error("invalid_field", "details.brand_origin"))
     brand = details.get("brand")
     if brand is None:
         return

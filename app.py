@@ -1,6 +1,7 @@
 import base64
 import hashlib
 import io
+import logging
 import os
 import sys
 import threading
@@ -214,7 +215,7 @@ def build_rag_request(device: str, image, annotated, item: dict | None, answers:
     # Only pass the brand when the detection is the device the user chose.
     brand = item["attributes"]["brand"] if item else "unknown"
     if brand != "unknown" and CATEGORY_TO_DEVICE.get(item["attributes"]["category"]) == device:
-        obj["details"] = {"brand": brand[: rag_config.MAX_BRAND]}
+        obj["details"] = {"brand": brand[: rag_config.MAX_BRAND], "brand_origin": "classifier"}
     for field, value in answers.items():
         block, key = field.split(".")
         if value != "unknown":
@@ -387,7 +388,9 @@ with left:
         try:
             image = load_image(io.BytesIO(photo))
             st.image(image, width="stretch")
-        except InputError:
+        except Exception as exc:  # whatever a damaged file raises, the page must stay up
+            if not isinstance(exc, InputError):
+                logging.exception("Unexpected error while reading the photo")
             st.error("This photo could not be read. Please use a JPG, PNG or HEIC.")
  
 with right:
@@ -406,6 +409,10 @@ with right:
                 annotated, items = classify(photo)
         except (ConfigError, ImportError, OSError) as exc:
             st.error(f"The classifier could not start: {exc}")
+            annotated, items = None, []
+        except Exception:  # a model can fail mid-run; the device can still be picked by hand
+            logging.exception("Classification failed")
+            st.error("The device could not be identified. Pick it below.")
             annotated, items = None, []
         else:
             if not items:
@@ -486,8 +493,8 @@ if result and image is not None:
         for d in dropoffs:
             show_dropoff(d, device)
         if dropoffs:
-            st.caption("Waste facility location data sourced through Esri ArcGIS REST Services. " \
-                       "Original data publishers are credited where available. " \
-                       "Accepted items are from each organization's own website and can change. " \
+            st.caption("Drop-off site locations are from NYC Open Data. Contact details also come from "
+                       "OpenStreetMap (© OpenStreetMap contributors) and the sites' own websites. "
+                       "Accepted items are from each organization's own website and can change. "\
                        "Distances are straight-line miles from the center of "
                        "the ZIP code. Verify hours before visiting.")

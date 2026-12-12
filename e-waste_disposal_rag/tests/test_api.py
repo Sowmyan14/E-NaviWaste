@@ -377,3 +377,10 @@ def test_audit_row_written_without_question_text(run, db):
     rows = con.execute("SELECT * FROM audit WHERE request_id='demo-001'").fetchall()
     assert rows and "UNIQUE-MARKER-123" not in json.dumps(rows)
     assert not any("UNIQUE-MARKER-123" in str(v) for v in con.execute("SELECT label FROM unmatched_labels"))
+
+
+def test_brand_origin_is_what_the_caller_says(run):
+    sent = obj_with(base_request(), details={"brand": "Apple", "brand_origin": "classifier"})
+    assert only(run(sent))["device"]["brand"] == {"value": "apple", "origin": "classifier"}
+    bad = obj_with(base_request(), details={"brand": "Apple", "brand_origin": "guess"})
+    assert [(e["code"], e["field"]) for e in only(run(bad))["errors"]] == [("invalid_field", "details.brand_origin")]

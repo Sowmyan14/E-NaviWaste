@@ -12,6 +12,7 @@ import os
 import sys
 from collections.abc import Sequence
 from pathlib import Path
+from typing import IO
 
 import cv2
 import numpy as np
@@ -75,12 +76,13 @@ def _open_rgb(path: str | Path) -> np.ndarray:
         return _to_rgb_uint8(ImageOps.exif_transpose(opened))
 
 
-def load_image(path: str | Path) -> np.ndarray:
+def load_image(path: str | Path | IO[bytes]) -> np.ndarray:
     """Pillow, upright via EXIF, converted to ``(H, W, 3) uint8`` RGB.
 
     JPEG, PNG and the other formats Pillow knows are read exactly as before. If Pillow does
     not recognise the file, HEIC/HEIF (iPhone photos) is tried through the optional
-    ``pillow-heif`` plugin, whatever the file is called.
+    ``pillow-heif`` plugin, whatever the file is called. ``path`` may also be an open binary
+    file, such as an upload held in memory. Any unreadable input raises ``InputError``.
     """
     try:
         try:
@@ -89,7 +91,10 @@ def load_image(path: str | Path) -> np.ndarray:
             if not _enable_heic():
                 raise
             return _open_rgb(path)  # Pillow can now read HEIC; unreadable files fail again
-    except (OSError, ValueError, Image.DecompressionBombError) as exc:
+    # Pillow reports some damaged files (a broken PNG chunk, say) as SyntaxError.
+    except (OSError, ValueError, SyntaxError, Image.DecompressionBombError) as exc:
+        if not isinstance(path, (str, Path)):  # no file name to show or to judge the type by
+            raise InputError(f"cannot read the image data: {_one_line(exc)}") from None
         if Path(path).suffix.lower() in HEIC_SUFFIXES and not _enable_heic():
             raise InputError(
                 f"cannot read HEIC image {path}: HEIC support is not installed ({HEIC_HINT})"

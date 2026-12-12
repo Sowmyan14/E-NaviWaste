@@ -124,7 +124,7 @@ def _decide(obj: ObjectInput, mapping: Mapping, content: Content) -> tuple[dict,
         "device": {
             "label": {"value": obj.label, "origin": "classifier"},
             "category": {"value": category, "mapping_method": mapping.method, "confirmation": confirmation},
-            "brand": {"value": brand, "origin": "user" if brand else "none"},
+            "brand": {"value": brand, "origin": obj.brand_origin if brand else "none"},
         },
         "assumptions": _assumptions(obj, category),
         "questions": _questions(obj, category, confirmation) if status in ("needs_info", "guidance") else [],

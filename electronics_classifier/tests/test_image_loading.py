@@ -1,6 +1,7 @@
 """Reading images from files: JPEG and PNG as before, HEIC/HEIF through the optional plugin."""
 
 import importlib.util
+import io
 import sys
 from pathlib import Path
 
@@ -134,6 +135,12 @@ def test_a_corrupt_heic_with_the_plugin_installed_reports_a_plain_read_error(tmp
     with pytest.raises(InputError, match="cannot read image") as err:
         load_image(path)
     assert "not installed" not in str(err.value)  # the plugin is there; the file is just bad
+
+
+@pytest.mark.parametrize("data", [b"", b"not an image", b"\x89PNG\r\n\x1a\n" + b"junk" * 10])
+def test_an_unreadable_in_memory_upload_is_an_input_error(data):
+    with pytest.raises(InputError, match="cannot read the image data"):
+        load_image(io.BytesIO(data))
 
 
 def test_other_unreadable_files_keep_the_old_message_without_a_heic_hint(tmp_path):
