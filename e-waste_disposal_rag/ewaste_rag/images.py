@@ -6,7 +6,7 @@ import binascii
 import io
 from dataclasses import dataclass
 
-from PIL import Image, UnidentifiedImageError
+from PIL import Image, ImageOps, UnidentifiedImageError
 
 from . import config
 
@@ -36,14 +36,16 @@ def decode_image(b64: object) -> DecodedImage:
         raise ImageError("image_too_large")
     try:
         with Image.open(io.BytesIO(raw)) as img:
-            if img.format not in ("JPEG", "PNG"):
+            if img.format not in ("JPEG", "PNG", "MPO"):  # MPO: multi-picture JPEG; the first frame is used
                 raise ImageError("image_unreadable")
-            width, height = img.size
-            if max(width, height) > config.MAX_IMAGE_SIDE:
+            if max(img.size) > config.MAX_IMAGE_SIDE:
                 raise ImageError("image_too_large")
             img.load()
             # Rebuild from raw pixels so EXIF, GPS, ICC and text chunks cannot survive.
-            rgb = img.convert("RGB")
+            # Apply EXIF rotation first: masks refer to the photo as it is displayed.
+            upright = ImageOps.exif_transpose(img)
+            width, height = upright.size
+            rgb = upright.convert("RGB")
             clean = Image.frombytes("RGB", rgb.size, rgb.tobytes())
     except ImageError:
         raise

@@ -6,6 +6,7 @@ no request can leave the machine.
 from __future__ import annotations
 
 import base64
+import http.client
 import ipaddress
 import json
 import socket
@@ -61,15 +62,18 @@ def _post(url: str, payload: dict, timeout: float) -> dict:
     request = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={"Content-Type": "application/json"})
     try:
         with _OPENER.open(request, timeout=timeout) as response:
-            return json.loads(response.read())
+            reply = json.loads(response.read())
     except (TimeoutError, socket.timeout):
         raise ModelTimeout("model call timed out") from None
     except urllib.error.URLError as exc:
         if isinstance(exc.reason, (TimeoutError, socket.timeout)):
             raise ModelTimeout("model call timed out") from None
         raise ModelUnavailable("model server unavailable") from None
-    except (OSError, ValueError):
+    except (OSError, ValueError, RecursionError, http.client.HTTPException):
         raise ModelUnavailable("model server unavailable or sent a bad reply") from None
+    if not isinstance(reply, dict):
+        raise ModelUnavailable("model server sent a bad reply")
+    return reply
 
 
 class OllamaClient:
@@ -86,7 +90,8 @@ class OllamaClient:
             "messages": [{"role": "system", "content": system}, user_message],
             "options": {"temperature": config.TEMPERATURE, "num_ctx": config.NUM_CTX},
         }, self.timeout)
-        content = (reply.get("message") or {}).get("content")
+        message = reply.get("message")
+        content = message.get("content") if isinstance(message, dict) else None
         if not isinstance(content, str):
             raise ModelUnavailable("model sent no content")
         return content
@@ -100,7 +105,8 @@ class OllamaEmbedder:
     def embed(self, texts: list[str]) -> list[list[float]]:
         reply = _post(f"{self.url}/api/embed", {"model": self.model, "input": texts}, self.timeout)
         vectors = reply.get("embeddings")
-        if not isinstance(vectors, list) or len(vectors) != len(texts):
+        if (not isinstance(vectors, list) or len(vectors) != len(texts)
+                or not all(isinstance(v, list) and v and all(isinstance(x, (int, float)) for x in v) for v in vectors)):
             raise ModelUnavailable("embedding server sent a bad reply")
         return vectors
 

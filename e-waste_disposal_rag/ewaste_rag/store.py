@@ -4,6 +4,7 @@ from __future__ import annotations
 import array
 import hashlib
 import json
+import logging
 import re
 import sqlite3
 from datetime import date, datetime, timedelta, timezone
@@ -14,6 +15,8 @@ import yaml
 from . import config
 from .mapping import clean_label
 from .profiles import Content, canonical_json, is_visible, record_hash, review_status
+
+logger = logging.getLogger("ewaste_rag")
 
 SCHEMA_CONTENT = """
 CREATE TABLE sources (source_id TEXT PRIMARY KEY, url TEXT, use TEXT, license TEXT, title TEXT, last_checked TEXT);
@@ -59,6 +62,8 @@ def _as_list(data, path: Path) -> list:
 
 def load_data_dir(data_dir: Path) -> dict:
     data_dir = Path(data_dir)
+    if not (data_dir / "sources.yaml").is_file():
+        raise BuildError(f"{data_dir}: not a data directory (no sources.yaml)")
     out: dict = {"sources": [], "categories": [], "links": [], "scenarios": [], "profiles": [], "passages": []}
     for name, key in (("sources.yaml", "sources"), ("categories.yaml", "categories"),
                       ("maker_links.yaml", "links"), ("scenarios.yaml", "scenarios")):
@@ -89,6 +94,11 @@ def validate_data(data: dict) -> None:
             if not rid or rid in ids:
                 raise BuildError(f"{kind}: record id missing or repeated: {rid!r}")
             ids.add(rid)
+    for kind in ("categories", "profiles"):  # one record per category: the table key
+        names = [r.get("category") for r in data[kind]]
+        repeated = sorted({str(n) for n in names if names.count(n) > 1})
+        if repeated:
+            raise BuildError(f"{kind}: more than one record for {', '.join(repeated)}")
     seen: dict[str, str] = {}
     for record in data["categories"]:
         cid = record.get("category")
@@ -156,12 +166,17 @@ def build(data_dir: Path | str, db_path: Path | str, today: date, embedder=None)
     # call leaves the existing content in place (executescript commits, so a rollback cannot restore it).
     indexed = [r for r in data["passages"] if is_visible("passage", {k: v for k, v in r.items() if k != "_file"}, today)]
     vectors = embedder.embed(["search_document: " + r["text"] for r in indexed]) if embedder is not None and indexed else []
+    # One explicit transaction, so a failure part way keeps the previous content. executescript would
+    # commit, so the schema is run statement by statement.
     con = _connect(db_path)
-    with con:
+    con.isolation_level = None
+    try:
+        con.execute("BEGIN IMMEDIATE")
         for table in CONTENT_TABLES:
             con.execute(f"DROP TABLE IF EXISTS {table}")
-        con.executescript(SCHEMA_CONTENT)
-        con.executescript(SCHEMA_KEPT)
+        for statement in (SCHEMA_CONTENT + SCHEMA_KEPT).split(";"):
+            if statement.strip():
+                con.execute(statement)
         for s in data["sources"]:
             con.execute("INSERT INTO sources VALUES (?,?,?,?,?,?)", (
                 s["source_id"], s.get("url"), json.dumps(s.get("use") or []), s.get("license"),
@@ -188,7 +203,11 @@ def build(data_dir: Path | str, db_path: Path | str, today: date, embedder=None)
         sources_hash = hashlib.sha256(sources_path.read_bytes()).hexdigest() if sources_path.exists() else ""
         con.execute("INSERT INTO meta VALUES ('sources_hash', ?)", (sources_hash,))
         con.execute("INSERT INTO meta VALUES ('embed_model', ?)", (embedder.model if embedder else None,))
-    con.close()
+        con.execute("COMMIT")
+    except sqlite3.Error as exc:
+        raise BuildError(f"database write failed ({exc}); the database was not changed") from None
+    finally:
+        con.close()  # closing rolls back anything not committed
     visible = _visible_counts(load_content(db_path, today))
     return {"passages_indexed": len(indexed), **visible}
 
@@ -205,10 +224,14 @@ def _visible_counts(content: Content) -> dict:
 
 def load_content(db_path: Path | str | None, today: date) -> Content:
     """Load every stored record; the review gate is applied when the content is read."""
-    if db_path is None or not Path(db_path).exists():
+    if db_path is None:
         return Content(today=today)
-    con = _connect(db_path)
+    if not Path(db_path).exists():
+        logger.warning("no database at %s; run `build`. No reviewed content will be shown.", db_path)
+        return Content(today=today)
+    con = None
     try:
+        con = _connect(db_path)
         content = Content(today=today)
         for row in con.execute("SELECT * FROM sources"):
             content.sources[row["source_id"]] = {
@@ -222,42 +245,46 @@ def load_content(db_path: Path | str | None, today: date) -> Content:
         row = con.execute("SELECT value FROM meta WHERE key='sources_hash'").fetchone()
         content.sources_hash = row["value"] if row else ""
         return content
-    except sqlite3.DatabaseError:
+    except sqlite3.DatabaseError as exc:
+        logger.warning("cannot read %s (%s). No reviewed content will be shown.", db_path, exc)
         return Content(today=today)
     finally:
-        con.close()
+        if con is not None:
+            con.close()
 
 
 # ---------------------------------------------------------------- audit and unmatched labels
+
+def _write_kept(db_path: Path | str, sql: str, values: tuple) -> None:
+    """Best effort: a locked, read-only or damaged database must never cost the user their guidance."""
+    try:
+        con = _connect(db_path)
+        try:
+            with con:
+                con.executescript(SCHEMA_KEPT)
+                con.execute(sql, values)
+        finally:
+            con.close()
+    except (sqlite3.Error, OSError) as exc:
+        logger.warning("could not write to %s (%s)", db_path, exc)
+
 
 def record_audit(db_path: Path | str | None, request_id: str | None, object_id: str, status: str,
                  destination: str | None, passage_ids: list[str], versions: dict) -> None:
     """What was returned. Never images, never question text."""
     if db_path is None or not Path(db_path).exists():
         return
-    con = _connect(db_path)
-    try:
-        with con:
-            con.executescript(SCHEMA_KEPT)
-            con.execute("INSERT INTO audit VALUES (?,?,?,?,?,?,?)", (
-                datetime.now(timezone.utc).isoformat(timespec="seconds"), request_id, object_id, status,
-                destination, json.dumps(passage_ids), json.dumps(versions)))
-    finally:
-        con.close()
+    _write_kept(db_path, "INSERT INTO audit VALUES (?,?,?,?,?,?,?)", (
+        datetime.now(timezone.utc).isoformat(timespec="seconds"), request_id, object_id, status,
+        destination, json.dumps(passage_ids), json.dumps(versions)))
 
 
 def record_unmatched(db_path: Path | str | None, cleaned_label: str) -> None:
     """Count a screened, cleaned label that no reviewed synonym matched."""
     if db_path is None or not Path(db_path).exists() or not cleaned_label:
         return
-    con = _connect(db_path)
-    try:
-        with con:
-            con.executescript(SCHEMA_KEPT)
-            con.execute("INSERT INTO unmatched_labels VALUES (?,1) ON CONFLICT(label) DO UPDATE SET count = count + 1",
-                        (cleaned_label,))
-    finally:
-        con.close()
+    _write_kept(db_path, "INSERT INTO unmatched_labels VALUES (?,1) ON CONFLICT(label) DO UPDATE SET count = count + 1",
+                (cleaned_label,))
 
 
 def expiring_soon(data_dir: Path | str, today: date, within_days: int = config.EXPIRY_WARN_DAYS) -> list[tuple[str, date]]:

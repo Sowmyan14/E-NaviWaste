@@ -38,7 +38,7 @@ def check(url: str, robots: dict, timeout: float = 20.0) -> str:
         parser = urllib.robotparser.RobotFileParser()
         try:
             request = urllib.request.Request(root + "/robots.txt", headers={"User-Agent": USER_AGENT})
-            with urllib.request.build_opener(_NoRedirect).open(request, timeout=timeout) as resp:
+            with urllib.request.urlopen(request, timeout=timeout) as resp:  # a moved robots.txt is followed
                 parser.parse(resp.read().decode("utf-8", "replace").splitlines())
         except urllib.error.HTTPError as exc:
             parser.parse([] if exc.code in (404, 410) else ["User-agent: *", "Disallow: /"])

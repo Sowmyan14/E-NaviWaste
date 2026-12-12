@@ -20,6 +20,11 @@ def query_text(question: str | None, description: str, route: str | None) -> str
     return question or f"{description} prepare for {route or 'recycle'}"
 
 
+# Tagged "general" in data/ but written about phones only. Narrowed here because retagging the record
+# would hide it until a person reviews it again; drop an entry once its `categories` says the same.
+_PHONE_ONLY = frozenset({"passage.ncsc_second_hand.prepare"})
+
+
 def _allowed_categories(category: str) -> set[str]:
     allowed = {category}
     if category not in config.APPLIANCE_CATEGORIES:
@@ -80,6 +85,8 @@ def retrieve(db_path: str | Path | None, content: Content, category: str, text: 
                 lists.append(vector_search(con, text, allowed, content, embedder))
             except Exception:  # a failed embedding call means no explanation, never a crash
                 return []
+        if category != "phone_tablet":  # before fusing, so another passage can take the free place
+            lists = [[pid for pid in ranked if pid not in _PHONE_ONLY] for ranked in lists]
         return [content.passages[pid] for pid in fuse(*lists)]
     except sqlite3.DatabaseError:
         return []

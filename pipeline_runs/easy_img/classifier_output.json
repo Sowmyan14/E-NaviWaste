@@ -1,0 +1,66 @@
+{
+  "image_width": 3024,
+  "image_height": 4032,
+  "items": [
+    {
+      "id": "obj_1",
+      "bbox_xyxy": [
+        583,
+        35,
+        2290,
+        3613
+      ],
+      "detector_phrase": "electronic device",
+      "detector_confidence": 0.3343186676502228,
+      "attributes": {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "brand": "Redmi",
+        "model": "2201117TI",
+        "category": "smartphone",
+        "color": "black"
+      },
+      "warnings": [
+        "LOW_DETECTOR_CONFIDENCE"
+      ]
+    }
+  ],
+  "annotated_image_format": "png",
+  "meta": {
+    "config_hash": "e124aec2e949",
+    "components": {
+      "image_preprocess": [
+        "ensure_rgb_uint8",
+        "resize_max_side"
+      ],
+      "detector": "ram_grounding_dino",
+      "detection_filter": [
+        "score_threshold",
+        "min_size",
+        "min_area_ratio",
+        "full_frame_guard",
+        "nms",
+        "containment",
+        "top_k"
+      ],
+      "segmenter": "hf_sam",
+      "segmentation_gate": "always",
+      "crop_transform": [
+        "identity"
+      ],
+      "vlm_client": "openai_compatible",
+      "attribute_postprocess": [
+        "normalize_unknown",
+        "ocr_verify_model",
+        "category_open"
+      ],
+      "warning_rule": [
+        "unknown_field",
+        "low_detector_confidence",
+        "small_crop",
+        "overlap",
+        "category_mismatch"
+      ]
+    }
+  }
+}

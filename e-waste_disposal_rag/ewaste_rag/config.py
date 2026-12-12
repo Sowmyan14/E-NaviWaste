@@ -1,6 +1,8 @@
 """Constants and category IDs (defaults from the implementation plan)."""
 from __future__ import annotations
 
+from pathlib import Path
+
 CATEGORY_IDS = (
     "phone_tablet", "computer", "smartwatch", "game_console", "tv_streaming",
     "router", "home_printer", "ereader", "bare_storage", "copier",
@@ -38,8 +40,10 @@ REVIEW_DAYS = 90
 EXPIRY_WARN_DAYS = 30  # `build` warns when visible records expire within this many days
 EXPLANATION_ENABLED = True
 
-DEFAULT_DB = "ewaste.db"
-DEFAULT_DATA_DIR = "data"
+# Resolved from the package, so the commands work from any directory.
+_PROJECT_DIR = Path(__file__).resolve().parent.parent
+DEFAULT_DB = str(_PROJECT_DIR / "ewaste.db")
+DEFAULT_DATA_DIR = str(_PROJECT_DIR / "data")
 
 # Used when no database exists yet; categories.yaml carries the same text (descriptions need no review).
 DEFAULT_DESCRIPTIONS = {

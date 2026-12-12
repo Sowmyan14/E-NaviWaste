@@ -54,11 +54,15 @@ def error(code: str, field_name: str | None = None) -> dict:
 
 
 def _safe_key(key: object) -> str:
-    return key if isinstance(key, str) and _SAFE_KEY.fullmatch(key) else "<invalid key>"
+    safe = isinstance(key, str) and _SAFE_KEY.fullmatch(key) and not contains_private_data(key)
+    return key if safe else "<invalid key>"
 
 
 def _is_number(value: object) -> bool:
-    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+    if isinstance(value, float):
+        return math.isfinite(value)
+    # A huge int overflows float(); no accepted number is anywhere near this limit.
+    return isinstance(value, int) and not isinstance(value, bool) and abs(value) <= 10**15
 
 
 @dataclass

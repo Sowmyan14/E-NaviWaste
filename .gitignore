@@ -21,3 +21,6 @@ electronics_classifier/test_images/
 # Virtual enviornment
 .venv
 .venv.nosync/
+
+# Claude Code local settings
+.claude/

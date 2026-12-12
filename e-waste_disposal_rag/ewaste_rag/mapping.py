@@ -23,6 +23,12 @@ SYSTEM_PROMPT = (
 )
 
 
+# Battery devices with no category of their own. The model once called a vape "not electronic", which
+# would remove all battery advice, so these go to the general checklist without asking it.
+_BATTERY_DEVICES = frozenset({"vape", "vape pen", "disposable vape", "e cigarette", "ecigarette",
+                              "electronic cigarette", "power bank", "powerbank", "portable charger", "battery pack"})
+
+
 @dataclass(frozen=True)
 class Mapping:
     category: str
@@ -54,6 +60,8 @@ def map_label(object_id: str, label: str, category_choice: str | None, synonyms:
     cleaned = clean_label(label)
     if cleaned in synonyms:
         return Mapping(synonyms[cleaned], "synonym")
+    if cleaned in _BATTERY_DEVICES:
+        return Mapping("other", "unmapped")
     try:
         raw = model.chat(SYSTEM_PROMPT, _user_prompt(object_id, label, descriptions), images, _schema())
     except ModelUnavailable:

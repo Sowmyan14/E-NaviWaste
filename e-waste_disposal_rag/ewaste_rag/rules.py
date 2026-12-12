@@ -25,6 +25,9 @@ RULES = (
     (9, "Card or drive cannot be removed", SHOP, "Ask for removal or advice"),
 )
 _LOCK_RULES = (6, 7)  # left out for appliances
+# The one answer each of the other rules waits for. Rules 4 and 5 depend on the category only.
+_RULE_FIELD = {1: "state.battery", 2: "state.ownership", 3: "intent.data_sensitivity",
+               8: "state.disk_encryption", 9: "state.stuck_part"}
 
 
 def _row(rule: tuple, applies: str) -> dict:
@@ -58,6 +61,19 @@ def _answer_rule(value: str | None, yes: str, no: str) -> str:
     if value == yes:
         return "yes"
     return "no" if value == no else "not_checked"
+
+
+def missing_answers(order: int, state: dict, intent: dict) -> list[str]:
+    """The answers not yet sent that could still decide a rule whose applies is not_checked."""
+    if order not in _LOCK_RULES:
+        return [_RULE_FIELD[order]]
+    fields: list[str] = []
+    if _locked(state, intent) == "open":
+        fields += ["state.powers_on", "state.can_unlock", "intent.erase_result"]
+    if order == 6 and _at_risk(intent) == "open":
+        fields += ["intent.disposal_route", "intent.backup_status"]
+    sent = {*(f"state.{key}" for key in state), *(f"intent.{key}" for key in intent)}
+    return [field for field in fields if field not in sent]
 
 
 def evaluate_rules(category: str, state: dict, intent: dict) -> list[dict]:

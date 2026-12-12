@@ -15,6 +15,11 @@ from . import config
 from .mapping import clean_label
 
 
+# Plan synonyms missing from categories.yaml. They count only while that category's record is visible, so
+# the reviewed data is not edited; move them into the record at its next review.
+_EXTRA_SYNONYMS = {"computer": ("chromebook",)}
+
+
 def canonical_json(record: dict) -> str:
     body = {k: v for k, v in record.items() if k != "review"}
     return json.dumps(body, sort_keys=True, separators=(",", ":"), ensure_ascii=False, default=str)
@@ -117,7 +122,7 @@ class Content:
         found: dict[str, str] = {}
         for cid, record in self.categories.items():
             if is_visible("category", record, self.today):
-                for term in record.get("synonyms") or []:
+                for term in [*(record.get("synonyms") or []), *_EXTRA_SYNONYMS.get(cid, ())]:
                     found[clean_label(str(term))] = cid
         return found
 
@@ -204,11 +209,31 @@ CONFIRM_PROMPT = "Confirm the detected category, or choose the right one."
 
 # ---------------------------------------------------------------- checklist selection
 
-TYPE_ORDER = ("handling", "backup", "account", "remove_media", "prepare", "erase", "final_check", "recycle")
+# "prepare" is physical work (unplug, remove wires, ink or doors), so it follows the reset.
+TYPE_ORDER = ("handling", "backup", "account", "remove_media", "erase", "prepare", "final_check", "recycle")
+_PREPARE_BEFORE_ERASE = frozenset({"computer-encryption"})  # checks that only make sense before a reset
+_NO_CARD_SLOT = frozenset({"smartwatch", "tv_streaming", "router", "home_printer", "bare_storage"})
 _RESELL = ("sell", "donate", "trade_in")
 
 
-def select_checklist(content: Content, category: str, intent: dict, escalated: bool) -> tuple[str, list[dict]]:
+def _common_items(common: dict, category: str, profile: dict) -> list[dict]:
+    """Common items that apply to this category and do not repeat one of its own."""
+    skip = set()
+    if category in _NO_CARD_SLOT or any(i["type"] == "remove_media" for i in profile["items"]):
+        skip.add("common-remove-cards")
+    if category == "bare_storage":  # no accounts or battery of its own
+        skip |= {"common-sign-out", "common-battery"}
+    return [i for i in common["items"] if i["id"] not in skip]
+
+
+def _position(item: dict) -> float:
+    if item["id"] in _PREPARE_BEFORE_ERASE:
+        return TYPE_ORDER.index("erase") - 0.5
+    return TYPE_ORDER.index(item["type"]) if item["type"] in TYPE_ORDER else len(TYPE_ORDER)
+
+
+def select_checklist(content: Content, category: str, intent: dict, escalated: bool,
+                     maker_shown: bool = False) -> tuple[str, list[dict]]:
     """(checklist_source, items) for a category that may show a data checklist.
 
     Appliance categories use only their own reviewed profile. Others use common plus category items when
@@ -221,18 +246,19 @@ def select_checklist(content: Content, category: str, intent: dict, escalated: b
         common, profile = content.profile("_common"), content.profile(category)
         general = content.profile("_general")
         if common and profile:
-            source, items = "category", common["items"] + profile["items"]
+            source, items = "category", _common_items(common, category, profile) + profile["items"]
         elif general:
             source, items = "general", general["items"]
         else:
             source, items = "none", []
     if escalated:
-        items = [i for i in items if i.get("show_when_escalated") is True]
+        # Backup and account removal must come with any pointer to the maker's reset page.
+        items = [i for i in items if i.get("show_when_escalated") is True
+                 or (maker_shown and i["type"] in ("backup", "account"))]
     if intent.get("backup_status") in ("done", "not_needed"):
         items = [i for i in items if i["type"] != "backup"]
     if intent.get("erase_result") != "done":
         items = [i for i in items if i["type"] != "final_check"]
-    order = {t: n for n, t in enumerate(TYPE_ORDER)}
-    items = sorted(items, key=lambda i: order.get(i["type"], len(order)))  # stable: file order within a type
+    items = sorted(items, key=_position)  # stable: file order within a type
     resell = intent.get("disposal_route") in _RESELL
     return source, [{**i, "emphasize": resell and i["type"] == "account"} for i in items]

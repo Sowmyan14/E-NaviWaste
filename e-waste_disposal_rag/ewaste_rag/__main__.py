@@ -11,8 +11,8 @@ from . import config, store
 from .ollama_client import ModelUnavailable
 
 
-def _today(value: str | None) -> date:
-    return date.fromisoformat(value) if value else date.today()
+def _today(value: date | None) -> date:
+    return value or date.today()
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -22,7 +22,7 @@ def _parser() -> argparse.ArgumentParser:
     build = sub.add_parser("build", help="build the SQLite file from data/")
     build.add_argument("--data", default=config.DEFAULT_DATA_DIR)
     build.add_argument("--db", default=config.DEFAULT_DB)
-    build.add_argument("--today", help="override today's date (YYYY-MM-DD)")
+    build.add_argument("--today", type=date.fromisoformat, help="override today's date (YYYY-MM-DD)")
     build.add_argument("--embed", action="store_true",
                        help=f"also store embeddings from {config.EMBED_MODEL} in Ollama (keyword-only without it)")
     build.add_argument("--ollama-url", default=config.OLLAMA_URL)
@@ -30,7 +30,7 @@ def _parser() -> argparse.ArgumentParser:
     assess = sub.add_parser("assess", help="assess a request file")
     assess.add_argument("request", help="path to the request JSON, or - for stdin")
     assess.add_argument("--db", default=config.DEFAULT_DB)
-    assess.add_argument("--today")
+    assess.add_argument("--today", type=date.fromisoformat)
     assess.add_argument("--no-model", action="store_true", help="skip Ollama (synonyms and rules only)")
     assess.add_argument("--no-explanation", action="store_true", help="switch the generated explanation off")
     assess.add_argument("--embed", action="store_true", help="use stored embeddings (needs `build --embed`)")
@@ -42,7 +42,7 @@ def _parser() -> argparse.ArgumentParser:
         p = rsub.add_parser(name)
         p.add_argument("record_id")
         p.add_argument("--data", default=config.DEFAULT_DATA_DIR)
-        p.add_argument("--today")
+        p.add_argument("--today", type=date.fromisoformat)
     rsub.choices["approve"].add_argument("--reviewer", required=True, help="the reviewer's name")
     return parser
 
@@ -82,10 +82,13 @@ def _assess(args) -> int:
     from .api import Deps, assess
     from .ollama_client import NullClient, OllamaClient, OllamaEmbedder, UnsafeHostError
 
-    text = sys.stdin.read() if args.request == "-" else Path(args.request).read_text(encoding="utf-8")
     try:
+        text = sys.stdin.read() if args.request == "-" else Path(args.request).read_text(encoding="utf-8")
         raw = json.loads(text)
-    except json.JSONDecodeError:
+    except OSError as exc:
+        print(f"error: cannot read the request ({exc.strerror})", file=sys.stderr)
+        return 1
+    except (ValueError, RecursionError):  # bad UTF-8, bad JSON, huge numbers, very deep nesting
         response = assess(None, Deps(model=NullClient(), db_path=None, today=_today(args.today)), invalid_json=True)
         print(json.dumps(response, indent=2))
         return 2
@@ -95,6 +98,8 @@ def _assess(args) -> int:
     except UnsafeHostError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
+    if not Path(args.db).is_file():
+        print(f"warning: no database at {args.db}; run `build`. No checklists will be shown.", file=sys.stderr)
     deps = Deps(model=model, db_path=args.db, today=_today(args.today), embedder=embedder,
                 explanation_enabled=config.EXPLANATION_ENABLED and not args.no_explanation)
     response = assess(raw, deps)

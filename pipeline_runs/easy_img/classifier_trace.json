@@ -1,0 +1,579 @@
+{
+  "ram_tags_raw": "back | battery | black | blanket | case | smartphone | counter top | iphone | label | marble | package | phone | sit | sticker",
+  "prompt_phrases": [
+    "back",
+    "battery",
+    "case",
+    "smartphone",
+    "iphone",
+    "label",
+    "package",
+    "phone",
+    "sticker",
+    "router",
+    "modem",
+    "power strip",
+    "charger",
+    "smart speaker",
+    "laptop",
+    "tablet",
+    "remote control",
+    "game console",
+    "monitor",
+    "television",
+    "webcam",
+    "usb hub",
+    "cable",
+    "electronic device"
+  ],
+  "raw_detections": [
+    {
+      "detection_id": null,
+      "phrase": "game console",
+      "confidence": 0.40155312418937683,
+      "bbox_xyxy": [
+        333,
+        527,
+        585,
+        847
+      ]
+    },
+    {
+      "detection_id": null,
+      "phrase": "remote control",
+      "confidence": 0.36560675501823425,
+      "bbox_xyxy": [
+        229,
+        33,
+        401,
+        346
+      ]
+    },
+    {
+      "detection_id": null,
+      "phrase": "electronic device",
+      "confidence": 0.3343186676502228,
+      "bbox_xyxy": [
+        185,
+        11,
+        727,
+        1147
+      ]
+    },
+    {
+      "detection_id": null,
+      "phrase": "usb hub",
+      "confidence": 0.27773624658584595,
+      "bbox_xyxy": [
+        319,
+        238,
+        376,
+        294
+      ]
+    },
+    {
+      "detection_id": null,
+      "phrase": "smart speaker",
+      "confidence": 0.3129640519618988,
+      "bbox_xyxy": [
+        238,
+        37,
+        388,
+        159
+      ]
+    },
+    {
+      "detection_id": null,
+      "phrase": "usb hub",
+      "confidence": 0.2530100643634796,
+      "bbox_xyxy": [
+        253,
+        173,
+        310,
+        229
+      ]
+    },
+    {
+      "detection_id": null,
+      "phrase": "sticker",
+      "confidence": 0.2978489100933075,
+      "bbox_xyxy": [
+        531,
+        564,
+        567,
+        599
+      ]
+    },
+    {
+      "detection_id": null,
+      "phrase": "remote control",
+      "confidence": 0.262816458940506,
+      "bbox_xyxy": [
+        194,
+        23,
+        436,
+        367
+      ]
+    }
+  ],
+  "mapped_detections": [
+    {
+      "detection_id": null,
+      "phrase": "game console",
+      "confidence": 0.40155312418937683,
+      "bbox_xyxy": [
+        1049,
+        1660,
+        1843,
+        2668
+      ]
+    },
+    {
+      "detection_id": null,
+      "phrase": "remote control",
+      "confidence": 0.36560675501823425,
+      "bbox_xyxy": [
+        721,
+        104,
+        1263,
+        1090
+      ]
+    },
+    {
+      "detection_id": null,
+      "phrase": "electronic device",
+      "confidence": 0.3343186676502228,
+      "bbox_xyxy": [
+        583,
+        35,
+        2290,
+        3613
+      ]
+    },
+    {
+      "detection_id": null,
+      "phrase": "usb hub",
+      "confidence": 0.27773624658584595,
+      "bbox_xyxy": [
+        1005,
+        750,
+        1184,
+        926
+      ]
+    },
+    {
+      "detection_id": null,
+      "phrase": "smart speaker",
+      "confidence": 0.3129640519618988,
+      "bbox_xyxy": [
+        750,
+        117,
+        1222,
+        501
+      ]
+    },
+    {
+      "detection_id": null,
+      "phrase": "usb hub",
+      "confidence": 0.2530100643634796,
+      "bbox_xyxy": [
+        797,
+        545,
+        976,
+        721
+      ]
+    },
+    {
+      "detection_id": null,
+      "phrase": "sticker",
+      "confidence": 0.2978489100933075,
+      "bbox_xyxy": [
+        1673,
+        1777,
+        1786,
+        1887
+      ]
+    },
+    {
+      "detection_id": null,
+      "phrase": "remote control",
+      "confidence": 0.262816458940506,
+      "bbox_xyxy": [
+        611,
+        72,
+        1373,
+        1156
+      ]
+    }
+  ],
+  "filter_steps": {
+    "score_threshold": [
+      {
+        "detection_id": null,
+        "phrase": "game console",
+        "confidence": 0.40155312418937683,
+        "bbox_xyxy": [
+          1049,
+          1660,
+          1843,
+          2668
+        ]
+      },
+      {
+        "detection_id": null,
+        "phrase": "remote control",
+        "confidence": 0.36560675501823425,
+        "bbox_xyxy": [
+          721,
+          104,
+          1263,
+          1090
+        ]
+      },
+      {
+        "detection_id": null,
+        "phrase": "electronic device",
+        "confidence": 0.3343186676502228,
+        "bbox_xyxy": [
+          583,
+          35,
+          2290,
+          3613
+        ]
+      },
+      {
+        "detection_id": null,
+        "phrase": "usb hub",
+        "confidence": 0.27773624658584595,
+        "bbox_xyxy": [
+          1005,
+          750,
+          1184,
+          926
+        ]
+      },
+      {
+        "detection_id": null,
+        "phrase": "smart speaker",
+        "confidence": 0.3129640519618988,
+        "bbox_xyxy": [
+          750,
+          117,
+          1222,
+          501
+        ]
+      },
+      {
+        "detection_id": null,
+        "phrase": "usb hub",
+        "confidence": 0.2530100643634796,
+        "bbox_xyxy": [
+          797,
+          545,
+          976,
+          721
+        ]
+      },
+      {
+        "detection_id": null,
+        "phrase": "sticker",
+        "confidence": 0.2978489100933075,
+        "bbox_xyxy": [
+          1673,
+          1777,
+          1786,
+          1887
+        ]
+      },
+      {
+        "detection_id": null,
+        "phrase": "remote control",
+        "confidence": 0.262816458940506,
+        "bbox_xyxy": [
+          611,
+          72,
+          1373,
+          1156
+        ]
+      }
+    ],
+    "min_size": [
+      {
+        "detection_id": null,
+        "phrase": "game console",
+        "confidence": 0.40155312418937683,
+        "bbox_xyxy": [
+          1049,
+          1660,
+          1843,
+          2668
+        ]
+      },
+      {
+        "detection_id": null,
+        "phrase": "remote control",
+        "confidence": 0.36560675501823425,
+        "bbox_xyxy": [
+          721,
+          104,
+          1263,
+          1090
+        ]
+      },
+      {
+        "detection_id": null,
+        "phrase": "electronic device",
+        "confidence": 0.3343186676502228,
+        "bbox_xyxy": [
+          583,
+          35,
+          2290,
+          3613
+        ]
+      },
+      {
+        "detection_id": null,
+        "phrase": "usb hub",
+        "confidence": 0.27773624658584595,
+        "bbox_xyxy": [
+          1005,
+          750,
+          1184,
+          926
+        ]
+      },
+      {
+        "detection_id": null,
+        "phrase": "smart speaker",
+        "confidence": 0.3129640519618988,
+        "bbox_xyxy": [
+          750,
+          117,
+          1222,
+          501
+        ]
+      },
+      {
+        "detection_id": null,
+        "phrase": "usb hub",
+        "confidence": 0.2530100643634796,
+        "bbox_xyxy": [
+          797,
+          545,
+          976,
+          721
+        ]
+      },
+      {
+        "detection_id": null,
+        "phrase": "sticker",
+        "confidence": 0.2978489100933075,
+        "bbox_xyxy": [
+          1673,
+          1777,
+          1786,
+          1887
+        ]
+      },
+      {
+        "detection_id": null,
+        "phrase": "remote control",
+        "confidence": 0.262816458940506,
+        "bbox_xyxy": [
+          611,
+          72,
+          1373,
+          1156
+        ]
+      }
+    ],
+    "min_area_ratio": [
+      {
+        "detection_id": null,
+        "phrase": "game console",
+        "confidence": 0.40155312418937683,
+        "bbox_xyxy": [
+          1049,
+          1660,
+          1843,
+          2668
+        ]
+      },
+      {
+        "detection_id": null,
+        "phrase": "remote control",
+        "confidence": 0.36560675501823425,
+        "bbox_xyxy": [
+          721,
+          104,
+          1263,
+          1090
+        ]
+      },
+      {
+        "detection_id": null,
+        "phrase": "electronic device",
+        "confidence": 0.3343186676502228,
+        "bbox_xyxy": [
+          583,
+          35,
+          2290,
+          3613
+        ]
+      },
+      {
+        "detection_id": null,
+        "phrase": "remote control",
+        "confidence": 0.262816458940506,
+        "bbox_xyxy": [
+          611,
+          72,
+          1373,
+          1156
+        ]
+      }
+    ],
+    "full_frame_guard": [
+      {
+        "detection_id": null,
+        "phrase": "game console",
+        "confidence": 0.40155312418937683,
+        "bbox_xyxy": [
+          1049,
+          1660,
+          1843,
+          2668
+        ]
+      },
+      {
+        "detection_id": null,
+        "phrase": "remote control",
+        "confidence": 0.36560675501823425,
+        "bbox_xyxy": [
+          721,
+          104,
+          1263,
+          1090
+        ]
+      },
+      {
+        "detection_id": null,
+        "phrase": "electronic device",
+        "confidence": 0.3343186676502228,
+        "bbox_xyxy": [
+          583,
+          35,
+          2290,
+          3613
+        ]
+      },
+      {
+        "detection_id": null,
+        "phrase": "remote control",
+        "confidence": 0.262816458940506,
+        "bbox_xyxy": [
+          611,
+          72,
+          1373,
+          1156
+        ]
+      }
+    ],
+    "nms": [
+      {
+        "detection_id": null,
+        "phrase": "game console",
+        "confidence": 0.40155312418937683,
+        "bbox_xyxy": [
+          1049,
+          1660,
+          1843,
+          2668
+        ]
+      },
+      {
+        "detection_id": null,
+        "phrase": "remote control",
+        "confidence": 0.36560675501823425,
+        "bbox_xyxy": [
+          721,
+          104,
+          1263,
+          1090
+        ]
+      },
+      {
+        "detection_id": null,
+        "phrase": "electronic device",
+        "confidence": 0.3343186676502228,
+        "bbox_xyxy": [
+          583,
+          35,
+          2290,
+          3613
+        ]
+      }
+    ],
+    "containment": [
+      {
+        "detection_id": null,
+        "phrase": "electronic device",
+        "confidence": 0.3343186676502228,
+        "bbox_xyxy": [
+          583,
+          35,
+          2290,
+          3613
+        ]
+      }
+    ],
+    "top_k": [
+      {
+        "detection_id": null,
+        "phrase": "electronic device",
+        "confidence": 0.3343186676502228,
+        "bbox_xyxy": [
+          583,
+          35,
+          2290,
+          3613
+        ]
+      }
+    ]
+  },
+  "detections": [
+    {
+      "detection_id": "obj_1",
+      "phrase": "electronic device",
+      "confidence": 0.3343186676502228,
+      "bbox_xyxy": [
+        583,
+        35,
+        2290,
+        3613
+      ]
+    }
+  ],
+  "vlm_replies": {
+    "obj_1": [
+      "{\"is_electronic\": true, \"brand\": \"Redmi\", \"model\": \"2201117TI\", \"category\": \"smartphone\", \"color\": \"black\"}"
+    ]
+  },
+  "attributes_before": {
+    "obj_1": {
+      "brand": "Redmi",
+      "model": "2201117TI",
+      "category": "smartphone",
+      "color": "black",
+      "is_electronic": true
+    }
+  },
+  "dropped_not_electronic": [],
+  "segmentation_failed": {},
+  "seconds": {
+    "load_image": 0.1305398941040039,
+    "build_pipeline": 11.04527497291565,
+    "detect_and_segment": 4.174528121948242,
+    "vlm_postprocess_render": 48.7789580821991
+  }
+}

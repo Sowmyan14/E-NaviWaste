@@ -1,0 +1,2063 @@
+{
+  "request_id": "easy_img",
+  "results": [
+    {
+      "object_id": "obj_1",
+      "status": "guidance",
+      "errors": [],
+      "device": {
+        "label": {
+          "value": "smartphone",
+          "origin": "classifier"
+        },
+        "category": {
+          "value": "phone_tablet",
+          "mapping_method": "synonym",
+          "confirmation": "not_needed"
+        },
+        "brand": {
+          "value": "redmi",
+          "origin": "user"
+        }
+      },
+      "assumptions": [
+        {
+          "field": "state.battery",
+          "value": "ok",
+          "correct_it": "Check the battery. Is it swollen, damaged, punctured, leaking or hot?"
+        },
+        {
+          "field": "state.ownership",
+          "value": "personal",
+          "correct_it": "Is this a work or school device?"
+        },
+        {
+          "field": "state.powers_on",
+          "value": "yes",
+          "correct_it": "Does the device power on?"
+        },
+        {
+          "field": "state.can_unlock",
+          "value": "yes",
+          "correct_it": "Can you unlock it?"
+        },
+        {
+          "field": "state.stuck_part",
+          "value": "no",
+          "correct_it": "Is a card or drive stuck?"
+        },
+        {
+          "field": "intent.disposal_route",
+          "value": "recycle",
+          "correct_it": "Will you recycle, sell, donate or trade it in?"
+        },
+        {
+          "field": "intent.backup_status",
+          "value": "not_done",
+          "correct_it": "Have you backed up what you want to keep?"
+        },
+        {
+          "field": "intent.data_sensitivity",
+          "value": "personal",
+          "correct_it": "Does it hold highly sensitive business, health or financial records?"
+        },
+        {
+          "field": "intent.erase_result",
+          "value": "not_tried",
+          "correct_it": "Have you tried erasing it, and did that fail?"
+        }
+      ],
+      "questions": [
+        {
+          "field": "state.battery",
+          "prompt": "Check the battery. Is it swollen, damaged, punctured, leaking or hot?",
+          "allowed_values": [
+            "ok",
+            "swollen_or_damaged"
+          ],
+          "suggested": null,
+          "outcomes": [
+            {
+              "answer": "ok",
+              "status": "guidance",
+              "escalates": false,
+              "escalation": null,
+              "destination_may_change": false,
+              "still_to_check": [
+                {
+                  "order": 2,
+                  "needs": [
+                    "state.ownership"
+                  ]
+                },
+                {
+                  "order": 3,
+                  "needs": [
+                    "intent.data_sensitivity"
+                  ]
+                },
+                {
+                  "order": 6,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.erase_result",
+                    "intent.disposal_route",
+                    "intent.backup_status"
+                  ]
+                },
+                {
+                  "order": 7,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.erase_result"
+                  ]
+                },
+                {
+                  "order": 9,
+                  "needs": [
+                    "state.stuck_part"
+                  ]
+                }
+              ],
+              "checklist_source": "category",
+              "checklist_step_count": 8,
+              "checklist_added": [],
+              "checklist_removed": [],
+              "checklist_emphasized": [],
+              "maker_link": null,
+              "maker_link_change": null,
+              "notices_added": [],
+              "notices_removed": [],
+              "scenarios_added": [],
+              "scenarios_removed": []
+            },
+            {
+              "answer": "swollen_or_damaged",
+              "status": "escalate",
+              "escalates": true,
+              "escalation": {
+                "destination": "battery_handling",
+                "reasons": [
+                  {
+                    "order": 1,
+                    "condition": "Battery swollen, damaged, punctured, leaking, hot or smoking",
+                    "go_to": "battery_handling",
+                    "what_to_do": "If it is smoking or hot, or fire is imminent, move away from it and call 911. Otherwise stop using and charging it, and contact the maker, retailer or local household hazardous waste program before moving it"
+                  }
+                ],
+                "what_to_do": "If it is smoking or hot, or fire is imminent, move away from it and call 911. Otherwise stop using and charging it, and contact the maker, retailer or local household hazardous waste program before moving it",
+                "links": [
+                  {
+                    "title": "EPA lithium battery questions",
+                    "url": "https://epa.gov/recycle/frequent-questions-lithium-ion-batteries"
+                  }
+                ]
+              },
+              "destination_may_change": false,
+              "still_to_check": [
+                {
+                  "order": 2,
+                  "needs": [
+                    "state.ownership"
+                  ]
+                },
+                {
+                  "order": 3,
+                  "needs": [
+                    "intent.data_sensitivity"
+                  ]
+                },
+                {
+                  "order": 6,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.erase_result",
+                    "intent.disposal_route",
+                    "intent.backup_status"
+                  ]
+                },
+                {
+                  "order": 7,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.erase_result"
+                  ]
+                },
+                {
+                  "order": 9,
+                  "needs": [
+                    "state.stuck_part"
+                  ]
+                }
+              ],
+              "checklist_source": "category",
+              "checklist_step_count": 1,
+              "checklist_added": [],
+              "checklist_removed": [
+                {
+                  "id": "common-backup",
+                  "text": "Back up what you want to keep"
+                },
+                {
+                  "id": "common-sign-out",
+                  "text": "List the accounts the device is signed in to before you erase it"
+                },
+                {
+                  "id": "phone_tablet-find-lock",
+                  "text": "Turn off the device-finding lock"
+                },
+                {
+                  "id": "phone_tablet-esim",
+                  "text": "Transfer or cancel any eSIM"
+                },
+                {
+                  "id": "phone_tablet-unpair-watch",
+                  "text": "Unpair any watches"
+                },
+                {
+                  "id": "phone_tablet-remove-sim",
+                  "text": "Remove the SIM and memory card"
+                },
+                {
+                  "id": "phone_tablet-erase",
+                  "text": "Use the maker's erase page"
+                }
+              ],
+              "checklist_emphasized": [],
+              "maker_link": null,
+              "maker_link_change": null,
+              "notices_added": [
+                "Check certification and services before choosing a provider. Do not share account passwords. A factory reset may not stop a determined expert."
+              ],
+              "notices_removed": [],
+              "scenarios_added": [],
+              "scenarios_removed": []
+            }
+          ]
+        },
+        {
+          "field": "state.ownership",
+          "prompt": "Is this a work or school device?",
+          "allowed_values": [
+            "personal",
+            "work_school"
+          ],
+          "suggested": null,
+          "outcomes": [
+            {
+              "answer": "personal",
+              "status": "guidance",
+              "escalates": false,
+              "escalation": null,
+              "destination_may_change": false,
+              "still_to_check": [
+                {
+                  "order": 1,
+                  "needs": [
+                    "state.battery"
+                  ]
+                },
+                {
+                  "order": 3,
+                  "needs": [
+                    "intent.data_sensitivity"
+                  ]
+                },
+                {
+                  "order": 6,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.erase_result",
+                    "intent.disposal_route",
+                    "intent.backup_status"
+                  ]
+                },
+                {
+                  "order": 7,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.erase_result"
+                  ]
+                },
+                {
+                  "order": 9,
+                  "needs": [
+                    "state.stuck_part"
+                  ]
+                }
+              ],
+              "checklist_source": "category",
+              "checklist_step_count": 8,
+              "checklist_added": [],
+              "checklist_removed": [],
+              "checklist_emphasized": [],
+              "maker_link": null,
+              "maker_link_change": null,
+              "notices_added": [],
+              "notices_removed": [],
+              "scenarios_added": [],
+              "scenarios_removed": []
+            },
+            {
+              "answer": "work_school",
+              "status": "escalate",
+              "escalates": true,
+              "escalation": {
+                "destination": "administrator",
+                "reasons": [
+                  {
+                    "order": 2,
+                    "condition": "Work or school device",
+                    "go_to": "administrator",
+                    "what_to_do": "Contact the IT team before changing anything"
+                  }
+                ],
+                "what_to_do": "Contact the IT team before changing anything",
+                "links": []
+              },
+              "destination_may_change": true,
+              "still_to_check": [
+                {
+                  "order": 1,
+                  "needs": [
+                    "state.battery"
+                  ]
+                },
+                {
+                  "order": 3,
+                  "needs": [
+                    "intent.data_sensitivity"
+                  ]
+                },
+                {
+                  "order": 6,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.erase_result",
+                    "intent.disposal_route",
+                    "intent.backup_status"
+                  ]
+                },
+                {
+                  "order": 7,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.erase_result"
+                  ]
+                },
+                {
+                  "order": 9,
+                  "needs": [
+                    "state.stuck_part"
+                  ]
+                }
+              ],
+              "checklist_source": "category",
+              "checklist_step_count": 1,
+              "checklist_added": [],
+              "checklist_removed": [
+                {
+                  "id": "common-backup",
+                  "text": "Back up what you want to keep"
+                },
+                {
+                  "id": "common-sign-out",
+                  "text": "List the accounts the device is signed in to before you erase it"
+                },
+                {
+                  "id": "phone_tablet-find-lock",
+                  "text": "Turn off the device-finding lock"
+                },
+                {
+                  "id": "phone_tablet-esim",
+                  "text": "Transfer or cancel any eSIM"
+                },
+                {
+                  "id": "phone_tablet-unpair-watch",
+                  "text": "Unpair any watches"
+                },
+                {
+                  "id": "phone_tablet-remove-sim",
+                  "text": "Remove the SIM and memory card"
+                },
+                {
+                  "id": "phone_tablet-erase",
+                  "text": "Use the maker's erase page"
+                }
+              ],
+              "checklist_emphasized": [],
+              "maker_link": null,
+              "maker_link_change": null,
+              "notices_added": [
+                "Check certification and services before choosing a provider. Do not share account passwords. A factory reset may not stop a determined expert."
+              ],
+              "notices_removed": [],
+              "scenarios_added": [],
+              "scenarios_removed": []
+            }
+          ]
+        },
+        {
+          "field": "state.powers_on",
+          "prompt": "Does the device power on?",
+          "allowed_values": [
+            "yes",
+            "no"
+          ],
+          "suggested": null,
+          "outcomes": [
+            {
+              "answer": "yes",
+              "status": "guidance",
+              "escalates": false,
+              "escalation": null,
+              "destination_may_change": false,
+              "still_to_check": [
+                {
+                  "order": 1,
+                  "needs": [
+                    "state.battery"
+                  ]
+                },
+                {
+                  "order": 2,
+                  "needs": [
+                    "state.ownership"
+                  ]
+                },
+                {
+                  "order": 3,
+                  "needs": [
+                    "intent.data_sensitivity"
+                  ]
+                },
+                {
+                  "order": 6,
+                  "needs": [
+                    "state.can_unlock",
+                    "intent.erase_result",
+                    "intent.disposal_route",
+                    "intent.backup_status"
+                  ]
+                },
+                {
+                  "order": 7,
+                  "needs": [
+                    "state.can_unlock",
+                    "intent.erase_result"
+                  ]
+                },
+                {
+                  "order": 9,
+                  "needs": [
+                    "state.stuck_part"
+                  ]
+                }
+              ],
+              "checklist_source": "category",
+              "checklist_step_count": 8,
+              "checklist_added": [],
+              "checklist_removed": [],
+              "checklist_emphasized": [],
+              "maker_link": null,
+              "maker_link_change": null,
+              "notices_added": [],
+              "notices_removed": [],
+              "scenarios_added": [],
+              "scenarios_removed": []
+            },
+            {
+              "answer": "no",
+              "status": "escalate",
+              "escalates": true,
+              "escalation": {
+                "destination": "sanitization_service",
+                "reasons": [
+                  {
+                    "order": 7,
+                    "condition": "Locked, dead or failed erase, otherwise",
+                    "go_to": "sanitization_service",
+                    "what_to_do": "Say it could not be erased"
+                  }
+                ],
+                "what_to_do": "Say it could not be erased",
+                "links": [
+                  {
+                    "title": "EPA certified recyclers",
+                    "url": "https://epa.gov/electronics-batteries-management/certified-electronics-recyclers"
+                  }
+                ]
+              },
+              "destination_may_change": true,
+              "still_to_check": [
+                {
+                  "order": 1,
+                  "needs": [
+                    "state.battery"
+                  ]
+                },
+                {
+                  "order": 2,
+                  "needs": [
+                    "state.ownership"
+                  ]
+                },
+                {
+                  "order": 3,
+                  "needs": [
+                    "intent.data_sensitivity"
+                  ]
+                },
+                {
+                  "order": 6,
+                  "needs": [
+                    "intent.disposal_route",
+                    "intent.backup_status"
+                  ]
+                },
+                {
+                  "order": 9,
+                  "needs": [
+                    "state.stuck_part"
+                  ]
+                }
+              ],
+              "checklist_source": "category",
+              "checklist_step_count": 1,
+              "checklist_added": [],
+              "checklist_removed": [
+                {
+                  "id": "common-backup",
+                  "text": "Back up what you want to keep"
+                },
+                {
+                  "id": "common-sign-out",
+                  "text": "List the accounts the device is signed in to before you erase it"
+                },
+                {
+                  "id": "phone_tablet-find-lock",
+                  "text": "Turn off the device-finding lock"
+                },
+                {
+                  "id": "phone_tablet-esim",
+                  "text": "Transfer or cancel any eSIM"
+                },
+                {
+                  "id": "phone_tablet-unpair-watch",
+                  "text": "Unpair any watches"
+                },
+                {
+                  "id": "phone_tablet-remove-sim",
+                  "text": "Remove the SIM and memory card"
+                },
+                {
+                  "id": "phone_tablet-erase",
+                  "text": "Use the maker's erase page"
+                }
+              ],
+              "checklist_emphasized": [],
+              "maker_link": null,
+              "maker_link_change": null,
+              "notices_added": [
+                "Check certification and services before choosing a provider. Do not share account passwords. A factory reset may not stop a determined expert."
+              ],
+              "notices_removed": [],
+              "scenarios_added": [],
+              "scenarios_removed": []
+            }
+          ]
+        },
+        {
+          "field": "state.can_unlock",
+          "prompt": "Can you unlock it?",
+          "allowed_values": [
+            "yes",
+            "no"
+          ],
+          "suggested": null,
+          "outcomes": [
+            {
+              "answer": "yes",
+              "status": "guidance",
+              "escalates": false,
+              "escalation": null,
+              "destination_may_change": false,
+              "still_to_check": [
+                {
+                  "order": 1,
+                  "needs": [
+                    "state.battery"
+                  ]
+                },
+                {
+                  "order": 2,
+                  "needs": [
+                    "state.ownership"
+                  ]
+                },
+                {
+                  "order": 3,
+                  "needs": [
+                    "intent.data_sensitivity"
+                  ]
+                },
+                {
+                  "order": 6,
+                  "needs": [
+                    "state.powers_on",
+                    "intent.erase_result",
+                    "intent.disposal_route",
+                    "intent.backup_status"
+                  ]
+                },
+                {
+                  "order": 7,
+                  "needs": [
+                    "state.powers_on",
+                    "intent.erase_result"
+                  ]
+                },
+                {
+                  "order": 9,
+                  "needs": [
+                    "state.stuck_part"
+                  ]
+                }
+              ],
+              "checklist_source": "category",
+              "checklist_step_count": 8,
+              "checklist_added": [],
+              "checklist_removed": [],
+              "checklist_emphasized": [],
+              "maker_link": null,
+              "maker_link_change": null,
+              "notices_added": [],
+              "notices_removed": [],
+              "scenarios_added": [],
+              "scenarios_removed": []
+            },
+            {
+              "answer": "no",
+              "status": "escalate",
+              "escalates": true,
+              "escalation": {
+                "destination": "sanitization_service",
+                "reasons": [
+                  {
+                    "order": 7,
+                    "condition": "Locked, dead or failed erase, otherwise",
+                    "go_to": "sanitization_service",
+                    "what_to_do": "Say it could not be erased"
+                  }
+                ],
+                "what_to_do": "Say it could not be erased",
+                "links": [
+                  {
+                    "title": "EPA certified recyclers",
+                    "url": "https://epa.gov/electronics-batteries-management/certified-electronics-recyclers"
+                  }
+                ]
+              },
+              "destination_may_change": true,
+              "still_to_check": [
+                {
+                  "order": 1,
+                  "needs": [
+                    "state.battery"
+                  ]
+                },
+                {
+                  "order": 2,
+                  "needs": [
+                    "state.ownership"
+                  ]
+                },
+                {
+                  "order": 3,
+                  "needs": [
+                    "intent.data_sensitivity"
+                  ]
+                },
+                {
+                  "order": 6,
+                  "needs": [
+                    "intent.disposal_route",
+                    "intent.backup_status"
+                  ]
+                },
+                {
+                  "order": 9,
+                  "needs": [
+                    "state.stuck_part"
+                  ]
+                }
+              ],
+              "checklist_source": "category",
+              "checklist_step_count": 1,
+              "checklist_added": [],
+              "checklist_removed": [
+                {
+                  "id": "common-backup",
+                  "text": "Back up what you want to keep"
+                },
+                {
+                  "id": "common-sign-out",
+                  "text": "List the accounts the device is signed in to before you erase it"
+                },
+                {
+                  "id": "phone_tablet-find-lock",
+                  "text": "Turn off the device-finding lock"
+                },
+                {
+                  "id": "phone_tablet-esim",
+                  "text": "Transfer or cancel any eSIM"
+                },
+                {
+                  "id": "phone_tablet-unpair-watch",
+                  "text": "Unpair any watches"
+                },
+                {
+                  "id": "phone_tablet-remove-sim",
+                  "text": "Remove the SIM and memory card"
+                },
+                {
+                  "id": "phone_tablet-erase",
+                  "text": "Use the maker's erase page"
+                }
+              ],
+              "checklist_emphasized": [],
+              "maker_link": null,
+              "maker_link_change": null,
+              "notices_added": [
+                "Check certification and services before choosing a provider. Do not share account passwords. A factory reset may not stop a determined expert."
+              ],
+              "notices_removed": [],
+              "scenarios_added": [],
+              "scenarios_removed": []
+            }
+          ]
+        },
+        {
+          "field": "state.stuck_part",
+          "prompt": "Is a card or drive stuck?",
+          "allowed_values": [
+            "yes",
+            "no"
+          ],
+          "suggested": null,
+          "outcomes": [
+            {
+              "answer": "yes",
+              "status": "escalate",
+              "escalates": true,
+              "escalation": {
+                "destination": "device_shop",
+                "reasons": [
+                  {
+                    "order": 9,
+                    "condition": "Card or drive cannot be removed",
+                    "go_to": "device_shop",
+                    "what_to_do": "Ask for removal or advice"
+                  }
+                ],
+                "what_to_do": "Ask for removal or advice",
+                "links": []
+              },
+              "destination_may_change": true,
+              "still_to_check": [
+                {
+                  "order": 1,
+                  "needs": [
+                    "state.battery"
+                  ]
+                },
+                {
+                  "order": 2,
+                  "needs": [
+                    "state.ownership"
+                  ]
+                },
+                {
+                  "order": 3,
+                  "needs": [
+                    "intent.data_sensitivity"
+                  ]
+                },
+                {
+                  "order": 6,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.erase_result",
+                    "intent.disposal_route",
+                    "intent.backup_status"
+                  ]
+                },
+                {
+                  "order": 7,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.erase_result"
+                  ]
+                }
+              ],
+              "checklist_source": "category",
+              "checklist_step_count": 1,
+              "checklist_added": [],
+              "checklist_removed": [
+                {
+                  "id": "common-backup",
+                  "text": "Back up what you want to keep"
+                },
+                {
+                  "id": "common-sign-out",
+                  "text": "List the accounts the device is signed in to before you erase it"
+                },
+                {
+                  "id": "phone_tablet-find-lock",
+                  "text": "Turn off the device-finding lock"
+                },
+                {
+                  "id": "phone_tablet-esim",
+                  "text": "Transfer or cancel any eSIM"
+                },
+                {
+                  "id": "phone_tablet-unpair-watch",
+                  "text": "Unpair any watches"
+                },
+                {
+                  "id": "phone_tablet-remove-sim",
+                  "text": "Remove the SIM and memory card"
+                },
+                {
+                  "id": "phone_tablet-erase",
+                  "text": "Use the maker's erase page"
+                }
+              ],
+              "checklist_emphasized": [],
+              "maker_link": null,
+              "maker_link_change": null,
+              "notices_added": [
+                "Check certification and services before choosing a provider. Do not share account passwords. A factory reset may not stop a determined expert."
+              ],
+              "notices_removed": [],
+              "scenarios_added": [],
+              "scenarios_removed": []
+            },
+            {
+              "answer": "no",
+              "status": "guidance",
+              "escalates": false,
+              "escalation": null,
+              "destination_may_change": false,
+              "still_to_check": [
+                {
+                  "order": 1,
+                  "needs": [
+                    "state.battery"
+                  ]
+                },
+                {
+                  "order": 2,
+                  "needs": [
+                    "state.ownership"
+                  ]
+                },
+                {
+                  "order": 3,
+                  "needs": [
+                    "intent.data_sensitivity"
+                  ]
+                },
+                {
+                  "order": 6,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.erase_result",
+                    "intent.disposal_route",
+                    "intent.backup_status"
+                  ]
+                },
+                {
+                  "order": 7,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.erase_result"
+                  ]
+                }
+              ],
+              "checklist_source": "category",
+              "checklist_step_count": 8,
+              "checklist_added": [],
+              "checklist_removed": [],
+              "checklist_emphasized": [],
+              "maker_link": null,
+              "maker_link_change": null,
+              "notices_added": [],
+              "notices_removed": [],
+              "scenarios_added": [],
+              "scenarios_removed": []
+            }
+          ]
+        },
+        {
+          "field": "intent.disposal_route",
+          "prompt": "Will you recycle, sell, donate or trade it in?",
+          "allowed_values": [
+            "recycle",
+            "sell",
+            "donate",
+            "trade_in"
+          ],
+          "suggested": null,
+          "outcomes": [
+            {
+              "answer": "recycle",
+              "status": "guidance",
+              "escalates": false,
+              "escalation": null,
+              "destination_may_change": false,
+              "still_to_check": [
+                {
+                  "order": 1,
+                  "needs": [
+                    "state.battery"
+                  ]
+                },
+                {
+                  "order": 2,
+                  "needs": [
+                    "state.ownership"
+                  ]
+                },
+                {
+                  "order": 3,
+                  "needs": [
+                    "intent.data_sensitivity"
+                  ]
+                },
+                {
+                  "order": 6,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.erase_result",
+                    "intent.backup_status"
+                  ]
+                },
+                {
+                  "order": 7,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.erase_result"
+                  ]
+                },
+                {
+                  "order": 9,
+                  "needs": [
+                    "state.stuck_part"
+                  ]
+                }
+              ],
+              "checklist_source": "category",
+              "checklist_step_count": 8,
+              "checklist_added": [],
+              "checklist_removed": [],
+              "checklist_emphasized": [],
+              "maker_link": null,
+              "maker_link_change": null,
+              "notices_added": [],
+              "notices_removed": [],
+              "scenarios_added": [],
+              "scenarios_removed": []
+            },
+            {
+              "answer": "sell",
+              "status": "guidance",
+              "escalates": false,
+              "escalation": null,
+              "destination_may_change": false,
+              "still_to_check": [
+                {
+                  "order": 1,
+                  "needs": [
+                    "state.battery"
+                  ]
+                },
+                {
+                  "order": 2,
+                  "needs": [
+                    "state.ownership"
+                  ]
+                },
+                {
+                  "order": 3,
+                  "needs": [
+                    "intent.data_sensitivity"
+                  ]
+                },
+                {
+                  "order": 6,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.erase_result"
+                  ]
+                },
+                {
+                  "order": 7,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.erase_result"
+                  ]
+                },
+                {
+                  "order": 9,
+                  "needs": [
+                    "state.stuck_part"
+                  ]
+                }
+              ],
+              "checklist_source": "category",
+              "checklist_step_count": 8,
+              "checklist_added": [],
+              "checklist_removed": [],
+              "checklist_emphasized": [
+                {
+                  "id": "common-sign-out",
+                  "text": "List the accounts the device is signed in to before you erase it"
+                },
+                {
+                  "id": "phone_tablet-find-lock",
+                  "text": "Turn off the device-finding lock"
+                },
+                {
+                  "id": "phone_tablet-esim",
+                  "text": "Transfer or cancel any eSIM"
+                },
+                {
+                  "id": "phone_tablet-unpair-watch",
+                  "text": "Unpair any watches"
+                }
+              ],
+              "maker_link": null,
+              "maker_link_change": null,
+              "notices_added": [],
+              "notices_removed": [],
+              "scenarios_added": [],
+              "scenarios_removed": []
+            },
+            {
+              "answer": "donate",
+              "status": "guidance",
+              "escalates": false,
+              "escalation": null,
+              "destination_may_change": false,
+              "still_to_check": [
+                {
+                  "order": 1,
+                  "needs": [
+                    "state.battery"
+                  ]
+                },
+                {
+                  "order": 2,
+                  "needs": [
+                    "state.ownership"
+                  ]
+                },
+                {
+                  "order": 3,
+                  "needs": [
+                    "intent.data_sensitivity"
+                  ]
+                },
+                {
+                  "order": 6,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.erase_result"
+                  ]
+                },
+                {
+                  "order": 7,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.erase_result"
+                  ]
+                },
+                {
+                  "order": 9,
+                  "needs": [
+                    "state.stuck_part"
+                  ]
+                }
+              ],
+              "checklist_source": "category",
+              "checklist_step_count": 8,
+              "checklist_added": [],
+              "checklist_removed": [],
+              "checklist_emphasized": [
+                {
+                  "id": "common-sign-out",
+                  "text": "List the accounts the device is signed in to before you erase it"
+                },
+                {
+                  "id": "phone_tablet-find-lock",
+                  "text": "Turn off the device-finding lock"
+                },
+                {
+                  "id": "phone_tablet-esim",
+                  "text": "Transfer or cancel any eSIM"
+                },
+                {
+                  "id": "phone_tablet-unpair-watch",
+                  "text": "Unpair any watches"
+                }
+              ],
+              "maker_link": null,
+              "maker_link_change": null,
+              "notices_added": [],
+              "notices_removed": [],
+              "scenarios_added": [],
+              "scenarios_removed": []
+            },
+            {
+              "answer": "trade_in",
+              "status": "guidance",
+              "escalates": false,
+              "escalation": null,
+              "destination_may_change": false,
+              "still_to_check": [
+                {
+                  "order": 1,
+                  "needs": [
+                    "state.battery"
+                  ]
+                },
+                {
+                  "order": 2,
+                  "needs": [
+                    "state.ownership"
+                  ]
+                },
+                {
+                  "order": 3,
+                  "needs": [
+                    "intent.data_sensitivity"
+                  ]
+                },
+                {
+                  "order": 6,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.erase_result"
+                  ]
+                },
+                {
+                  "order": 7,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.erase_result"
+                  ]
+                },
+                {
+                  "order": 9,
+                  "needs": [
+                    "state.stuck_part"
+                  ]
+                }
+              ],
+              "checklist_source": "category",
+              "checklist_step_count": 8,
+              "checklist_added": [],
+              "checklist_removed": [],
+              "checklist_emphasized": [
+                {
+                  "id": "common-sign-out",
+                  "text": "List the accounts the device is signed in to before you erase it"
+                },
+                {
+                  "id": "phone_tablet-find-lock",
+                  "text": "Turn off the device-finding lock"
+                },
+                {
+                  "id": "phone_tablet-esim",
+                  "text": "Transfer or cancel any eSIM"
+                },
+                {
+                  "id": "phone_tablet-unpair-watch",
+                  "text": "Unpair any watches"
+                }
+              ],
+              "maker_link": null,
+              "maker_link_change": null,
+              "notices_added": [],
+              "notices_removed": [],
+              "scenarios_added": [],
+              "scenarios_removed": []
+            }
+          ]
+        },
+        {
+          "field": "intent.backup_status",
+          "prompt": "Have you backed up what you want to keep?",
+          "allowed_values": [
+            "done",
+            "not_done",
+            "not_needed"
+          ],
+          "suggested": null,
+          "outcomes": [
+            {
+              "answer": "done",
+              "status": "guidance",
+              "escalates": false,
+              "escalation": null,
+              "destination_may_change": false,
+              "still_to_check": [
+                {
+                  "order": 1,
+                  "needs": [
+                    "state.battery"
+                  ]
+                },
+                {
+                  "order": 2,
+                  "needs": [
+                    "state.ownership"
+                  ]
+                },
+                {
+                  "order": 3,
+                  "needs": [
+                    "intent.data_sensitivity"
+                  ]
+                },
+                {
+                  "order": 6,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.erase_result",
+                    "intent.disposal_route"
+                  ]
+                },
+                {
+                  "order": 7,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.erase_result"
+                  ]
+                },
+                {
+                  "order": 9,
+                  "needs": [
+                    "state.stuck_part"
+                  ]
+                }
+              ],
+              "checklist_source": "category",
+              "checklist_step_count": 7,
+              "checklist_added": [],
+              "checklist_removed": [
+                {
+                  "id": "common-backup",
+                  "text": "Back up what you want to keep"
+                }
+              ],
+              "checklist_emphasized": [],
+              "maker_link": null,
+              "maker_link_change": null,
+              "notices_added": [],
+              "notices_removed": [],
+              "scenarios_added": [],
+              "scenarios_removed": []
+            },
+            {
+              "answer": "not_done",
+              "status": "guidance",
+              "escalates": false,
+              "escalation": null,
+              "destination_may_change": false,
+              "still_to_check": [
+                {
+                  "order": 1,
+                  "needs": [
+                    "state.battery"
+                  ]
+                },
+                {
+                  "order": 2,
+                  "needs": [
+                    "state.ownership"
+                  ]
+                },
+                {
+                  "order": 3,
+                  "needs": [
+                    "intent.data_sensitivity"
+                  ]
+                },
+                {
+                  "order": 6,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.erase_result"
+                  ]
+                },
+                {
+                  "order": 7,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.erase_result"
+                  ]
+                },
+                {
+                  "order": 9,
+                  "needs": [
+                    "state.stuck_part"
+                  ]
+                }
+              ],
+              "checklist_source": "category",
+              "checklist_step_count": 8,
+              "checklist_added": [],
+              "checklist_removed": [],
+              "checklist_emphasized": [],
+              "maker_link": null,
+              "maker_link_change": null,
+              "notices_added": [],
+              "notices_removed": [],
+              "scenarios_added": [],
+              "scenarios_removed": []
+            },
+            {
+              "answer": "not_needed",
+              "status": "guidance",
+              "escalates": false,
+              "escalation": null,
+              "destination_may_change": false,
+              "still_to_check": [
+                {
+                  "order": 1,
+                  "needs": [
+                    "state.battery"
+                  ]
+                },
+                {
+                  "order": 2,
+                  "needs": [
+                    "state.ownership"
+                  ]
+                },
+                {
+                  "order": 3,
+                  "needs": [
+                    "intent.data_sensitivity"
+                  ]
+                },
+                {
+                  "order": 6,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.erase_result",
+                    "intent.disposal_route"
+                  ]
+                },
+                {
+                  "order": 7,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.erase_result"
+                  ]
+                },
+                {
+                  "order": 9,
+                  "needs": [
+                    "state.stuck_part"
+                  ]
+                }
+              ],
+              "checklist_source": "category",
+              "checklist_step_count": 7,
+              "checklist_added": [],
+              "checklist_removed": [
+                {
+                  "id": "common-backup",
+                  "text": "Back up what you want to keep"
+                }
+              ],
+              "checklist_emphasized": [],
+              "maker_link": null,
+              "maker_link_change": null,
+              "notices_added": [],
+              "notices_removed": [],
+              "scenarios_added": [],
+              "scenarios_removed": []
+            }
+          ]
+        },
+        {
+          "field": "intent.data_sensitivity",
+          "prompt": "Does it hold highly sensitive business, health or financial records?",
+          "allowed_values": [
+            "personal",
+            "high"
+          ],
+          "suggested": null,
+          "outcomes": [
+            {
+              "answer": "personal",
+              "status": "guidance",
+              "escalates": false,
+              "escalation": null,
+              "destination_may_change": false,
+              "still_to_check": [
+                {
+                  "order": 1,
+                  "needs": [
+                    "state.battery"
+                  ]
+                },
+                {
+                  "order": 2,
+                  "needs": [
+                    "state.ownership"
+                  ]
+                },
+                {
+                  "order": 6,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.erase_result",
+                    "intent.disposal_route",
+                    "intent.backup_status"
+                  ]
+                },
+                {
+                  "order": 7,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.erase_result"
+                  ]
+                },
+                {
+                  "order": 9,
+                  "needs": [
+                    "state.stuck_part"
+                  ]
+                }
+              ],
+              "checklist_source": "category",
+              "checklist_step_count": 8,
+              "checklist_added": [],
+              "checklist_removed": [],
+              "checklist_emphasized": [],
+              "maker_link": null,
+              "maker_link_change": null,
+              "notices_added": [],
+              "notices_removed": [],
+              "scenarios_added": [],
+              "scenarios_removed": []
+            },
+            {
+              "answer": "high",
+              "status": "escalate",
+              "escalates": true,
+              "escalation": {
+                "destination": "sanitization_service",
+                "reasons": [
+                  {
+                    "order": 3,
+                    "condition": "High-sensitivity data",
+                    "go_to": "sanitization_service",
+                    "what_to_do": "Ask for a certificate of sanitization"
+                  }
+                ],
+                "what_to_do": "Ask for a certificate of sanitization",
+                "links": [
+                  {
+                    "title": "EPA certified recyclers",
+                    "url": "https://epa.gov/electronics-batteries-management/certified-electronics-recyclers"
+                  }
+                ]
+              },
+              "destination_may_change": true,
+              "still_to_check": [
+                {
+                  "order": 1,
+                  "needs": [
+                    "state.battery"
+                  ]
+                },
+                {
+                  "order": 2,
+                  "needs": [
+                    "state.ownership"
+                  ]
+                },
+                {
+                  "order": 6,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.erase_result",
+                    "intent.disposal_route",
+                    "intent.backup_status"
+                  ]
+                },
+                {
+                  "order": 7,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.erase_result"
+                  ]
+                },
+                {
+                  "order": 9,
+                  "needs": [
+                    "state.stuck_part"
+                  ]
+                }
+              ],
+              "checklist_source": "category",
+              "checklist_step_count": 1,
+              "checklist_added": [],
+              "checklist_removed": [
+                {
+                  "id": "common-backup",
+                  "text": "Back up what you want to keep"
+                },
+                {
+                  "id": "common-sign-out",
+                  "text": "List the accounts the device is signed in to before you erase it"
+                },
+                {
+                  "id": "phone_tablet-find-lock",
+                  "text": "Turn off the device-finding lock"
+                },
+                {
+                  "id": "phone_tablet-esim",
+                  "text": "Transfer or cancel any eSIM"
+                },
+                {
+                  "id": "phone_tablet-unpair-watch",
+                  "text": "Unpair any watches"
+                },
+                {
+                  "id": "phone_tablet-remove-sim",
+                  "text": "Remove the SIM and memory card"
+                },
+                {
+                  "id": "phone_tablet-erase",
+                  "text": "Use the maker's erase page"
+                }
+              ],
+              "checklist_emphasized": [],
+              "maker_link": null,
+              "maker_link_change": null,
+              "notices_added": [
+                "Check certification and services before choosing a provider. Do not share account passwords. A factory reset may not stop a determined expert."
+              ],
+              "notices_removed": [],
+              "scenarios_added": [],
+              "scenarios_removed": []
+            }
+          ]
+        },
+        {
+          "field": "intent.erase_result",
+          "prompt": "Have you tried erasing it, and did that fail?",
+          "allowed_values": [
+            "not_tried",
+            "done",
+            "failed"
+          ],
+          "suggested": null,
+          "outcomes": [
+            {
+              "answer": "not_tried",
+              "status": "guidance",
+              "escalates": false,
+              "escalation": null,
+              "destination_may_change": false,
+              "still_to_check": [
+                {
+                  "order": 1,
+                  "needs": [
+                    "state.battery"
+                  ]
+                },
+                {
+                  "order": 2,
+                  "needs": [
+                    "state.ownership"
+                  ]
+                },
+                {
+                  "order": 3,
+                  "needs": [
+                    "intent.data_sensitivity"
+                  ]
+                },
+                {
+                  "order": 6,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.disposal_route",
+                    "intent.backup_status"
+                  ]
+                },
+                {
+                  "order": 7,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock"
+                  ]
+                },
+                {
+                  "order": 9,
+                  "needs": [
+                    "state.stuck_part"
+                  ]
+                }
+              ],
+              "checklist_source": "category",
+              "checklist_step_count": 8,
+              "checklist_added": [],
+              "checklist_removed": [],
+              "checklist_emphasized": [],
+              "maker_link": null,
+              "maker_link_change": null,
+              "notices_added": [],
+              "notices_removed": [],
+              "scenarios_added": [],
+              "scenarios_removed": []
+            },
+            {
+              "answer": "done",
+              "status": "guidance",
+              "escalates": false,
+              "escalation": null,
+              "destination_may_change": false,
+              "still_to_check": [
+                {
+                  "order": 1,
+                  "needs": [
+                    "state.battery"
+                  ]
+                },
+                {
+                  "order": 2,
+                  "needs": [
+                    "state.ownership"
+                  ]
+                },
+                {
+                  "order": 3,
+                  "needs": [
+                    "intent.data_sensitivity"
+                  ]
+                },
+                {
+                  "order": 6,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock",
+                    "intent.disposal_route",
+                    "intent.backup_status"
+                  ]
+                },
+                {
+                  "order": 7,
+                  "needs": [
+                    "state.powers_on",
+                    "state.can_unlock"
+                  ]
+                },
+                {
+                  "order": 9,
+                  "needs": [
+                    "state.stuck_part"
+                  ]
+                }
+              ],
+              "checklist_source": "category",
+              "checklist_step_count": 8,
+              "checklist_added": [],
+              "checklist_removed": [],
+              "checklist_emphasized": [],
+              "maker_link": null,
+              "maker_link_change": null,
+              "notices_added": [],
+              "notices_removed": [],
+              "scenarios_added": [],
+              "scenarios_removed": []
+            },
+            {
+              "answer": "failed",
+              "status": "escalate",
+              "escalates": true,
+              "escalation": {
+                "destination": "sanitization_service",
+                "reasons": [
+                  {
+                    "order": 7,
+                    "condition": "Locked, dead or failed erase, otherwise",
+                    "go_to": "sanitization_service",
+                    "what_to_do": "Say it could not be erased"
+                  }
+                ],
+                "what_to_do": "Say it could not be erased",
+                "links": [
+                  {
+                    "title": "EPA certified recyclers",
+                    "url": "https://epa.gov/electronics-batteries-management/certified-electronics-recyclers"
+                  }
+                ]
+              },
+              "destination_may_change": true,
+              "still_to_check": [
+                {
+                  "order": 1,
+                  "needs": [
+                    "state.battery"
+                  ]
+                },
+                {
+                  "order": 2,
+                  "needs": [
+                    "state.ownership"
+                  ]
+                },
+                {
+                  "order": 3,
+                  "needs": [
+                    "intent.data_sensitivity"
+                  ]
+                },
+                {
+                  "order": 6,
+                  "needs": [
+                    "intent.disposal_route",
+                    "intent.backup_status"
+                  ]
+                },
+                {
+                  "order": 9,
+                  "needs": [
+                    "state.stuck_part"
+                  ]
+                }
+              ],
+              "checklist_source": "category",
+              "checklist_step_count": 1,
+              "checklist_added": [],
+              "checklist_removed": [
+                {
+                  "id": "common-backup",
+                  "text": "Back up what you want to keep"
+                },
+                {
+                  "id": "common-sign-out",
+                  "text": "List the accounts the device is signed in to before you erase it"
+                },
+                {
+                  "id": "phone_tablet-find-lock",
+                  "text": "Turn off the device-finding lock"
+                },
+                {
+                  "id": "phone_tablet-esim",
+                  "text": "Transfer or cancel any eSIM"
+                },
+                {
+                  "id": "phone_tablet-unpair-watch",
+                  "text": "Unpair any watches"
+                },
+                {
+                  "id": "phone_tablet-remove-sim",
+                  "text": "Remove the SIM and memory card"
+                },
+                {
+                  "id": "phone_tablet-erase",
+                  "text": "Use the maker's erase page"
+                }
+              ],
+              "checklist_emphasized": [],
+              "maker_link": null,
+              "maker_link_change": null,
+              "notices_added": [
+                "Check certification and services before choosing a provider. Do not share account passwords. A factory reset may not stop a determined expert."
+              ],
+              "notices_removed": [],
+              "scenarios_added": [],
+              "scenarios_removed": []
+            }
+          ]
+        }
+      ],
+      "checklist_source": "category",
+      "checklist": [
+        {
+          "id": "common-battery",
+          "text": "Check the battery; if it is swollen or damaged, stop and follow battery handling",
+          "source_urls": [
+            "https://epa.gov/recycle/frequent-questions-lithium-ion-batteries"
+          ],
+          "basis": "source",
+          "emphasize": false
+        },
+        {
+          "id": "common-backup",
+          "text": "Back up what you want to keep",
+          "source_urls": [
+            "https://consumer.ftc.gov/articles/how-remove-your-personal-information-you-get-rid-your-phone",
+            "https://www.ncsc.gov.uk/guidance/buying-selling-second-hand-devices"
+          ],
+          "basis": "source",
+          "emphasize": false
+        },
+        {
+          "id": "common-sign-out",
+          "text": "List the accounts the device is signed in to before you erase it",
+          "source_urls": [
+            "https://www.ncsc.gov.uk/guidance/buying-selling-second-hand-devices"
+          ],
+          "basis": "source",
+          "emphasize": false
+        },
+        {
+          "id": "phone_tablet-find-lock",
+          "text": "Turn off the device-finding lock",
+          "source_urls": [
+            "https://support.apple.com/en-us/109511"
+          ],
+          "basis": "source",
+          "emphasize": false
+        },
+        {
+          "id": "phone_tablet-esim",
+          "text": "Transfer or cancel any eSIM",
+          "source_urls": [
+            "https://support.apple.com/en-us/109511"
+          ],
+          "basis": "source",
+          "emphasize": false
+        },
+        {
+          "id": "phone_tablet-unpair-watch",
+          "text": "Unpair any watches",
+          "source_urls": [
+            "https://support.apple.com/en-us/109511"
+          ],
+          "basis": "source",
+          "emphasize": false
+        },
+        {
+          "id": "phone_tablet-remove-sim",
+          "text": "Remove the SIM and memory card",
+          "source_urls": [
+            "https://consumer.ftc.gov/articles/how-remove-your-personal-information-you-get-rid-your-phone"
+          ],
+          "basis": "source",
+          "emphasize": false
+        },
+        {
+          "id": "phone_tablet-erase",
+          "text": "Use the maker's erase page",
+          "source_urls": [
+            "https://support.apple.com/en-us/109511",
+            "https://support.google.com/android/answer/6160491?hl=en",
+            "https://www.samsung.com/us/support/answer/ANS10002030/"
+          ],
+          "basis": "source",
+          "emphasize": false
+        }
+      ],
+      "maker_link": null,
+      "next_steps": [
+        {
+          "kind": "rule",
+          "order": 1,
+          "condition": "Battery swollen, damaged, punctured, leaking, hot or smoking",
+          "applies": "not_checked",
+          "go_to": "battery_handling",
+          "what_to_do": "If it is smoking or hot, or fire is imminent, move away from it and call 911. Otherwise stop using and charging it, and contact the maker, retailer or local household hazardous waste program before moving it"
+        },
+        {
+          "kind": "rule",
+          "order": 2,
+          "condition": "Work or school device",
+          "applies": "not_checked",
+          "go_to": "administrator",
+          "what_to_do": "Contact the IT team before changing anything"
+        },
+        {
+          "kind": "rule",
+          "order": 3,
+          "condition": "High-sensitivity data",
+          "applies": "not_checked",
+          "go_to": "sanitization_service",
+          "what_to_do": "Ask for a certificate of sanitization"
+        },
+        {
+          "kind": "rule",
+          "order": 4,
+          "condition": "Bare drive, USB stick or memory card being disposed of",
+          "applies": "no",
+          "go_to": "sanitization_service",
+          "what_to_do": "Hand it over intact"
+        },
+        {
+          "kind": "rule",
+          "order": 5,
+          "condition": "Office copier or multifunction printer",
+          "applies": "no",
+          "go_to": "sanitization_service",
+          "what_to_do": "Ask how stored data will be cleared"
+        },
+        {
+          "kind": "rule",
+          "order": 6,
+          "condition": "Locked, dead or failed erase, and you will sell, donate or trade it in, or you report that it is not backed up",
+          "applies": "not_checked",
+          "go_to": "device_shop",
+          "what_to_do": "Bring proof of purchase and say you need the data protected"
+        },
+        {
+          "kind": "rule",
+          "order": 7,
+          "condition": "Locked, dead or failed erase, otherwise",
+          "applies": "not_checked",
+          "go_to": "sanitization_service",
+          "what_to_do": "Say it could not be erased"
+        },
+        {
+          "kind": "rule",
+          "order": 8,
+          "condition": "Computer with encryption off",
+          "applies": "no",
+          "go_to": "sanitization_service",
+          "what_to_do": "Say the drive was not encrypted"
+        },
+        {
+          "kind": "rule",
+          "order": 9,
+          "condition": "Card or drive cannot be removed",
+          "applies": "not_checked",
+          "go_to": "device_shop",
+          "what_to_do": "Ask for removal or advice"
+        },
+        {
+          "kind": "scenario",
+          "condition": "Battery is swollen, damaged, punctured, leaking, hot or smoking",
+          "go_to_text": "If it is smoking or hot, move away from it and call 911. Otherwise stop using and charging it, contact the maker, retailer or household hazardous waste program before moving it, and take it where they direct. Never put it in household trash or recycling.",
+          "handled_by": "rule_1"
+        },
+        {
+          "kind": "scenario",
+          "condition": "Work or school device",
+          "go_to_text": "IT administrator, before changing anything",
+          "handled_by": "rule_2"
+        },
+        {
+          "kind": "scenario",
+          "condition": "Business, health or financial data that is highly sensitive",
+          "go_to_text": "Sanitization service; ask for a certificate",
+          "handled_by": "rule_3"
+        },
+        {
+          "kind": "scenario",
+          "condition": "Locked, will not turn on or erase fails",
+          "go_to_text": "Device shop if selling, donating, trading in, or not backed up so the shop can fix it; otherwise sanitization service",
+          "handled_by": "rule_6_7"
+        },
+        {
+          "kind": "scenario",
+          "condition": "SIM or memory card is stuck",
+          "go_to_text": "Device shop",
+          "handled_by": "rule_9"
+        }
+      ],
+      "escalation": null,
+      "explanation": [],
+      "notices": [
+        "Erasing a device does not delete cloud copies."
+      ],
+      "sources": [
+        {
+          "title": "EPA lithium battery questions",
+          "url": "https://epa.gov/recycle/frequent-questions-lithium-ion-batteries",
+          "license": "US government work (inferred)",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "FTC phone guide",
+          "url": "https://consumer.ftc.gov/articles/how-remove-your-personal-information-you-get-rid-your-phone",
+          "license": "US government work (inferred)",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "NCSC second-hand devices",
+          "url": "https://www.ncsc.gov.uk/guidance/buying-selling-second-hand-devices",
+          "license": "Open Government Licence v3.0",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "Apple: before you sell your iPhone or iPad",
+          "url": "https://support.apple.com/en-us/109511",
+          "license": "Vendor page; link only",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "Google support pages",
+          "url": "https://support.google.com/android/answer/6160491?hl=en",
+          "license": "Vendor page; link only",
+          "checked_on": "2026-12-09"
+        },
+        {
+          "title": "Samsung support pages",
+          "url": "https://www.samsung.com/us/support/answer/ANS10002030/",
+          "license": "Vendor page; link only",
+          "checked_on": "2026-12-09"
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "next_steps": [],
+  "disclaimer": "This advice reduces risk but cannot guarantee all personal information is removed.",
+  "versions": {
+    "checklists": "0fd75e69a0392ce68cd6d5af89eb9e2b67d419397901a397bb4361f1f9422b2b",
+    "sources": "6241428a9cedcd3fb27665f9474195df4904e94a1cf22877ca318dbc724c2ac7",
+    "model": "qwen3-vl:8b-instruct",
+    "embed_model": null
+  }
+}

@@ -8,7 +8,6 @@ from pathlib import Path
 import pytest
 
 from ewaste_rag import config, generate
-from ewaste_rag.checks import check_explanation
 from ewaste_rag.mapping import map_label
 from ewaste_rag.ollama_client import OllamaClient
 
@@ -49,16 +48,10 @@ def test_live_label_mapping_maps_a_clear_label_correctly(client, images):
 def test_live_explanation_matches_its_schema(client, images):
     passages = [{"id": "passage.test", "text": "Fixture text: stop using a swollen battery and call the household "
                                                "hazardous waste program."}]
-    user = json.dumps({"object_id": "obj-1", "category": "phone_tablet", "brand": "apple", "disposal_route": "recycle",
-                       "checklist": ["Check the battery"], "passages": passages})
-    raw = client.chat(generate.SYSTEM_PROMPT, user, images, generate._schema())
-    # The shape alone is not enough: the reply must also pass the checks that decide whether it is shown.
-    assert check_explanation(raw, {"passage.test"}) is not None, raw
-    reply = json.loads(raw)
-    assert set(reply) == {"sentences"} and 1 <= len(reply["sentences"]) <= config.MAX_SENTENCES
-    for sentence in reply["sentences"]:
-        assert set(sentence) == {"text", "passage_ids"} and isinstance(sentence["text"], str)
-        assert sentence["passage_ids"] and all(isinstance(p, str) for p in sentence["passage_ids"])
+    # explain() sends the production prompt and returns None unless the reply passes every check.
+    sentences = generate.explain(client, images, "obj-1", "phone_tablet", "apple", "recycle", passages)
+    assert sentences is not None
+    assert all(s["passage_ids"] == ["passage.test"] for s in sentences)
 
 
 def test_live_example_request_gets_an_explanation_that_passes_the_checks(client, tmp_path):

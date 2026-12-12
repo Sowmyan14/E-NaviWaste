@@ -5,8 +5,8 @@ import re
 import unicodedata
 
 _EMAIL = re.compile(r"[^\s@]+@[^\s@]+\.[^\s@]+")
-# 14 or more digits, allowing a single space or hyphen between digits
-_DIGITS = re.compile(r"(?<!\d)(?:\d[ \-]?){13,}\d")
+# 14 or more digits, allowing a single space, hyphen, dot or slash between digits
+_DIGITS = re.compile(r"(?<!\d)(?:\d[ \-./]?){13,}\d")
 
 
 def contains_private_data(text: str) -> bool:

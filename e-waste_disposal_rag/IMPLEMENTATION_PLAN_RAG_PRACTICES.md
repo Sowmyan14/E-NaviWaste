@@ -96,7 +96,7 @@ Send these inside the object they describe. A field left out, or sent as unknown
 | question | None; search with the category and disposal route | Text up to 500 characters: used for the search and treated as data, not instructions |
 | category\_choice | No choice; use the mapped category | A category ID, other or not\_electronic: replaces the mapped category and counts as confirmed |
 
-The only images accepted are the two above. Photos can show private details such as screen contents or serial numbers, so they are processed locally and never stored or logged, and the VLM is told not to repeat visible text. No field accepts passwords, PINs or recovery keys, and unknown fields are rejected. Text fields are screened for email addresses and strings of 14 or more digits, such as IMEIs; a password typed into the question cannot be detected. The question is used only for search and is never logged.
+The only images accepted are the two above. Photos can show private details such as screen contents or serial numbers, so they are processed locally and never stored or logged, and the VLM is told not to repeat visible text. No field accepts passwords, PINs or recovery keys, and unknown fields are rejected. Text fields are screened for email addresses and strings of 14 or more digits (spaces, hyphens, dots or slashes allowed between them), such as IMEIs; a password typed into the question cannot be detected. The question is used only for search and is never logged.
 
 ## Mapping labels to categories
 
@@ -242,7 +242,7 @@ The system returns one JSON response with a result for each object. Each result 
 | request\_id, object\_id, status | Echoed request ID; one result per object with its ID and status | All |
 | device | Raw label, category, mapping method, confirmation state and brand, with origins | All |
 | assumptions | Each assumed value and how to correct it | All |
-| questions | Answers that would refine the advice | needs\_info, guidance |
+| questions | Answers that would refine the advice, each with what every allowed answer leads to (outcomes) | needs\_info, guidance |
 | checklist | Reviewed preparation items with sources | guidance; safe items only in escalate |
 | maker\_link | Official page for the brand and category, or null | guidance, escalate |
 | next\_steps | Ordered rules: order, condition, whether it applies, where to go and what to do | All |
@@ -270,7 +270,7 @@ Shape of the response to a one-object request:
         "brand": {"value": "apple", "origin": "user"}
       },
       "assumptions": [{"field": "state.ownership", "value": "personal", "correct_it": "<fixed text>"}],
-      "questions": [{"field": "state.battery", "prompt": "<fixed text>", "allowed_values": ["ok", "swollen_or_damaged"], "suggested": null}],
+      "questions": [{"field": "state.battery", "prompt": "<fixed text>", "allowed_values": ["ok", "swollen_or_damaged"], "suggested": null, "outcomes": ["<one per allowed value; see Follow-up outcomes>"]}],
       "checklist_source": "category",
       "checklist": [{"id": "<item id>", "text": "<reviewed item>", "source_urls": ["<url>"], "basis": "source", "emphasize": false}],
       "maker_link": "<official page or null>",
@@ -537,13 +537,26 @@ Rules 6 and 7 are omitted for appliance and cooling\_appliance. The first yes se
 | Anything else, if the general checklist is reviewed | general |
 | Nothing reviewed | none; referral notice only |
 
-- In escalate, keep only items with show\_when\_escalated set to true.
-- Sort by item type: handling, backup, account, remove\_media, prepare, erase, final\_check, recycle. Keep file order within a type.
+- In escalate, keep only items with show\_when\_escalated set to true, plus backup and account items when a maker link is shown.
+- Sort by item type: handling, backup, account, remove\_media, erase, prepare, final\_check, recycle. Keep file order within a type. The disk encryption check stays before erase.
 - Drop backup items when backup\_status is done or not\_needed. Show final\_check items only when erase\_result is done. Set emphasize on account items when disposal\_route is sell, donate or trade\_in.
 - maker\_link needs a reviewed entry for the brand and category. It is null for battery\_handling, administrator, needs\_info and unmapped objects.
 - escalation holds destination, reasons, what\_to\_do and links. battery\_handling links the EPA battery page; sanitization\_service links the certified recycler page; device\_shop links the maker page if reviewed; administrator has no link.
 - explanation appears only in guidance and may be empty. sources lists every source behind shown items and used passages.
 - Include assumptions for answers not sent. disk\_encryption applies only to computers. questions cover those answers in needs\_info and guidance; a confirmation question uses field category\_choice and fills suggested.
+
+**Follow-up outcomes.** Each question has outcomes, one for each allowed value in the same order. Code computes each one by adding that single answer to the answers already sent and applying the same rules and checklist selection as a real request. There is no model call, no generated text and no extra audit or unmatched-label row. A follow-up with the answer gives the same result, apart from the explanation (with its notice and sources), which is never simulated, and the label mapping, which a real follow-up repeats.
+
+| Outcome field | Content |
+| --- | --- |
+| answer, status, escalates | The value, the status it gives and whether it escalates |
+| escalation | Same shape as the result's escalation (destination, what\_to\_do, reasons, links), or null |
+| destination\_may\_change | True if a rule earlier in the table is still not\_checked and points elsewhere |
+| still\_to\_check | Rules still not\_checked: order and needs, the unsent answers that could decide it. Not escalating is not an all clear while this is not empty |
+| checklist\_source, checklist\_step\_count | Of the checklist after the answer |
+| checklist\_added, checklist\_removed, checklist\_emphasized | Steps that differ from the current checklist: added as full checklist items, the others as id and text. All three are null for category\_choice, which replaces the whole checklist |
+| maker\_link, maker\_link\_change | The link after the answer, and added, removed, changed or null |
+| notices\_added, notices\_removed, scenarios\_added, scenarios\_removed | Differences from the current result |
 
 An object that fails validation keeps every result key, with device and escalation null and the other lists empty apart from errors and next\_steps.
 

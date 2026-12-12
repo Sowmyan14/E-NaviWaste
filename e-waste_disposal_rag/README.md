@@ -31,6 +31,15 @@ A request may give `mask` (a polygon of 3 to 2000 `[x, y]` points in photo pixel
 `intent`; see the plan for allowed values. Fields that are left out take an assumed value, are listed in
 `assumptions` and never cause escalation.
 
+## Follow-up questions
+
+Each entry in a result's `questions` has `outcomes`: for every allowed answer, whether it escalates (and where
+to go and what to do), which checklist steps are added, removed or emphasized, and how the maker link and
+notices change. Code computes them from the same rules as a real request, on top of the answers already sent,
+with no model call. To act on one, send the request again with that answer. `still_to_check` lists the rules
+that are still undecided, so an answer with `"escalates": false` is not an all clear while it is not empty.
+The plan's "Follow-up outcomes" table lists the fields.
+
 ## Nothing shows until a person reviews it
 
 Every checklist, synonym set, maker link, scenario and passage is a **record** in `data/`. A record is shown
