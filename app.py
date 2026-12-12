@@ -7,6 +7,7 @@ import sys
 import threading
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlparse
 
 import pillow_heif
 import streamlit as st
@@ -35,7 +36,7 @@ from ewaste_rag import rules as rag_rules
 from ewaste_rag import store as rag_store
 from ewaste_rag.api import Deps, assess
 from ewaste_rag.ollama_client import NullClient, OllamaClient, UnsafeHostError
-from ewaste_rag.profiles import ASSUMPTIONS
+from ewaste_rag.profiles import ASSUMPTIONS, NOTICE_GENERATED
 from navewaste.devices import BY_NAME, match_device
 
 pillow_heif.register_heif_opener()  # lets Pillow (and so load_image) read iPhone HEIC photos
@@ -245,8 +246,69 @@ def ask_situation(device: str | None, photo_id: str) -> dict:
     return answers
 
 
+def source_name(url: str, titles: dict) -> str:
+    """The source's title, or its website name when the RAG did not list it."""
+    return titles.get(url) or urlparse(url).netloc.removeprefix("www.") or url
+
+
+def show_escalation(escalation: dict):
+    """One red box: where to get help, why (when there is more than one reason) and the links."""
+    where = DESTINATION_TEXT.get(escalation["destination"], escalation["destination"])
+    parts = [f"**Get help from {where}.** {escalation['what_to_do']}."]
+    if len(escalation["reasons"]) > 1:
+        parts.append("**Why**")
+        parts.append("\n".join(
+            f"- {reason['condition']} → {DESTINATION_TEXT.get(reason['go_to'], reason['go_to'])}: "
+            f"{reason['what_to_do']}" for reason in escalation["reasons"]))
+    if escalation["links"]:
+        parts.append(" · ".join(f"[{link['title']}]({link['url']})" for link in escalation["links"]))
+    st.error("\n\n".join(parts), icon=":material/warning:")
+
+
+def show_steps(r: dict, titles: dict):
+    """The reviewed checklist, each step with its sources in small text underneath."""
+    if r["checklist"] or r["maker_link"]:
+        with st.container(border=True):
+            st.markdown("##### :material/checklist: Before you let it go")
+            lines = []
+            for i, entry in enumerate(r["checklist"], 1):
+                text = entry["text"]
+                if entry["emphasize"]:
+                    text = f"**{text}** :orange-badge[Important]"
+                if entry["source_urls"]:
+                    label = "Source" if len(entry["source_urls"]) == 1 else "Sources"
+                    links = " · ".join(f"[{source_name(url, titles)}]({url})" for url in entry["source_urls"])
+                    # A hard line break keeps the sources inside the list item, under its text.
+                    text += f"  \n   :small[:gray[{label}: {links}]]"
+                lines.append(f"{i}. {text}")
+            if lines:
+                st.markdown("\n".join(lines))
+            if r["maker_link"]:
+                st.link_button("Open the maker's official reset guide", r["maker_link"],
+                               icon=":material/open_in_new:", width="stretch")
+
+    if r["explanation"]:
+        st.markdown("**Why these steps matter**")
+        for sentence in r["explanation"]:
+            st.markdown(sentence["text"])
+        st.caption(NOTICE_GENERATED)
+
+
+def show_cautions(warnings: list[dict], notices: list[str], assumed: list[str]):
+    """Warnings and notices, kept apart from the steps so the steps stay easy to follow."""
+    st.markdown("##### :material/report: Watch out for")
+    for row in warnings:
+        st.warning(f"**{row['condition']}:** {row['go_to_text']}", icon=":material/warning:")
+    for notice in notices:
+        st.info(notice, icon=":material/info:")
+    if assumed:  # long and rarely needed, so folded away
+        with st.expander(f"What we assumed ({len(assumed)})", icon=":material/help:"):
+            st.caption("Answer the questions above to change these.")
+            st.markdown("\n".join(f"- {line}" for line in assumed))
+
+
 def show_guidance(guidance: dict):
-    """The RAG result: escalation first, then the reviewed checklist, notices and sources."""
+    """The RAG result: escalation first, then the steps beside the warnings, then all sources."""
     if guidance["problem"]:
         st.caption(guidance["problem"])
     if guidance["error"]:
@@ -258,49 +320,33 @@ def show_guidance(guidance: dict):
                    + "; ".join(e["message"] for e in r["errors"]) if r["errors"]
                    else "More information is needed. Answer the questions above and try again.")
 
-    escalation = r["escalation"]
-    if escalation:
-        where = DESTINATION_TEXT.get(escalation["destination"], escalation["destination"])
-        st.error(f"**Get help from {where}.** {escalation['what_to_do']}.", icon=":material/warning:")
-        if len(escalation["reasons"]) > 1:
-            st.markdown("Why:")
-            for reason in escalation["reasons"]:
-                go_to = DESTINATION_TEXT.get(reason["go_to"], reason["go_to"])
-                st.markdown(f"- {reason['condition']} → {go_to}: {reason['what_to_do']}")
-        for link in escalation["links"]:
-            st.markdown(f"[{link['title']}]({link['url']})")
-
-    if r["checklist"]:
-        st.markdown("**Before you let it go**")
-        for i, entry in enumerate(r["checklist"], 1):
-            text = f"**{entry['text']}**" if entry["emphasize"] else entry["text"]
-            links = " ".join(f"[source]({url})" for url in entry["source_urls"])
-            st.markdown(f"{i}. {text} {links}".rstrip())
-
-    if r["maker_link"]:
-        st.link_button("Open the maker's official reset guide", r["maker_link"])
-
-    for sentence in r["explanation"]:
-        st.markdown(sentence["text"])
+    # The escalation replaces doing it yourself, so it goes above both columns.
+    if r["escalation"]:
+        show_escalation(r["escalation"])
 
     # Scenario rows handled by a rule duplicate the escalation; only show the standalone warnings.
-    for row in r["next_steps"]:
-        if row["kind"] == "scenario" and row["handled_by"] == "warning":
-            st.warning(f"**{row['condition']}:** {row['go_to_text']}")
+    warnings = [row for row in r["next_steps"]
+                if row["kind"] == "scenario" and row["handled_by"] == "warning"]
+    notices = [n for n in r["notices"] if n != NOTICE_GENERATED]  # shown under the explanation
+    assumed = [f"{a['correct_it']} *{answer_text(a['field'], a['value'])}*"
+               for a in r["assumptions"] if a["value"] != "unknown"]
 
-    for notice in r["notices"]:
-        st.info(notice)
-
-    if r["assumptions"]:
-        assumed = [f"{a['correct_it']} *{answer_text(a['field'], a['value'])}*" for a in r["assumptions"]
-                   if a["value"] != "unknown"]
-        if assumed:
-            st.caption("We assumed the following. Answer the questions above to change them:")
-            for line in assumed:
-                st.caption(f"- {line}")
+    has_steps = bool(r["checklist"] or r["maker_link"] or r["explanation"])
+    has_cautions = bool(warnings or notices or assumed)
+    if has_steps and has_cautions:
+        steps_area, cautions_area = st.columns([3, 2], gap="large")
+    else:  # only one side has anything, so give it the full width
+        steps_area = cautions_area = st.container()
+    titles = {s["url"]: s["title"] for s in r["sources"] if s["url"]}
+    if has_steps:
+        with steps_area:
+            show_steps(r, titles)
+    if has_cautions:
+        with cautions_area:
+            show_cautions(warnings, notices, assumed)
 
     if r["sources"]:
-        st.caption("Sources: " + " · ".join(
+        st.caption("All sources: " + " · ".join(
             f"[{s['title']}]({s['url']})" if s["url"] else s["title"] for s in r["sources"]))
     st.caption(guidance["disclaimer"])
 
