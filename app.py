@@ -17,7 +17,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent
 CLASSIFIER_SRC = str(ROOT / "electronics_classifier" / "src")
 RAG_DIR = ROOT / "e-waste_disposal_rag"  # the folder name has a dash, so it cannot be imported as a package
-for src in (CLASSIFIER_SRC, str(RAG_DIR)):
+for src in (str(ROOT), CLASSIFIER_SRC, str(RAG_DIR)):
     if src not in sys.path:
         sys.path.insert(0, src)
 
@@ -25,7 +25,6 @@ from electronics_classifier import ElectronicsClassificationPipeline
 from electronics_classifier.cli import FAKE_SETS, InputError, load_image
 from electronics_classifier.config import ConfigError
 from ewaste_locator.find_recyclers import (
-    DEVICES,
     RADIUS_MILES,
     LocatorError,
     find_recyclers,
@@ -37,29 +36,11 @@ from ewaste_rag import store as rag_store
 from ewaste_rag.api import Deps, assess
 from ewaste_rag.ollama_client import NullClient, OllamaClient, UnsafeHostError
 from ewaste_rag.profiles import ASSUMPTIONS
+from navewaste.devices import BY_NAME, match_device
 
 pillow_heif.register_heif_opener()  # lets Pillow (and so load_image) read iPhone HEIC photos
 
 st.set_page_config(page_title="NavE-Waste", layout="wide")
-
-# The same list as the columns of acceptance.csv, so a chosen device can always be looked up.
-DEVICE_TYPES = list(DEVICES)
-
-# Classifier category -> DEVICE_TYPES entry. Categories that are not listed here (charger, cable,
-# "electronic device", ...) have no match, so the user picks the device.
-CATEGORY_TO_DEVICE = {
-    "smartphone": "Phone",
-    "laptop": "Laptop",
-    "tablet": "Tablet",
-    "television": "Television",
-    "router": "Router",
-    "modem": "Modem",
-    "smart speaker": "Smart Speaker",
-    "remote control": "Remote Control",
-    "game console": "Game Console",
-    "monitor": "Monitor",
-    "webcam": "Webcam",
-}
 
 WARNING_TEXT = {
     "CATEGORY_MISMATCH": "The two models disagree about this device. Please check the type.",
@@ -71,24 +52,6 @@ WARNING_TEXT = {
 
 USE_FAKES = os.environ.get("EC_USE_FAKES") == "1"
 RAM_CHECKPOINT = Path(CLASSIFIER_SRC).parent / "checkpoints" / "ram_plus_swin_large_14m.pth"
-
-# DEVICE_TYPES entry -> disposal RAG category (ewaste_rag.config.CATEGORY_IDS).
-DEVICE_TO_CATEGORY = {
-    "Phone": "phone_tablet",
-    "Tablet": "phone_tablet",
-    "Laptop": "computer",
-    "Television": "tv_streaming",
-    "Smart Speaker": "tv_streaming",
-    "Router": "router",
-    "Modem": "router",
-    "Hard Drive": "bare_storage",
-    "Smartwatch": "smartwatch",
-    "Game Console": "game_console",
-    "Remote Control": "other",
-    "Monitor": "other",
-    "Webcam": "other",
-    "Camera": "other",
-}
 
 # EWASTE_RAG_NO_MODEL=1 skips Ollama: the rules and reviewed content still work without it.
 RAG_NO_MODEL = USE_FAKES or os.environ.get("EWASTE_RAG_NO_MODEL") == "1"
@@ -208,13 +171,13 @@ def build_rag_request(device: str, image, annotated, item: dict | None, answers:
         "bbox_xyxy": bbox,
         "classification": {"label": label[: rag_config.MAX_LABEL], "confidence": confidence},
         # The user confirmed the device, so the RAG skips label mapping.
-        "category_choice": DEVICE_TO_CATEGORY.get(device, "other"),
+        "category_choice": BY_NAME[device].rag,
         "state": {},
         "intent": {},
     }
     # Only pass the brand when the detection is the device the user chose.
     brand = item["attributes"]["brand"] if item else "unknown"
-    if brand != "unknown" and CATEGORY_TO_DEVICE.get(item["attributes"]["category"]) == device:
+    if brand != "unknown" and match_device(item["attributes"]["category"]) == BY_NAME[device]:
         obj["details"] = {"brand": brand[: rag_config.MAX_BRAND], "brand_origin": "classifier"}
     for field, value in answers.items():
         block, key = field.split(".")
@@ -245,9 +208,12 @@ def run_pipeline(device: str, zip_code: str, image, annotated, item: dict | None
                  answers: dict) -> dict:
     # A failed search only affects the drop-off tab; the rest of the plan is still shown.
     dropoffs, dropoff_error = [], None
+    column = BY_NAME[device].locator
     try:
         # Sites that do not take the device are listed too, marked with a badge.
-        dropoffs = find_recyclers(zip_code, device, include_refused=True)
+        dropoffs = find_recyclers(zip_code, column, include_refused=True)
+        if column is None:  # the drop-off data does not cover this device
+            dropoffs = [{**site, "device_status": "unknown"} for site in dropoffs]
     except LocatorError as exc:
         dropoff_error = str(exc)
     return {
@@ -266,7 +232,7 @@ def answer_text(field: str, value: str) -> str:
 def ask_situation(device: str | None, photo_id: str) -> dict:
     """The RAG's optional questions. Unanswered ones take the RAG's assumed value."""
     answers = {}
-    category = DEVICE_TO_CATEGORY.get(device) if device else None
+    category = BY_NAME[device].rag if device else None
     with st.expander("About your device (optional, makes the advice safer)"):
         for field, _assumed, prompt, allowed in ASSUMPTIONS:
             if field == "state.disk_encryption" and category != "computer":
@@ -439,11 +405,12 @@ with right:
                 if code in WARNING_TEXT:
                     st.caption(WARNING_TEXT[code])
 
-        detected = CATEGORY_TO_DEVICE.get(item["attributes"]["category"]) if item else None
+        match = match_device(item["attributes"]["category"]) if item else None
+        detected = match.name if match else None
         device = st.selectbox(
             "Not right? Pick the correct device:" if detected else "Pick your device:",
-            DEVICE_TYPES,
-            index=DEVICE_TYPES.index(detected) if detected else None,
+            list(BY_NAME),
+            index=list(BY_NAME).index(detected) if detected else None,
             placeholder="Choose a device",
             key=f"device-{photo_id}-{item['id'] if item else 'none'}",
         )
@@ -487,8 +454,11 @@ if result and image is not None:
             st.info(f"No NYC electronics drop-off sites were found {area}.")
         else:
             noun = "site" if len(dropoffs) == 1 else "sites"
-            st.write(f"{len(dropoffs)} {noun} {area}, nearest first. "
-                     f"{confirmed} {'is' if confirmed == 1 else 'are'} confirmed to take a {device}.")
+            if BY_NAME[result["device"]].locator:
+                coverage = f"{confirmed} {'is' if confirmed == 1 else 'are'} confirmed to take a {device}."
+            else:
+                coverage = f"The drop-off data does not say who takes this kind of device ({device}), so call ahead."
+            st.write(f"{len(dropoffs)} {noun} {area}, nearest first. {coverage}")
         # Every nearby site is listed; the badge on each card says whether it takes the device.
         for d in dropoffs:
             show_dropoff(d, device)
