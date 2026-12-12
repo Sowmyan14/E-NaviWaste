@@ -1,4 +1,3 @@
-import base64
 import hashlib
 import io
 import logging
@@ -10,7 +9,6 @@ from pathlib import Path
 
 import pillow_heif
 import streamlit as st
-from PIL import Image
 
 # iCloud can hide the .pth file of an editable install, and Python skips hidden .pth files.
 # Adding the source folders here makes the app work either way.
@@ -24,19 +22,15 @@ for src in (str(ROOT), CLASSIFIER_SRC, str(RAG_DIR)):
 from electronics_classifier import ElectronicsClassificationPipeline
 from electronics_classifier.cli import FAKE_SETS, InputError, load_image
 from electronics_classifier.config import ConfigError
-from ewaste_locator.find_recyclers import (
-    RADIUS_MILES,
-    LocatorError,
-    find_recyclers,
-    normalize_zip,
-)
+from ewaste_locator.find_recyclers import LocatorError, normalize_zip
 from ewaste_rag import config as rag_config
 from ewaste_rag import rules as rag_rules
 from ewaste_rag import store as rag_store
-from ewaste_rag.api import Deps, assess
+from ewaste_rag.api import Deps
 from ewaste_rag.ollama_client import NullClient, OllamaClient, UnsafeHostError
 from ewaste_rag.profiles import ASSUMPTIONS
 from navewaste.devices import BY_NAME, match_device
+from navewaste.plan import Detection, DisposalPlan, Site, make_plan
 
 pillow_heif.register_heif_opener()  # lets Pillow (and so load_image) read iPhone HEIC photos
 
@@ -136,95 +130,6 @@ def get_rag():
     return db_path, model, problem
 
 
-def encode_jpeg(image, size: tuple[int, int]) -> str:
-    """An RGB array as a base64 JPEG of the given size (what the RAG request expects)."""
-    out = io.BytesIO()
-    Image.fromarray(image).convert("RGB").resize(size, Image.Resampling.LANCZOS).save(
-        out, format="JPEG", quality=90)
-    return base64.b64encode(out.getvalue()).decode("ascii")
-
-
-def build_rag_request(device: str, image, annotated, item: dict | None, answers: dict) -> dict:
-    """The one-object request for ewaste_rag.api.assess, from the photo and the user's answers."""
-    height, width = image.shape[:2]
-    # The RAG shrinks images to MODEL_IMAGE_SIDE anyway; doing it here keeps the request small
-    # and well under its size limits.
-    scale = min(1.0, rag_config.MODEL_IMAGE_SIDE / max(width, height))
-    size = (max(1, round(width * scale)), max(1, round(height * scale)))
-    if annotated is None or annotated.shape[:2] != image.shape[:2]:
-        annotated = image  # the two images must be the same size
-
-    if item:
-        x1, y1, x2, y2 = (v * scale for v in item["bbox_xyxy"])
-        x1, x2 = max(0.0, min(x1, size[0] - 1)), min(float(size[0]), max(x2, x1 + 1))
-        y1, y2 = max(0.0, min(y1, size[1] - 1)), min(float(size[1]), max(y2, y1 + 1))
-        bbox = [x1, y1, x2, y2]
-        category = item["attributes"]["category"]
-        label = category if category != "unknown" else device.lower()
-        confidence = float(item["detector_confidence"])
-    else:
-        bbox = [0, 0, size[0], size[1]]  # no detection: the device is the whole photo
-        label, confidence = device.lower(), 1.0
-
-    obj = {
-        "object_id": "device",
-        "bbox_xyxy": bbox,
-        "classification": {"label": label[: rag_config.MAX_LABEL], "confidence": confidence},
-        # The user confirmed the device, so the RAG skips label mapping.
-        "category_choice": BY_NAME[device].rag,
-        "state": {},
-        "intent": {},
-    }
-    # Only pass the brand when the detection is the device the user chose.
-    brand = item["attributes"]["brand"] if item else "unknown"
-    if brand != "unknown" and match_device(item["attributes"]["category"]) == BY_NAME[device]:
-        obj["details"] = {"brand": brand[: rag_config.MAX_BRAND], "brand_origin": "classifier"}
-    for field, value in answers.items():
-        block, key = field.split(".")
-        if value != "unknown":
-            obj[block][key] = value
-
-    return {
-        "request_id": "navewaste",
-        "image": {"full": encode_jpeg(image, size), "annotated": encode_jpeg(annotated, size)},
-        "objects": [obj],
-    }
-
-
-def get_guidance(device: str, image, annotated, item: dict | None, answers: dict) -> dict:
-    """Run the disposal RAG. Returns {"result": ..., "disclaimer": ..., "error": ...}."""
-    db_path, model, problem = get_rag()
-    request = build_rag_request(device, image, annotated, item, answers)
-    response = assess(request, Deps(model=model, db_path=db_path, today=date.today()))
-    if response["errors"] or not response["results"]:
-        messages = "; ".join(e["message"] for e in response["errors"]) or "No result."
-        return {"result": None, "disclaimer": response["disclaimer"],
-                "error": f"Disposal guidance is unavailable: {messages}", "problem": problem}
-    return {"result": response["results"][0], "disclaimer": response["disclaimer"],
-            "error": None, "problem": problem}
-
-
-def run_pipeline(device: str, zip_code: str, image, annotated, item: dict | None,
-                 answers: dict) -> dict:
-    # A failed search only affects the drop-off tab; the rest of the plan is still shown.
-    dropoffs, dropoff_error = [], None
-    column = BY_NAME[device].locator
-    try:
-        # Sites that do not take the device are listed too, marked with a badge.
-        dropoffs = find_recyclers(zip_code, column, include_refused=True)
-        if column is None:  # the drop-off data does not cover this device
-            dropoffs = [{**site, "device_status": "unknown"} for site in dropoffs]
-    except LocatorError as exc:
-        dropoff_error = str(exc)
-    return {
-        "device": device,
-        "zip_code": zip_code,
-        "guidance": get_guidance(device, image, annotated, item, answers),
-        "dropoffs": dropoffs,
-        "dropoff_error": dropoff_error,
-    }
-
-
 def answer_text(field: str, value: str) -> str:
     return ANSWER_TEXT.get((field, value)) or ANSWER_TEXT.get(value) or value.replace("_", " ").capitalize()
 
@@ -245,64 +150,65 @@ def ask_situation(device: str | None, photo_id: str) -> dict:
     return answers
 
 
-def show_guidance(guidance: dict):
-    """The RAG result: escalation first, then the reviewed checklist, notices and sources."""
-    if guidance["problem"]:
-        st.caption(guidance["problem"])
-    if guidance["error"]:
-        st.error(guidance["error"])
+def show_guidance(plan: DisposalPlan):
+    """Escalation first, then the reviewed checklist, notices and sources."""
+    problems = plan.problems_from("guidance")
+    for p in problems:
+        if p.level == "notice":
+            st.caption(p.message)
+        elif p.level == "error":
+            st.error(p.message)
+    g = plan.guidance
+    if g is None:
         return
-    r = guidance["result"]
-    if r["status"] == "needs_info":
-        st.warning("Some details could not be used: "
-                   + "; ".join(e["message"] for e in r["errors"]) if r["errors"]
+    if g.status == "needs_info":
+        unused = "; ".join(p.message for p in problems if p.level == "warning")
+        st.warning(f"Some details could not be used: {unused}" if unused
                    else "More information is needed. Answer the questions above and try again.")
 
-    escalation = r["escalation"]
+    escalation = g.escalation
     if escalation:
-        where = DESTINATION_TEXT.get(escalation["destination"], escalation["destination"])
-        st.error(f"**Get help from {where}.** {escalation['what_to_do']}.", icon=":material/warning:")
-        if len(escalation["reasons"]) > 1:
+        where = DESTINATION_TEXT.get(escalation.destination, escalation.destination)
+        st.error(f"**Get help from {where}.** {escalation.what_to_do}.", icon=":material/warning:")
+        if len(escalation.reasons) > 1:
             st.markdown("Why:")
-            for reason in escalation["reasons"]:
-                go_to = DESTINATION_TEXT.get(reason["go_to"], reason["go_to"])
-                st.markdown(f"- {reason['condition']} → {go_to}: {reason['what_to_do']}")
-        for link in escalation["links"]:
-            st.markdown(f"[{link['title']}]({link['url']})")
+            for reason in escalation.reasons:
+                go_to = DESTINATION_TEXT.get(reason.go_to, reason.go_to)
+                st.markdown(f"- {reason.condition} → {go_to}: {reason.what_to_do}")
+        for link in escalation.links:
+            st.markdown(f"[{link.title}]({link.url})")
 
-    if r["checklist"]:
+    if g.checklist:
         st.markdown("**Before you let it go**")
-        for i, entry in enumerate(r["checklist"], 1):
-            text = f"**{entry['text']}**" if entry["emphasize"] else entry["text"]
-            links = " ".join(f"[source]({url})" for url in entry["source_urls"])
+        for i, entry in enumerate(g.checklist, 1):
+            text = f"**{entry.text}**" if entry.emphasize else entry.text
+            links = " ".join(f"[source]({url})" for url in entry.source_urls)
             st.markdown(f"{i}. {text} {links}".rstrip())
 
-    if r["maker_link"]:
-        st.link_button("Open the maker's official reset guide", r["maker_link"])
+    if g.maker_link:
+        st.link_button("Open the maker's official reset guide", g.maker_link)
 
-    for sentence in r["explanation"]:
-        st.markdown(sentence["text"])
+    for sentence in g.explanation:
+        st.markdown(sentence.text)
 
-    # Scenario rows handled by a rule duplicate the escalation; only show the standalone warnings.
-    for row in r["next_steps"]:
-        if row["kind"] == "scenario" and row["handled_by"] == "warning":
-            st.warning(f"**{row['condition']}:** {row['go_to_text']}")
+    for row in g.warnings:
+        st.warning(f"**{row.condition}:** {row.go_to_text}")
 
-    for notice in r["notices"]:
+    for notice in g.notices:
         st.info(notice)
 
-    if r["assumptions"]:
-        assumed = [f"{a['correct_it']} *{answer_text(a['field'], a['value'])}*" for a in r["assumptions"]
-                   if a["value"] != "unknown"]
+    if g.assumptions:
+        assumed = [f"{a.correct_it} *{answer_text(a.field, a.value)}*" for a in g.assumptions
+                   if a.value != "unknown"]
         if assumed:
             st.caption("We assumed the following. Answer the questions above to change them:")
             for line in assumed:
                 st.caption(f"- {line}")
 
-    if r["sources"]:
+    if g.sources:
         st.caption("Sources: " + " · ".join(
-            f"[{s['title']}]({s['url']})" if s["url"] else s["title"] for s in r["sources"]))
-    st.caption(guidance["disclaimer"])
+            f"[{x.title}]({x.url})" if x.url else x.title for x in g.sources))
+    st.caption(g.disclaimer)
 
 
 STATUS_BADGE = {
@@ -312,23 +218,23 @@ STATUS_BADGE = {
 }
 
 
-def show_dropoff(d: dict, device: str):
+def show_dropoff(d: Site, device: str):
     """One site's card, with a badge that says whether the site takes the device."""
     with st.container(border=True):
-        st.markdown(f"**{d['name']}**")
-        st.markdown(STATUS_BADGE[d["device_status"]].format(device=device))
-        st.write(f"{d['address']} · {d['distance_mi']} mi")
-        contact = [d["phone"], d["email"], f"[Website]({d['url']})" if d["url"] else ""]
+        st.markdown(f"**{d.name}**")
+        st.markdown(STATUS_BADGE[d.device_status].format(device=device))
+        st.write(f"{d.address} · {d.distance_mi} mi")
+        contact = [d.phone, d.email, f"[Website]({d.url})" if d.url else ""]
         contact = [c for c in contact if c]
         if contact:
             st.markdown(" · ".join(contact))
-        if d["accepted"]:
-            st.caption(f"Confirmed to take: {', '.join(d['accepted'])}")
-        for note in d["notes"]:
+        if d.accepted:
+            st.caption(f"Confirmed to take: {', '.join(d.accepted)}")
+        for note in d.notes:
             st.markdown(f"- {note}")
-        if d["policy_url"]:
-            checked = f" · checked {d['policy_checked']}" if d["policy_checked"] else ""
-            st.caption(f"[What they accept]({d['policy_url']}){checked}")
+        if d.policy_url:
+            checked = f" · checked {d.policy_checked}" if d.policy_checked else ""
+            st.caption(f"[What they accept]({d.policy_url}){checked}")
 
 st.title("NavE-Waste")
 st.caption("Upload an image of your old device to get safe wipe steps and nearby drop-off sites")
@@ -366,19 +272,22 @@ with right:
     else:
         if st.session_state.get("photo") != photo:
             st.session_state.photo = photo
-            st.session_state.pop("result", None)  # the old plan was for another photo
+            st.session_state.pop("plan", None)  # the old plan was for another photo
 
         # Widget keys include the photo, so a choice never carries over to the next photo.
         photo_id = hashlib.sha256(photo).hexdigest()[:12]
+        classifier_error = None
         try:
             with st.spinner("Identifying device... this can take several minutes."):
                 annotated, items = classify(photo)
         except (ConfigError, ImportError, OSError) as exc:
-            st.error(f"The classifier could not start: {exc}")
+            classifier_error = f"The classifier could not start: {exc}"
+            st.error(classifier_error)
             annotated, items = None, []
         except Exception:  # a model can fail mid-run; the device can still be picked by hand
             logging.exception("Classification failed")
-            st.error("The device could not be identified. Pick it below.")
+            classifier_error = "The device could not be identified. Pick it below."
+            st.error(classifier_error)
             annotated, items = None, []
         else:
             if not items:
@@ -421,50 +330,55 @@ with right:
         zip_code = st.text_input("ZIP code", max_chars=5, placeholder="12345")
 
         if st.button("Get disposal plan", type="primary", disabled=not (zip_code and device)):
-            st.session_state.pop("result", None)  # do not keep showing the plan for another ZIP
+            st.session_state.pop("plan", None)  # do not keep showing the plan for another ZIP
             try:
                 zip_code = normalize_zip(zip_code)
             except LocatorError as exc:
                 st.error(str(exc))
             else:
                 with st.spinner("Preparing your disposal plan..."):
-                    st.session_state.result = run_pipeline(device, zip_code, image, annotated,
-                                                           item, answers)
+                    db_path, model, problem = get_rag()
+                    detection = Detection(items, annotated, item["id"] if item else None,
+                                          classifier_error)
+                    st.session_state.plan = make_plan(
+                        device, zip_code, image, detection, answers,
+                        Deps(model=model, db_path=db_path, today=date.today()), setup_problem=problem)
         if not zip_code:
             st.caption("Enter a ZIP code to continue.")
  
-result = st.session_state.get("result")
-if result and image is not None:
+plan = st.session_state.get("plan")
+if plan and image is not None:
     st.divider()
     st.header(f"Next Steps")
 
     tab_wipe, tab_drop = st.tabs(["Prepare your device", "Where to drop it off"])
 
     with tab_wipe:
-        show_guidance(result["guidance"])
+        show_guidance(plan)
 
     with tab_drop:
-        dropoffs = result["dropoffs"]
-        device = result["device"].lower()
-        area = f"within {RADIUS_MILES} miles of {result['zip_code']}"
-        confirmed = sum(d["device_status"] == "yes" for d in dropoffs)
-        if result["dropoff_error"]:
-            st.error(result["dropoff_error"])
-        elif not dropoffs:
-            st.info(f"No NYC electronics drop-off sites were found {area}.")
-        else:
-            noun = "site" if len(dropoffs) == 1 else "sites"
-            if BY_NAME[result["device"]].locator:
-                coverage = f"{confirmed} {'is' if confirmed == 1 else 'are'} confirmed to take a {device}."
-            else:
-                coverage = f"The drop-off data does not say who takes this kind of device ({device}), so call ahead."
-            st.write(f"{len(dropoffs)} {noun} {area}, nearest first. {coverage}")
-        # Every nearby site is listed; the badge on each card says whether it takes the device.
-        for d in dropoffs:
-            show_dropoff(d, device)
+        for p in plan.problems_from("dropoffs"):
+            st.error(p.message)
+        dropoffs = plan.dropoffs
         if dropoffs:
-            st.caption("Drop-off site locations are from NYC Open Data. Contact details also come from "
-                       "OpenStreetMap (© OpenStreetMap contributors) and the sites' own websites. "
-                       "Accepted items are from each organization's own website and can change. "\
-                       "Distances are straight-line miles from the center of "
-                       "the ZIP code. Verify hours before visiting.")
+            device = plan.device.name.lower()
+            sites, confirmed = dropoffs.sites, dropoffs.confirmed_count
+            area = f"within {dropoffs.radius_miles} miles of {dropoffs.zip_code}"
+            if not sites:
+                st.info(f"No NYC electronics drop-off sites were found {area}.")
+            else:
+                noun = "site" if len(sites) == 1 else "sites"
+                if dropoffs.covered:
+                    coverage = f"{confirmed} {'is' if confirmed == 1 else 'are'} confirmed to take a {device}."
+                else:
+                    coverage = f"The drop-off data does not say who takes this kind of device ({device}), so call ahead."
+                st.write(f"{len(sites)} {noun} {area}, nearest first. {coverage}")
+            # Every nearby site is listed; the badge on each card says whether it takes the device.
+            for d in sites:
+                show_dropoff(d, device)
+            if sites:
+                st.caption("Drop-off site locations are from NYC Open Data. Contact details also come from "
+                           "OpenStreetMap (© OpenStreetMap contributors) and the sites' own websites. "
+                           "Accepted items are from each organization's own website and can change. "
+                           "Distances are straight-line miles from the center of "
+                           "the ZIP code. Verify hours before visiting.")
